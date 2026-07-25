@@ -1,0 +1,88 @@
+// Tap drill tables. Sources: Machinery's Handbook / ASME B1.1 / B1.20.1 published data (facts).
+export interface ThreadEntry {
+  designation: string
+  series: 'UNC' | 'UNF' | 'Metric' | 'NPT'
+  majorDiaIn: number
+  tpi?: number
+  pitchMm?: number
+  tapDrill: string
+  tapDrillIn: number
+  threadPct: number
+  clearanceDrill?: string
+  note?: string
+}
+
+export const THREADS: ThreadEntry[] = [
+  { designation: '#0-80 UNF', series: 'UNF', majorDiaIn: 0.06, tpi: 80, tapDrill: '3/64"', tapDrillIn: 0.0469, threadPct: 71, clearanceDrill: '#52' },
+  { designation: '#1-64 UNC', series: 'UNC', majorDiaIn: 0.073, tpi: 64, tapDrill: '#53', tapDrillIn: 0.0595, threadPct: 71, clearanceDrill: '#48' },
+  { designation: '#1-72 UNF', series: 'UNF', majorDiaIn: 0.073, tpi: 72, tapDrill: '#53', tapDrillIn: 0.0595, threadPct: 67, clearanceDrill: '#48' },
+  { designation: '#2-56 UNC', series: 'UNC', majorDiaIn: 0.086, tpi: 56, tapDrill: '#50', tapDrillIn: 0.07, threadPct: 74, clearanceDrill: '#43' },
+  { designation: '#2-64 UNF', series: 'UNF', majorDiaIn: 0.086, tpi: 64, tapDrill: '#50', tapDrillIn: 0.07, threadPct: 65, clearanceDrill: '#43' },
+  { designation: '#3-48 UNC', series: 'UNC', majorDiaIn: 0.099, tpi: 48, tapDrill: '#47', tapDrillIn: 0.0785, threadPct: 76, clearanceDrill: '#37' },
+  { designation: '#3-56 UNF', series: 'UNF', majorDiaIn: 0.099, tpi: 56, tapDrill: '#45', tapDrillIn: 0.082, threadPct: 69, clearanceDrill: '#37' },
+  { designation: '#4-40 UNC', series: 'UNC', majorDiaIn: 0.112, tpi: 40, tapDrill: '#43', tapDrillIn: 0.089, threadPct: 71, clearanceDrill: '#32' },
+  { designation: '#4-48 UNF', series: 'UNF', majorDiaIn: 0.112, tpi: 48, tapDrill: '#42', tapDrillIn: 0.0935, threadPct: 68, clearanceDrill: '#32' },
+  { designation: '#5-40 UNC', series: 'UNC', majorDiaIn: 0.125, tpi: 40, tapDrill: '#38', tapDrillIn: 0.1015, threadPct: 76, clearanceDrill: '#30' },
+  { designation: '#5-44 UNF', series: 'UNF', majorDiaIn: 0.125, tpi: 44, tapDrill: '#37', tapDrillIn: 0.104, threadPct: 71, clearanceDrill: '#30' },
+  { designation: '#6-32 UNC', series: 'UNC', majorDiaIn: 0.138, tpi: 32, tapDrill: '#36', tapDrillIn: 0.1065, threadPct: 71, clearanceDrill: '#27' },
+  { designation: '#6-40 UNF', series: 'UNF', majorDiaIn: 0.138, tpi: 40, tapDrill: '#33', tapDrillIn: 0.113, threadPct: 69, clearanceDrill: '#27' },
+  { designation: '#8-32 UNC', series: 'UNC', majorDiaIn: 0.164, tpi: 32, tapDrill: '#29', tapDrillIn: 0.136, threadPct: 69, clearanceDrill: '#18' },
+  { designation: '#8-36 UNF', series: 'UNF', majorDiaIn: 0.164, tpi: 36, tapDrill: '#29', tapDrillIn: 0.136, threadPct: 62, clearanceDrill: '#18' },
+  { designation: '#10-24 UNC', series: 'UNC', majorDiaIn: 0.19, tpi: 24, tapDrill: '#25', tapDrillIn: 0.1495, threadPct: 75, clearanceDrill: '#9' },
+  { designation: '#10-32 UNF', series: 'UNF', majorDiaIn: 0.19, tpi: 32, tapDrill: '#21', tapDrillIn: 0.159, threadPct: 68, clearanceDrill: '#9' },
+  { designation: '#12-24 UNC', series: 'UNC', majorDiaIn: 0.216, tpi: 24, tapDrill: '#16', tapDrillIn: 0.177, threadPct: 75, clearanceDrill: '#2' },
+  { designation: '#12-28 UNF', series: 'UNF', majorDiaIn: 0.216, tpi: 28, tapDrill: '#14', tapDrillIn: 0.182, threadPct: 67, clearanceDrill: '#2' },
+  { designation: '1/4-20 UNC', series: 'UNC', majorDiaIn: 0.25, tpi: 20, tapDrill: '#7', tapDrillIn: 0.201, threadPct: 75, clearanceDrill: 'F' },
+  { designation: '1/4-28 UNF', series: 'UNF', majorDiaIn: 0.25, tpi: 28, tapDrill: '#3', tapDrillIn: 0.213, threadPct: 72, clearanceDrill: 'F' },
+  { designation: '5/16-18 UNC', series: 'UNC', majorDiaIn: 0.3125, tpi: 18, tapDrill: 'F', tapDrillIn: 0.257, threadPct: 77, clearanceDrill: 'P' },
+  { designation: '5/16-24 UNF', series: 'UNF', majorDiaIn: 0.3125, tpi: 24, tapDrill: 'I', tapDrillIn: 0.272, threadPct: 75, clearanceDrill: 'P' },
+  { designation: '3/8-16 UNC', series: 'UNC', majorDiaIn: 0.375, tpi: 16, tapDrill: '5/16"', tapDrillIn: 0.3125, threadPct: 77, clearanceDrill: 'W' },
+  { designation: '3/8-24 UNF', series: 'UNF', majorDiaIn: 0.375, tpi: 24, tapDrill: 'Q', tapDrillIn: 0.332, threadPct: 73, clearanceDrill: 'W' },
+  { designation: '7/16-14 UNC', series: 'UNC', majorDiaIn: 0.4375, tpi: 14, tapDrill: 'U', tapDrillIn: 0.368, threadPct: 75, clearanceDrill: '29/64"' },
+  { designation: '7/16-20 UNF', series: 'UNF', majorDiaIn: 0.4375, tpi: 20, tapDrill: '25/64"', tapDrillIn: 0.3906, threadPct: 72, clearanceDrill: '29/64"' },
+  { designation: '1/2-13 UNC', series: 'UNC', majorDiaIn: 0.5, tpi: 13, tapDrill: '27/64"', tapDrillIn: 0.4219, threadPct: 78, clearanceDrill: '17/32"' },
+  { designation: '1/2-20 UNF', series: 'UNF', majorDiaIn: 0.5, tpi: 20, tapDrill: '29/64"', tapDrillIn: 0.4531, threadPct: 70, clearanceDrill: '17/32"' },
+  { designation: '9/16-12 UNC', series: 'UNC', majorDiaIn: 0.5625, tpi: 12, tapDrill: '31/64"', tapDrillIn: 0.4844, threadPct: 72, clearanceDrill: '19/32"' },
+  { designation: '9/16-18 UNF', series: 'UNF', majorDiaIn: 0.5625, tpi: 18, tapDrill: '33/64"', tapDrillIn: 0.5156, threadPct: 65, clearanceDrill: '19/32"' },
+  { designation: '5/8-11 UNC', series: 'UNC', majorDiaIn: 0.625, tpi: 11, tapDrill: '17/32"', tapDrillIn: 0.5313, threadPct: 79, clearanceDrill: '21/32"' },
+  { designation: '5/8-18 UNF', series: 'UNF', majorDiaIn: 0.625, tpi: 18, tapDrill: '37/64"', tapDrillIn: 0.5781, threadPct: 65, clearanceDrill: '21/32"' },
+  { designation: '3/4-10 UNC', series: 'UNC', majorDiaIn: 0.75, tpi: 10, tapDrill: '21/32"', tapDrillIn: 0.6563, threadPct: 76, clearanceDrill: '25/32"' },
+  { designation: '3/4-16 UNF', series: 'UNF', majorDiaIn: 0.75, tpi: 16, tapDrill: '11/16"', tapDrillIn: 0.6875, threadPct: 71, clearanceDrill: '25/32"' },
+  { designation: '7/8-9 UNC', series: 'UNC', majorDiaIn: 0.875, tpi: 9, tapDrill: '49/64"', tapDrillIn: 0.7656, threadPct: 76, clearanceDrill: '29/32"' },
+  { designation: '7/8-14 UNF', series: 'UNF', majorDiaIn: 0.875, tpi: 14, tapDrill: '13/16"', tapDrillIn: 0.8125, threadPct: 67, clearanceDrill: '29/32"' },
+  { designation: '1-8 UNC', series: 'UNC', majorDiaIn: 1.0, tpi: 8, tapDrill: '7/8"', tapDrillIn: 0.875, threadPct: 77, clearanceDrill: '1-1/32"' },
+  { designation: '1-12 UNF', series: 'UNF', majorDiaIn: 1.0, tpi: 12, tapDrill: '59/64"', tapDrillIn: 0.9219, threadPct: 72, clearanceDrill: '1-1/32"' },
+  { designation: '1-1/8-7 UNC', series: 'UNC', majorDiaIn: 1.125, tpi: 7, tapDrill: '63/64"', tapDrillIn: 0.9844, threadPct: 76, clearanceDrill: '1-5/32"' },
+  { designation: '1-1/4-7 UNC', series: 'UNC', majorDiaIn: 1.25, tpi: 7, tapDrill: '1-7/64"', tapDrillIn: 1.1094, threadPct: 76, clearanceDrill: '1-9/32"' },
+  { designation: '1-1/2-6 UNC', series: 'UNC', majorDiaIn: 1.5, tpi: 6, tapDrill: '1-11/32"', tapDrillIn: 1.3438, threadPct: 76, clearanceDrill: '1-17/32"' },
+  { designation: 'M3 × 0.5', series: 'Metric', majorDiaIn: 0.1181, pitchMm: 0.5, tapDrill: '2.5 mm', tapDrillIn: 0.0984, threadPct: 77, clearanceDrill: '3.2 mm' },
+  { designation: 'M3.5 × 0.6', series: 'Metric', majorDiaIn: 0.1378, pitchMm: 0.6, tapDrill: '2.9 mm', tapDrillIn: 0.1142, threadPct: 77, clearanceDrill: '3.7 mm' },
+  { designation: 'M4 × 0.7', series: 'Metric', majorDiaIn: 0.1575, pitchMm: 0.7, tapDrill: '3.3 mm', tapDrillIn: 0.1299, threadPct: 77, clearanceDrill: '4.3 mm' },
+  { designation: 'M5 × 0.8', series: 'Metric', majorDiaIn: 0.1969, pitchMm: 0.8, tapDrill: '4.2 mm', tapDrillIn: 0.1654, threadPct: 77, clearanceDrill: '5.3 mm' },
+  { designation: 'M6 × 1.0', series: 'Metric', majorDiaIn: 0.2362, pitchMm: 1.0, tapDrill: '5.0 mm', tapDrillIn: 0.1969, threadPct: 77, clearanceDrill: '6.4 mm' },
+  { designation: 'M6 × 0.75 (fine)', series: 'Metric', majorDiaIn: 0.2362, pitchMm: 0.75, tapDrill: '5.25 mm', tapDrillIn: 0.2067, threadPct: 77, clearanceDrill: '6.4 mm' },
+  { designation: 'M8 × 1.25', series: 'Metric', majorDiaIn: 0.315, pitchMm: 1.25, tapDrill: '6.75 mm', tapDrillIn: 0.2657, threadPct: 77, clearanceDrill: '8.4 mm' },
+  { designation: 'M8 × 1.0 (fine)', series: 'Metric', majorDiaIn: 0.315, pitchMm: 1.0, tapDrill: '7.0 mm', tapDrillIn: 0.2756, threadPct: 77, clearanceDrill: '8.4 mm' },
+  { designation: 'M10 × 1.5', series: 'Metric', majorDiaIn: 0.3937, pitchMm: 1.5, tapDrill: '8.5 mm', tapDrillIn: 0.3346, threadPct: 77, clearanceDrill: '10.5 mm' },
+  { designation: 'M10 × 1.25 (fine)', series: 'Metric', majorDiaIn: 0.3937, pitchMm: 1.25, tapDrill: '8.75 mm', tapDrillIn: 0.3445, threadPct: 77, clearanceDrill: '10.5 mm' },
+  { designation: 'M12 × 1.75', series: 'Metric', majorDiaIn: 0.4724, pitchMm: 1.75, tapDrill: '10.25 mm', tapDrillIn: 0.4035, threadPct: 77, clearanceDrill: '13 mm' },
+  { designation: 'M12 × 1.25 (fine)', series: 'Metric', majorDiaIn: 0.4724, pitchMm: 1.25, tapDrill: '10.75 mm', tapDrillIn: 0.4232, threadPct: 77, clearanceDrill: '13 mm' },
+  { designation: 'M14 × 2.0', series: 'Metric', majorDiaIn: 0.5512, pitchMm: 2.0, tapDrill: '12.0 mm', tapDrillIn: 0.4724, threadPct: 77, clearanceDrill: '15 mm' },
+  { designation: 'M16 × 2.0', series: 'Metric', majorDiaIn: 0.6299, pitchMm: 2.0, tapDrill: '14.0 mm', tapDrillIn: 0.5512, threadPct: 77, clearanceDrill: '17 mm' },
+  { designation: 'M16 × 1.5 (fine)', series: 'Metric', majorDiaIn: 0.6299, pitchMm: 1.5, tapDrill: '14.5 mm', tapDrillIn: 0.5709, threadPct: 77, clearanceDrill: '17 mm' },
+  { designation: 'M18 × 2.5', series: 'Metric', majorDiaIn: 0.7087, pitchMm: 2.5, tapDrill: '15.5 mm', tapDrillIn: 0.6102, threadPct: 77, clearanceDrill: '19 mm' },
+  { designation: 'M20 × 2.5', series: 'Metric', majorDiaIn: 0.7874, pitchMm: 2.5, tapDrill: '17.5 mm', tapDrillIn: 0.689, threadPct: 77, clearanceDrill: '21 mm' },
+  { designation: 'M20 × 1.5 (fine)', series: 'Metric', majorDiaIn: 0.7874, pitchMm: 1.5, tapDrill: '18.5 mm', tapDrillIn: 0.7283, threadPct: 77, clearanceDrill: '21 mm' },
+  { designation: 'M24 × 3.0', series: 'Metric', majorDiaIn: 0.9449, pitchMm: 3.0, tapDrill: '21.0 mm', tapDrillIn: 0.8268, threadPct: 77, clearanceDrill: '25 mm' },
+  { designation: 'M30 × 3.5', series: 'Metric', majorDiaIn: 1.1811, pitchMm: 3.5, tapDrill: '26.5 mm', tapDrillIn: 1.0433, threadPct: 77, clearanceDrill: '31 mm' },
+  { designation: '1/16-27 NPT', series: 'NPT', majorDiaIn: 0.3125, tpi: 27, tapDrill: 'A (15/64")', tapDrillIn: 0.2344, threadPct: 0, note: 'Tapered thread — drill then tap dryseal; use pipe dope/PTFE tape.' },
+  { designation: '1/8-27 NPT', series: 'NPT', majorDiaIn: 0.405, tpi: 27, tapDrill: 'R (11/32")', tapDrillIn: 0.339, threadPct: 0, note: 'Common for small air/fuel fittings.' },
+  { designation: '1/4-18 NPT', series: 'NPT', majorDiaIn: 0.54, tpi: 18, tapDrill: '7/16"', tapDrillIn: 0.4375, threadPct: 0, note: 'Most common shop air fitting size.' },
+  { designation: '3/8-18 NPT', series: 'NPT', majorDiaIn: 0.675, tpi: 18, tapDrill: '37/64"', tapDrillIn: 0.5781, threadPct: 0 },
+  { designation: '1/2-14 NPT', series: 'NPT', majorDiaIn: 0.84, tpi: 14, tapDrill: '45/64"', tapDrillIn: 0.7031, threadPct: 0 },
+  { designation: '3/4-14 NPT', series: 'NPT', majorDiaIn: 1.05, tpi: 14, tapDrill: '59/64"', tapDrillIn: 0.9219, threadPct: 0 },
+  { designation: '1-11.5 NPT', series: 'NPT', majorDiaIn: 1.315, tpi: 11.5, tapDrill: '1-5/32"', tapDrillIn: 1.1563, threadPct: 0 },
+  { designation: '1-1/4-11.5 NPT', series: 'NPT', majorDiaIn: 1.66, tpi: 11.5, tapDrill: '1-1/2"', tapDrillIn: 1.5, threadPct: 0 },
+  { designation: '1-1/2-11.5 NPT', series: 'NPT', majorDiaIn: 1.9, tpi: 11.5, tapDrill: '1-47/64"', tapDrillIn: 1.7344, threadPct: 0 },
+  { designation: '2-11.5 NPT', series: 'NPT', majorDiaIn: 2.375, tpi: 11.5, tapDrill: '2-7/32"', tapDrillIn: 2.2188, threadPct: 0 },
+]
