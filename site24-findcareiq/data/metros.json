@@ -1,0 +1,242 @@
+[
+  {
+    "name": "New York, NY",
+    "slug": "new-york",
+    "state": "NY",
+    "zip_prefix": "100"
+  },
+  {
+    "name": "Los Angeles, CA",
+    "slug": "los-angeles",
+    "state": "CA",
+    "zip_prefix": "900"
+  },
+  {
+    "name": "Chicago, IL",
+    "slug": "chicago",
+    "state": "IL",
+    "zip_prefix": "606"
+  },
+  {
+    "name": "Houston, TX",
+    "slug": "houston",
+    "state": "TX",
+    "zip_prefix": "770"
+  },
+  {
+    "name": "Phoenix, AZ",
+    "slug": "phoenix",
+    "state": "AZ",
+    "zip_prefix": "850"
+  },
+  {
+    "name": "Philadelphia, PA",
+    "slug": "philadelphia",
+    "state": "PA",
+    "zip_prefix": "191"
+  },
+  {
+    "name": "San Antonio, TX",
+    "slug": "san-antonio",
+    "state": "TX",
+    "zip_prefix": "782"
+  },
+  {
+    "name": "San Diego, CA",
+    "slug": "san-diego",
+    "state": "CA",
+    "zip_prefix": "921"
+  },
+  {
+    "name": "Dallas, TX",
+    "slug": "dallas",
+    "state": "TX",
+    "zip_prefix": "752"
+  },
+  {
+    "name": "San Jose, CA",
+    "slug": "san-jose",
+    "state": "CA",
+    "zip_prefix": "951"
+  },
+  {
+    "name": "Austin, TX",
+    "slug": "austin",
+    "state": "TX",
+    "zip_prefix": "787"
+  },
+  {
+    "name": "Jacksonville, FL",
+    "slug": "jacksonville",
+    "state": "FL",
+    "zip_prefix": "322"
+  },
+  {
+    "name": "Fort Worth, TX",
+    "slug": "fort-worth",
+    "state": "TX",
+    "zip_prefix": "761"
+  },
+  {
+    "name": "Columbus, OH",
+    "slug": "columbus",
+    "state": "OH",
+    "zip_prefix": "432"
+  },
+  {
+    "name": "Charlotte, NC",
+    "slug": "charlotte",
+    "state": "NC",
+    "zip_prefix": "282"
+  },
+  {
+    "name": "Indianapolis, IN",
+    "slug": "indianapolis",
+    "state": "IN",
+    "zip_prefix": "462"
+  },
+  {
+    "name": "San Francisco, CA",
+    "slug": "san-francisco",
+    "state": "CA",
+    "zip_prefix": "941"
+  },
+  {
+    "name": "Seattle, WA",
+    "slug": "seattle",
+    "state": "WA",
+    "zip_prefix": "981"
+  },
+  {
+    "name": "Denver, CO",
+    "slug": "denver",
+    "state": "CO",
+    "zip_prefix": "802"
+  },
+  {
+    "name": "Washington, DC",
+    "slug": "washington-dc",
+    "state": "DC",
+    "zip_prefix": "200"
+  },
+  {
+    "name": "Boston, MA",
+    "slug": "boston",
+    "state": "MA",
+    "zip_prefix": "021"
+  },
+  {
+    "name": "El Paso, TX",
+    "slug": "el-paso",
+    "state": "TX",
+    "zip_prefix": "799"
+  },
+  {
+    "name": "Nashville, TN",
+    "slug": "nashville",
+    "state": "TN",
+    "zip_prefix": "372"
+  },
+  {
+    "name": "Detroit, MI",
+    "slug": "detroit",
+    "state": "MI",
+    "zip_prefix": "482"
+  },
+  {
+    "name": "Oklahoma City, OK",
+    "slug": "oklahoma-city",
+    "state": "OK",
+    "zip_prefix": "731"
+  },
+  {
+    "name": "Portland, OR",
+    "slug": "portland",
+    "state": "OR",
+    "zip_prefix": "972"
+  },
+  {
+    "name": "Las Vegas, NV",
+    "slug": "las-vegas",
+    "state": "NV",
+    "zip_prefix": "891"
+  },
+  {
+    "name": "Louisville, KY",
+    "slug": "louisville",
+    "state": "KY",
+    "zip_prefix": "402"
+  },
+  {
+    "name": "Baltimore, MD",
+    "slug": "baltimore",
+    "state": "MD",
+    "zip_prefix": "212"
+  },
+  {
+    "name": "Milwaukee, WI",
+    "slug": "milwaukee",
+    "state": "WI",
+    "zip_prefix": "532"
+  },
+  {
+    "name": "Albuquerque, NM",
+    "slug": "albuquerque",
+    "state": "NM",
+    "zip_prefix": "871"
+  },
+  {
+    "name": "Tucson, AZ",
+    "slug": "tucson",
+    "state": "AZ",
+    "zip_prefix": "857"
+  },
+  {
+    "name": "Fresno, CA",
+    "slug": "fresno",
+    "state": "CA",
+    "zip_prefix": "937"
+  },
+  {
+    "name": "Sacramento, CA",
+    "slug": "sacramento",
+    "state": "CA",
+    "zip_prefix": "958"
+  },
+  {
+    "name": "Mesa, AZ",
+    "slug": "mesa",
+    "state": "AZ",
+    "zip_prefix": "852"
+  },
+  {
+    "name": "Kansas City, MO",
+    "slug": "kansas-city",
+    "state": "MO",
+    "zip_prefix": "641"
+  },
+  {
+    "name": "Atlanta, GA",
+    "slug": "atlanta",
+    "state": "GA",
+    "zip_prefix": "303"
+  },
+  {
+    "name": "Long Beach, CA",
+    "slug": "long-beach",
+    "state": "CA",
+    "zip_prefix": "908"
+  },
+  {
+    "name": "Colorado Springs, CO",
+    "slug": "colorado-springs",
+    "state": "CO",
+    "zip_prefix": "809"
+  },
+  {
+    "name": "Raleigh, NC",
+    "slug": "raleigh",
+    "state": "NC",
+    "zip_prefix": "276"
+  }
+]

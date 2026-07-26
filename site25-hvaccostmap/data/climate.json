@@ -1,0 +1,242 @@
+{
+  "phoenix-az": {
+    "avg_temp_f": 75.0,
+    "hdd": 1500,
+    "cdd": 4200,
+    "zone": "Hot-Dry",
+    "winter_low_f": 45,
+    "summer_high_f": 106
+  },
+  "los-angeles-ca": {
+    "avg_temp_f": 66.0,
+    "hdd": 1200,
+    "cdd": 1200,
+    "zone": "Mediterranean",
+    "winter_low_f": 48,
+    "summer_high_f": 84
+  },
+  "san-diego-ca": {
+    "avg_temp_f": 64.0,
+    "hdd": 1300,
+    "cdd": 900,
+    "zone": "Mediterranean",
+    "winter_low_f": 50,
+    "summer_high_f": 80
+  },
+  "san-francisco-ca": {
+    "avg_temp_f": 58.0,
+    "hdd": 2500,
+    "cdd": 300,
+    "zone": "Mediterranean",
+    "winter_low_f": 42,
+    "summer_high_f": 72
+  },
+  "san-jose-ca": {
+    "avg_temp_f": 60.0,
+    "hdd": 2200,
+    "cdd": 500,
+    "zone": "Mediterranean",
+    "winter_low_f": 42,
+    "summer_high_f": 78
+  },
+  "denver-co": {
+    "avg_temp_f": 51.0,
+    "hdd": 6200,
+    "cdd": 800,
+    "zone": "Semi-Arid",
+    "winter_low_f": 18,
+    "summer_high_f": 90
+  },
+  "miami-fl": {
+    "avg_temp_f": 77.0,
+    "hdd": 200,
+    "cdd": 4800,
+    "zone": "Hot-Humid",
+    "winter_low_f": 60,
+    "summer_high_f": 92
+  },
+  "tampa-fl": {
+    "avg_temp_f": 73.0,
+    "hdd": 600,
+    "cdd": 3800,
+    "zone": "Hot-Humid",
+    "winter_low_f": 52,
+    "summer_high_f": 92
+  },
+  "orlando-fl": {
+    "avg_temp_f": 73.0,
+    "hdd": 500,
+    "cdd": 3800,
+    "zone": "Hot-Humid",
+    "winter_low_f": 50,
+    "summer_high_f": 93
+  },
+  "atlanta-ga": {
+    "avg_temp_f": 63.0,
+    "hdd": 2800,
+    "cdd": 2000,
+    "zone": "Mixed-Humid",
+    "winter_low_f": 34,
+    "summer_high_f": 90
+  },
+  "chicago-il": {
+    "avg_temp_f": 50.0,
+    "hdd": 6500,
+    "cdd": 900,
+    "zone": "Cold",
+    "winter_low_f": 18,
+    "summer_high_f": 85
+  },
+  "boston-ma": {
+    "avg_temp_f": 52.0,
+    "hdd": 5800,
+    "cdd": 700,
+    "zone": "Cold",
+    "winter_low_f": 22,
+    "summer_high_f": 82
+  },
+  "las-vegas-nv": {
+    "avg_temp_f": 69.0,
+    "hdd": 2200,
+    "cdd": 2800,
+    "zone": "Hot-Dry",
+    "winter_low_f": 38,
+    "summer_high_f": 104
+  },
+  "new-york-ny": {
+    "avg_temp_f": 55.0,
+    "hdd": 4800,
+    "cdd": 1100,
+    "zone": "Mixed-Humid",
+    "winter_low_f": 28,
+    "summer_high_f": 85
+  },
+  "charlotte-nc": {
+    "avg_temp_f": 62.0,
+    "hdd": 3000,
+    "cdd": 1800,
+    "zone": "Mixed-Humid",
+    "winter_low_f": 32,
+    "summer_high_f": 90
+  },
+  "portland-or": {
+    "avg_temp_f": 54.0,
+    "hdd": 4800,
+    "cdd": 400,
+    "zone": "Marine",
+    "winter_low_f": 34,
+    "summer_high_f": 80
+  },
+  "philadelphia-pa": {
+    "avg_temp_f": 56.0,
+    "hdd": 4400,
+    "cdd": 1300,
+    "zone": "Mixed-Humid",
+    "winter_low_f": 28,
+    "summer_high_f": 87
+  },
+  "austin-tx": {
+    "avg_temp_f": 70.0,
+    "hdd": 1600,
+    "cdd": 3200,
+    "zone": "Hot-Humid",
+    "winter_low_f": 42,
+    "summer_high_f": 98
+  },
+  "dallas-tx": {
+    "avg_temp_f": 67.0,
+    "hdd": 2200,
+    "cdd": 2800,
+    "zone": "Hot-Humid",
+    "winter_low_f": 36,
+    "summer_high_f": 97
+  },
+  "houston-tx": {
+    "avg_temp_f": 70.0,
+    "hdd": 1400,
+    "cdd": 3400,
+    "zone": "Hot-Humid",
+    "winter_low_f": 44,
+    "summer_high_f": 95
+  },
+  "san-antonio-tx": {
+    "avg_temp_f": 70.0,
+    "hdd": 1600,
+    "cdd": 3200,
+    "zone": "Hot-Humid",
+    "winter_low_f": 42,
+    "summer_high_f": 97
+  },
+  "seattle-wa": {
+    "avg_temp_f": 53.0,
+    "hdd": 5000,
+    "cdd": 300,
+    "zone": "Marine",
+    "winter_low_f": 36,
+    "summer_high_f": 78
+  },
+  "milwaukee-wi": {
+    "avg_temp_f": 48.0,
+    "hdd": 7200,
+    "cdd": 700,
+    "zone": "Cold",
+    "winter_low_f": 14,
+    "summer_high_f": 82
+  },
+  "minneapolis-mn": {
+    "avg_temp_f": 46.0,
+    "hdd": 7800,
+    "cdd": 600,
+    "zone": "Cold",
+    "winter_low_f": 8,
+    "summer_high_f": 84
+  },
+  "detroit-mi": {
+    "avg_temp_f": 50.0,
+    "hdd": 6600,
+    "cdd": 800,
+    "zone": "Cold",
+    "winter_low_f": 18,
+    "summer_high_f": 84
+  },
+  "cleveland-oh": {
+    "avg_temp_f": 51.0,
+    "hdd": 6200,
+    "cdd": 800,
+    "zone": "Cold",
+    "winter_low_f": 20,
+    "summer_high_f": 84
+  },
+  "kansas-city-mo": {
+    "avg_temp_f": 56.0,
+    "hdd": 4800,
+    "cdd": 1400,
+    "zone": "Mixed-Humid",
+    "winter_low_f": 20,
+    "summer_high_f": 90
+  },
+  "nashville-tn": {
+    "avg_temp_f": 60.0,
+    "hdd": 3400,
+    "cdd": 1800,
+    "zone": "Mixed-Humid",
+    "winter_low_f": 30,
+    "summer_high_f": 90
+  },
+  "indianapolis-in": {
+    "avg_temp_f": 53.0,
+    "hdd": 5600,
+    "cdd": 1100,
+    "zone": "Mixed-Humid",
+    "winter_low_f": 20,
+    "summer_high_f": 86
+  },
+  "columbus-oh": {
+    "avg_temp_f": 53.0,
+    "hdd": 5400,
+    "cdd": 1100,
+    "zone": "Mixed-Humid",
+    "winter_low_f": 22,
+    "summer_high_f": 86
+  }
+}

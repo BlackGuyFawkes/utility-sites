@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="How HVACcostMap calculates climate-adjusted HVAC costs. Data sources, adjustment formulas, and limitations.">
+<meta name="color-scheme" content="light dark">
+<title>Methodology — HVAC Cost Data Sources & Climate Adjustments | HVACcostMap</title>
+<link rel="canonical" href="https://hvaccostmap.com/methodology.html">
+<link rel="stylesheet" href="/css/styles.css">
+<script>!function(){var t=localStorage.getItem('theme');if(t==='dark'||(!t||t==='system')&&matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.classList.add('dark')}()</script>
+
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a href="index.html" class="logo">
+      <span class="logo-icon">H</span>
+      HVACcostMap
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="index.html">Home</a><a href="#services">Services</a><a href="#cities">Cities</a><a href="heat-pump-vs-furnace.html">Heat Pump vs Furnace</a><a href="methodology.html" style="color:var(--accent-dark)">Methodology</a>
+    </nav>
+    <div class="header-actions">
+      <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">
+        <svg class="sun" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72 1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        <svg class="moon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Open menu" aria-expanded="false">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile">
+    <a href="index.html">Home</a><a href="#services">Services</a><a href="#cities">Cities</a><a href="heat-pump-vs-furnace.html">Heat Pump vs Furnace</a><a href="methodology.html">Methodology</a>
+  </nav>
+</header>
+<div class="breadcrumbs"><div class="container"><a href="index.html">Home</a> › <span>Methodology</span></div></div>
+<main>
+  <div class="hero" style="padding:2rem 0">
+    <div class="container">
+      <h1>Methodology</h1>
+      <p class="meta">How we calculate climate-adjusted HVAC costs and heat pump vs furnace comparisons.</p>
+    </div>
+  </div>
+  <section class="section">
+    <div class="container">
+      <div class="content-layout">
+        <div class="article-content">
+          <h2>Data Sources</h2>
+          <h3>Climate Data</h3>
+          <p>Heating and cooling degree days are sourced from <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a> climate reanalysis models and <a href="https://www.noaa.gov" target="_blank" rel="noopener">NOAA</a> historical normals. HDD and CDD are calculated using a 65°F (18.3°C) base temperature.</p>
+
+          <h3>Housing Age Data</h3>
+          <p>Median home construction year by metro is sourced from the Census Bureau's American Community Survey (ACS) 5-year estimates. Older homes may require ductwork modifications or electrical upgrades, which affect HVAC replacement costs.</p>
+
+          <h3>Cost Benchmarks</h3>
+          <p>Base cost ranges are derived from:</p>
+          <ul>
+            <li>RS Means Construction Cost Data (HVAC section)</li>
+            <li>Contractor surveys and industry reports</li>
+            <li>HomeAdvisor / Angi national cost data</li>
+            <li>Energy Star equipment pricing</li>
+          </ul>
+
+          <h2>Climate Adjustment Formula</h2>
+          <p>We adjust national average costs using heating and cooling degree days:</p>
+          <ul>
+            <li><strong>Cooling services:</strong> Adjusted Cost = Base × (0.9 + CDD/5000 × 0.3)</li>
+            <li><strong>Heating services:</strong> Adjusted Cost = Base × (0.9 + HDD/8000 × 0.3)</li>
+            <li><strong>Dual systems (heat pumps):</strong> Adjusted Cost = Base × (0.9 + (HDD+CDD)/10000 × 0.2)</li>
+          </ul>
+          <p>This captures the fact that contractors in extreme climates tend to size equipment larger and charge premium rates during peak season.</p>
+
+          <h2>Heat Pump vs Furnace Calculator</h2>
+          <p>Our calculator estimates:</p>
+          <ul>
+            <li><strong>Installation:</strong> Heat pump ≈ $3,200/ton. Furnace ≈ $2,500/ton. AC ≈ $2,800/ton.</li>
+            <li><strong>Operating (heat pump):</strong> (HDD × 0.8 × sqft / 1000 / COP) × electric rate</li>
+            <li><strong>Operating (furnace):</strong> (HDD × 0.8 × sqft / 1000 / AFUE) × gas rate × 100</li>
+            <li><strong>Operating (AC):</strong> (CDD × 0.6 × sqft / 1000 / SEER) × electric rate</li>
+          </ul>
+          <p>Assumptions: COP 3.0, AFUE 80%, SEER 16, electric $0.14/kWh, gas $1.20/therm.</p>
+
+          <h2>Limitations</h2>
+          <ul>
+            <li><strong>Not a substitute for quotes.</strong> Always get 3+ written estimates from licensed contractors.</li>
+            <li><strong>Equipment varies.</strong> High-efficiency units (SEER 20+, AFUE 95+) cost significantly more than baseline models.</li>
+            <li><strong>Ductwork unknown.</strong> Costs assume functional ducts. Replacing ductwork adds $2,000–$5,000+.</li>
+            <li><strong>Permits and codes.</strong> Local permit fees and code requirements vary and are not included.</li>
+            <li><strong>Seasonal pricing.</strong> Emergency repairs in peak summer/winter may cost 50–100% more.</li>
+          </ul>
+
+          <div class="data-freshness"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Data last updated: July 25, 2026</div>
+        </div>
+        <aside>
+          <div class="ad-container ad-sidebar">Ad — 300×600</div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">HVACcostMap</div>
+        <p class="footer-desc">HVAC service costs, heat pump calculators, and climate-driven home service guides for US metros.</p>
+      </div>
+      <div>
+        <div class="footer-heading">Tools</div>
+        <div class="footer-links">
+          <a href="index.html#services">Services</a>
+          <a href="index.html#cities">Cities</a>
+          <a href="heat-pump-vs-furnace.html">Heat Pump Calculator</a>
+          <a href="methodology.html">Methodology</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-heading">Company</div>
+        <div class="footer-links">
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-heading">Legal</div>
+        <div class="footer-links">
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Use</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 HVACcostMap. Data from Open-Meteo, NOAA, Census ACS. Not a substitute for professional HVAC quotes.
+    </div>
+  </div>
+</footer>
+<script src="/js/app.js"></script>
+</body>
+</html>

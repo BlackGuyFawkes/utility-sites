@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Compare cost of living and calculate salary equivalence between 130 US and Canadian cities. Free COL calculator with housing, tax, and rent data.">
+<meta name="color-scheme" content="light dark">
+<title>MoveCostIQ — Salary Equivalence Calculator & Cost of Living Comparison</title>
+<link rel="canonical" href="https://movecostiq.com/">
+<link rel="stylesheet" href="/css/styles.css">
+<script>!function(){var t=localStorage.getItem('theme');if(t==='dark'||(!t||t==='system')&&matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.classList.add('dark')}()</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "MoveCostIQ", "url": "https://movecostiq.com/", "description": "Salary equivalence calculator and cost-of-living comparisons for US and Canadian cities. Compare housing, taxes, and living costs.", "potentialAction": {"@type": "SearchAction", "target": "https://movecostiq.com/?q={search_term_string}", "query-input": "required name=search_term_string"}}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a href="index.html" class="logo">
+      <span class="logo-icon">M</span>
+      MoveCostIQ
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="index.html" style="color:var(--accent-dark)">Home</a><a href="#comparisons">Comparisons</a><a href="#calculator">Calculator</a><a href="methodology.html">Methodology</a>
+    </nav>
+    <div class="header-actions">
+      <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">
+        <svg class="sun" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72 1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        <svg class="moon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Open menu" aria-expanded="false">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile">
+    <a href="index.html">Home</a><a href="#comparisons">Comparisons</a><a href="#calculator">Calculator</a><a href="methodology.html">Methodology</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="container">
+      <h1>Moving Cities?<br>Know What Salary You Need.</h1>
+      <p>Compare cost of living across 130 US and Canadian metros. Calculate your salary equivalence, housing costs, and tax differences before you relocate.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:0.75rem">
+        <a href="#calculator" style="display:inline-flex;align-items:center;gap:0.5rem;padding:0.75rem 1.5rem;background:var(--accent);color:white;border-radius:var(--radius);font-weight:600;text-decoration:none">Try Calculator →</a>
+        <a href="#comparisons" style="display:inline-flex;align-items:center;gap:0.5rem;padding:0.75rem 1.5rem;background:var(--surface-2);color:var(--text);border:1px solid var(--border);border-radius:var(--radius);font-weight:600;text-decoration:none">Browse Comparisons</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="ad-container ad-leaderboard">Ad — 728×90 / 320×100</div>
+
+  <section style="padding:1.5rem 0;border-bottom:1px solid var(--border)">
+    <div class="container">
+      <div class="grid grid-4" style="gap:1rem;text-align:center">
+        <div><div style="font-size:1.5rem;font-weight:800;color:var(--accent-dark)">130</div><div style="font-size:0.875rem;color:var(--text-muted)">Cities</div></div>
+        <div><div style="font-size:1.5rem;font-weight:800;color:var(--accent-dark)">US + CA</div><div style="font-size:0.875rem;color:var(--text-muted)">Coverage</div></div>
+        <div><div style="font-size:1.5rem;font-weight:800;color:var(--accent-dark)">Real-time</div><div style="font-size:0.875rem;color:var(--text-muted)">Calculator</div></div>
+        <div><div style="font-size:1.5rem;font-weight:800;color:var(--accent-dark)">Free</div><div style="font-size:0.875rem;color:var(--text-muted)">No Signup</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="calculator">
+    <div class="container">
+      <h2 class="section-title">Salary Equivalence Calculator</h2>
+      <p class="section-subtitle">Enter your current salary and cities to see what you need to maintain the same standard of living.</p>
+      <div class="calculator" style="max-width:700px">
+        <form id="reloc-calc">
+          <div class="calc-row">
+            <div>
+              <label class="calc-label">Current Salary ($)</label>
+              <input type="number" id="calc-salary" class="calc-input" value="75000" min="15000" max="500000" step="1000">
+            </div>
+            <div>
+              <label class="calc-label">Current City</label>
+              <select id="calc-from" class="calc-select"><option value="0">🇺🇸 New York, NY</option><option value="1">🇺🇸 San Francisco, CA</option><option value="2">🇺🇸 Los Angeles, CA</option><option value="3">🇺🇸 San Jose, CA</option><option value="4">🇺🇸 Seattle, WA</option><option value="5">🇺🇸 Boston, MA</option><option value="6">🇺🇸 Washington, DC</option><option value="7">🇺🇸 Miami, FL</option><option value="8">🇺🇸 Chicago, IL</option><option value="9">🇺🇸 Denver, CO</option><option value="10">🇺🇸 Austin, TX</option><option value="11">🇺🇸 Dallas, TX</option><option value="12">🇺🇸 Houston, TX</option><option value="13">🇺🇸 Atlanta, GA</option><option value="14">🇺🇸 Phoenix, AZ</option><option value="15">🇺🇸 Philadelphia, PA</option><option value="16">🇺🇸 Portland, OR</option><option value="17">🇺🇸 San Diego, CA</option><option value="18">🇺🇸 Nashville, TN</option><option value="19">🇺🇸 Charlotte, NC</option><option value="20">🇺🇸 Las Vegas, NV</option><option value="21">🇺🇸 Minneapolis, MN</option><option value="22">🇺🇸 Detroit, MI</option><option value="23">🇺🇸 Tampa, FL</option><option value="24">🇺🇸 Orlando, FL</option><option value="25">🇺🇸 Salt Lake City, UT</option><option value="26">🇺🇸 Kansas City, MO</option><option value="27">🇺🇸 Indianapolis, IN</option><option value="28">🇺🇸 Columbus, OH</option><option value="29">🇺🇸 Raleigh, NC</option><option value="30">🇺🇸 Milwaukee, WI</option><option value="31">🇺🇸 Cleveland, OH</option><option value="32">🇺🇸 Cincinnati, OH</option><option value="33">🇺🇸 Pittsburgh, PA</option><option value="34">🇺🇸 St. Louis, MO</option><option value="35">🇺🇸 Sacramento, CA</option><option value="36">🇺🇸 Riverside, CA</option><option value="37">🇺🇸 Baltimore, MD</option><option value="38">🇺🇸 San Antonio, TX</option><option value="39">🇺🇸 Oklahoma City, OK</option><option value="40">🇺🇸 Memphis, TN</option><option value="41">🇺🇸 Louisville, KY</option><option value="42">🇺🇸 Richmond, VA</option><option value="43">🇺🇸 New Orleans, LA</option><option value="44">🇺🇸 Buffalo, NY</option><option value="45">🇺🇸 Birmingham, AL</option><option value="46">🇺🇸 Rochester, NY</option><option value="47">🇺🇸 Tucson, AZ</option><option value="48">🇺🇸 Honolulu, HI</option><option value="49">🇺🇸 Boise, ID</option><option value="50">🇺🇸 Des Moines, IA</option><option value="51">🇺🇸 Omaha, NE</option><option value="52">🇺🇸 Albuquerque, NM</option><option value="53">🇺🇸 El Paso, TX</option><option value="54">🇺🇸 Fresno, CA</option><option value="55">🇺🇸 Bakersfield, CA</option><option value="56">🇺🇸 Colorado Springs, CO</option><option value="57">🇺🇸 Wichita, KS</option><option value="58">🇺🇸 Little Rock, AR</option><option value="59">🇺🇸 Madison, WI</option><option value="60">🇺🇸 Providence, RI</option><option value="61">🇺🇸 Jacksonville, FL</option><option value="62">🇺🇸 Virginia Beach, VA</option><option value="63">🇺🇸 Hartford, CT</option><option value="64">🇺🇸 Bridgeport, CT</option><option value="65">🇺🇸 Oxnard, CA</option><option value="66">🇺🇸 Greenville, SC</option><option value="67">🇺🇸 Knoxville, TN</option><option value="68">🇺🇸 Spokane, WA</option><option value="69">🇺🇸 Springfield, MA</option><option value="70">🇺🇸 Syracuse, NY</option><option value="71">🇺🇸 Dayton, OH</option><option value="72">🇺🇸 Toledo, OH</option><option value="73">🇺🇸 Akron, OH</option><option value="74">🇺🇸 Tulsa, OK</option><option value="75">🇺🇸 Fort Wayne, IN</option><option value="76">🇺🇸 Winston-Salem, NC</option><option value="77">🇺🇸 Charleston, SC</option><option value="78">🇺🇸 Greensboro, NC</option><option value="79">🇺🇸 Lexington, KY</option><option value="80">🇺🇸 Huntsville, AL</option><option value="81">🇺🇸 Chattanooga, TN</option><option value="82">🇺🇸 Fort Myers, FL</option><option value="83">🇺🇸 Asheville, NC</option><option value="84">🇺🇸 Savannah, GA</option><option value="85">🇺🇸 Myrtle Beach, SC</option><option value="86">🇺🇸 Lancaster, PA</option><option value="87">🇺🇸 Allentown, PA</option><option value="88">🇺🇸 Scranton, PA</option><option value="89">🇺🇸 Trenton, NJ</option><option value="90">🇺🇸 Camden, NJ</option><option value="91">🇺🇸 Newark, NJ</option><option value="92">🇺🇸 Burlington, VT</option><option value="93">🇺🇸 Manchester, NH</option><option value="94">🇺🇸 Portland, ME</option><option value="95">🇺🇸 Billings, MT</option><option value="96">🇺🇸 Cheyenne, WY</option><option value="97">🇺🇸 Fargo, ND</option><option value="98">🇺🇸 Sioux Falls, SD</option><option value="99">🇺🇸 Anchorage, AK</option><option value="100">🇺🇸 Wilmington, DE</option><option value="101">🇺🇸 Dover, DE</option><option value="102">🇺🇸 Charleston, WV</option><option value="103">🇨🇦 Toronto, ON</option><option value="104">🇨🇦 Vancouver, BC</option><option value="105">🇨🇦 Montreal, QC</option><option value="106">🇨🇦 Calgary, AB</option><option value="107">🇨🇦 Ottawa, ON</option><option value="108">🇨🇦 Edmonton, AB</option><option value="109">🇨🇦 Winnipeg, MB</option><option value="110">🇨🇦 Quebec City, QC</option><option value="111">🇨🇦 Hamilton, ON</option><option value="112">🇨🇦 Kitchener, ON</option><option value="113">🇨🇦 London, ON</option><option value="114">🇨🇦 Victoria, BC</option><option value="115">🇨🇦 Halifax, NS</option><option value="116">🇨🇦 Saskatoon, SK</option><option value="117">🇨🇦 Regina, SK</option><option value="118">🇨🇦 St. John's, NL</option><option value="119">🇨🇦 Kelowna, BC</option><option value="120">🇨🇦 Barrie, ON</option><option value="121">🇨🇦 Guelph, ON</option><option value="122">🇨🇦 Oshawa, ON</option><option value="123">🇨🇦 Windsor, ON</option><option value="124">🇨🇦 Moncton, NB</option><option value="125">🇨🇦 Fredericton, NB</option><option value="126">🇨🇦 Charlottetown, PE</option><option value="127">🇨🇦 Yellowknife, NT</option><option value="128">🇨🇦 Whitehorse, YT</option><option value="129">🇨🇦 Iqaluit, NU</option></select>
+            </div>
+          </div>
+          <div class="calc-row">
+            <div>
+              <label class="calc-label">New City</label>
+              <select id="calc-to" class="calc-select"><option value="1">🇺🇸 New York, NY</option><option value="1">🇺🇸 San Francisco, CA</option><option value="2">🇺🇸 Los Angeles, CA</option><option value="3">🇺🇸 San Jose, CA</option><option value="4">🇺🇸 Seattle, WA</option><option value="5">🇺🇸 Boston, MA</option><option value="6">🇺🇸 Washington, DC</option><option value="7">🇺🇸 Miami, FL</option><option value="8">🇺🇸 Chicago, IL</option><option value="9">🇺🇸 Denver, CO</option><option value="10">🇺🇸 Austin, TX</option><option value="11">🇺🇸 Dallas, TX</option><option value="12">🇺🇸 Houston, TX</option><option value="13">🇺🇸 Atlanta, GA</option><option value="14">🇺🇸 Phoenix, AZ</option><option value="15">🇺🇸 Philadelphia, PA</option><option value="16">🇺🇸 Portland, OR</option><option value="17">🇺🇸 San Diego, CA</option><option value="18">🇺🇸 Nashville, TN</option><option value="19">🇺🇸 Charlotte, NC</option><option value="20">🇺🇸 Las Vegas, NV</option><option value="21">🇺🇸 Minneapolis, MN</option><option value="22">🇺🇸 Detroit, MI</option><option value="23">🇺🇸 Tampa, FL</option><option value="24">🇺🇸 Orlando, FL</option><option value="25">🇺🇸 Salt Lake City, UT</option><option value="26">🇺🇸 Kansas City, MO</option><option value="27">🇺🇸 Indianapolis, IN</option><option value="28">🇺🇸 Columbus, OH</option><option value="29">🇺🇸 Raleigh, NC</option><option value="30">🇺🇸 Milwaukee, WI</option><option value="31">🇺🇸 Cleveland, OH</option><option value="32">🇺🇸 Cincinnati, OH</option><option value="33">🇺🇸 Pittsburgh, PA</option><option value="34">🇺🇸 St. Louis, MO</option><option value="35">🇺🇸 Sacramento, CA</option><option value="36">🇺🇸 Riverside, CA</option><option value="37">🇺🇸 Baltimore, MD</option><option value="38">🇺🇸 San Antonio, TX</option><option value="39">🇺🇸 Oklahoma City, OK</option><option value="40">🇺🇸 Memphis, TN</option><option value="41">🇺🇸 Louisville, KY</option><option value="42">🇺🇸 Richmond, VA</option><option value="43">🇺🇸 New Orleans, LA</option><option value="44">🇺🇸 Buffalo, NY</option><option value="45">🇺🇸 Birmingham, AL</option><option value="46">🇺🇸 Rochester, NY</option><option value="47">🇺🇸 Tucson, AZ</option><option value="48">🇺🇸 Honolulu, HI</option><option value="49">🇺🇸 Boise, ID</option><option value="50">🇺🇸 Des Moines, IA</option><option value="51">🇺🇸 Omaha, NE</option><option value="52">🇺🇸 Albuquerque, NM</option><option value="53">🇺🇸 El Paso, TX</option><option value="54">🇺🇸 Fresno, CA</option><option value="55">🇺🇸 Bakersfield, CA</option><option value="56">🇺🇸 Colorado Springs, CO</option><option value="57">🇺🇸 Wichita, KS</option><option value="58">🇺🇸 Little Rock, AR</option><option value="59">🇺🇸 Madison, WI</option><option value="60">🇺🇸 Providence, RI</option><option value="61">🇺🇸 Jacksonville, FL</option><option value="62">🇺🇸 Virginia Beach, VA</option><option value="63">🇺🇸 Hartford, CT</option><option value="64">🇺🇸 Bridgeport, CT</option><option value="65">🇺🇸 Oxnard, CA</option><option value="66">🇺🇸 Greenville, SC</option><option value="67">🇺🇸 Knoxville, TN</option><option value="68">🇺🇸 Spokane, WA</option><option value="69">🇺🇸 Springfield, MA</option><option value="70">🇺🇸 Syracuse, NY</option><option value="71">🇺🇸 Dayton, OH</option><option value="72">🇺🇸 Toledo, OH</option><option value="73">🇺🇸 Akron, OH</option><option value="74">🇺🇸 Tulsa, OK</option><option value="75">🇺🇸 Fort Wayne, IN</option><option value="76">🇺🇸 Winston-Salem, NC</option><option value="77">🇺🇸 Charleston, SC</option><option value="78">🇺🇸 Greensboro, NC</option><option value="79">🇺🇸 Lexington, KY</option><option value="80">🇺🇸 Huntsville, AL</option><option value="81">🇺🇸 Chattanooga, TN</option><option value="82">🇺🇸 Fort Myers, FL</option><option value="83">🇺🇸 Asheville, NC</option><option value="84">🇺🇸 Savannah, GA</option><option value="85">🇺🇸 Myrtle Beach, SC</option><option value="86">🇺🇸 Lancaster, PA</option><option value="87">🇺🇸 Allentown, PA</option><option value="88">🇺🇸 Scranton, PA</option><option value="89">🇺🇸 Trenton, NJ</option><option value="90">🇺🇸 Camden, NJ</option><option value="91">🇺🇸 Newark, NJ</option><option value="92">🇺🇸 Burlington, VT</option><option value="93">🇺🇸 Manchester, NH</option><option value="94">🇺🇸 Portland, ME</option><option value="95">🇺🇸 Billings, MT</option><option value="96">🇺🇸 Cheyenne, WY</option><option value="97">🇺🇸 Fargo, ND</option><option value="98">🇺🇸 Sioux Falls, SD</option><option value="99">🇺🇸 Anchorage, AK</option><option value="100">🇺🇸 Wilmington, DE</option><option value="101">🇺🇸 Dover, DE</option><option value="102">🇺🇸 Charleston, WV</option><option value="103">🇨🇦 Toronto, ON</option><option value="104">🇨🇦 Vancouver, BC</option><option value="105">🇨🇦 Montreal, QC</option><option value="106">🇨🇦 Calgary, AB</option><option value="107">🇨🇦 Ottawa, ON</option><option value="108">🇨🇦 Edmonton, AB</option><option value="109">🇨🇦 Winnipeg, MB</option><option value="110">🇨🇦 Quebec City, QC</option><option value="111">🇨🇦 Hamilton, ON</option><option value="112">🇨🇦 Kitchener, ON</option><option value="113">🇨🇦 London, ON</option><option value="114">🇨🇦 Victoria, BC</option><option value="115">🇨🇦 Halifax, NS</option><option value="116">🇨🇦 Saskatoon, SK</option><option value="117">🇨🇦 Regina, SK</option><option value="118">🇨🇦 St. John's, NL</option><option value="119">🇨🇦 Kelowna, BC</option><option value="120">🇨🇦 Barrie, ON</option><option value="121">🇨🇦 Guelph, ON</option><option value="122">🇨🇦 Oshawa, ON</option><option value="123">🇨🇦 Windsor, ON</option><option value="124">🇨🇦 Moncton, NB</option><option value="125">🇨🇦 Fredericton, NB</option><option value="126">🇨🇦 Charlottetown, PE</option><option value="127">🇨🇦 Yellowknife, NT</option><option value="128">🇨🇦 Whitehorse, YT</option><option value="129">🇨🇦 Iqaluit, NU</option></select>
+            </div>
+            <div style="display:flex;align-items:flex-end">
+              <p style="font-size:0.875rem;color:var(--text-muted)">Compares composite cost-of-living index including housing, groceries, utilities, transportation, and healthcare.</p>
+            </div>
+          </div>
+        </form>
+        <div id="calc-output"></div>
+        <p style="font-size:0.75rem;color:var(--text-subtle);margin-top:0.75rem">Housing-adjusted figure uses housing-only index. Tax rates are approximate state/provincial averages; consult a tax professional for precise estimates.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="ad-container ad-inline">Ad — Responsive</div>
+
+  <section class="section" id="comparisons" style="background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+    <div class="container">
+      <h2 class="section-title">Popular City Comparisons</h2>
+      <p class="section-subtitle">Most searched relocation pairs with pre-calculated salary equivalence.</p>
+      <div class="grid grid-3">
+        
+    <a href="compare/new-york-ny-vs-austin-tx.html" class="card card-hover" style="text-decoration:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
+        <h3 class="card-title" style="color:var(--text);margin:0;font-size:1rem">New York, NY vs Austin, TX</h3>
+        <span class="badge badge-green">-36.2% COL</span>
+      </div>
+      <p class="card-text">Salary equivalence: $75,000 in New York, NY = $47,826 in Austin, TX</p>
+    </a>
+
+    <a href="compare/san-francisco-ca-vs-denver-co.html" class="card card-hover" style="text-decoration:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
+        <h3 class="card-title" style="color:var(--text);margin:0;font-size:1rem">San Francisco, CA vs Denver, CO</h3>
+        <span class="badge badge-green">-37.8% COL</span>
+      </div>
+      <p class="card-text">Salary equivalence: $92,000 in San Francisco, CA = $57,244 in Denver, CO</p>
+    </a>
+
+    <a href="compare/los-angeles-ca-vs-phoenix-az.html" class="card card-hover" style="text-decoration:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
+        <h3 class="card-title" style="color:var(--text);margin:0;font-size:1rem">Los Angeles, CA vs Phoenix, AZ</h3>
+        <span class="badge badge-green">-27.6% COL</span>
+      </div>
+      <p class="card-text">Salary equivalence: $68,000 in Los Angeles, CA = $49,241 in Phoenix, AZ</p>
+    </a>
+
+    <a href="compare/seattle-wa-vs-austin-tx.html" class="card card-hover" style="text-decoration:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
+        <h3 class="card-title" style="color:var(--text);margin:0;font-size:1rem">Seattle, WA vs Austin, TX</h3>
+        <span class="badge badge-green">-18.5% COL</span>
+      </div>
+      <p class="card-text">Salary equivalence: $78,000 in Seattle, WA = $63,555 in Austin, TX</p>
+    </a>
+
+    <a href="compare/boston-ma-vs-raleigh-nc.html" class="card card-hover" style="text-decoration:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
+        <h3 class="card-title" style="color:var(--text);margin:0;font-size:1rem">Boston, MA vs Raleigh, NC</h3>
+        <span class="badge badge-green">-30.0% COL</span>
+      </div>
+      <p class="card-text">Salary equivalence: $72,000 in Boston, MA = $50,400 in Raleigh, NC</p>
+    </a>
+
+    <a href="compare/chicago-il-vs-nashville-tn.html" class="card card-hover" style="text-decoration:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
+        <h3 class="card-title" style="color:var(--text);margin:0;font-size:1rem">Chicago, IL vs Nashville, TN</h3>
+        <span class="badge badge-green">-12.0% COL</span>
+      </div>
+      <p class="card-text">Salary equivalence: $62,000 in Chicago, IL = $54,537 in Nashville, TN</p>
+    </a>
+
+    <a href="compare/washington-dc-vs-charlotte-nc.html" class="card card-hover" style="text-decoration:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
+        <h3 class="card-title" style="color:var(--text);margin:0;font-size:1rem">Washington, DC vs Charlotte, NC</h3>
+        <span class="badge badge-green">-30.4% COL</span>
+      </div>
+      <p class="card-text">Salary equivalence: $74,000 in Washington, DC = $51,478 in Charlotte, NC</p>
+    </a>
+
+    <a href="compare/miami-fl-vs-atlanta-ga.html" class="card card-hover" style="text-decoration:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
+        <h3 class="card-title" style="color:var(--text);margin:0;font-size:1rem">Miami, FL vs Atlanta, GA</h3>
+        <span class="badge badge-green">-13.0% COL</span>
+      </div>
+      <p class="card-text">Salary equivalence: $52,000 in Miami, FL = $45,217 in Atlanta, GA</p>
+    </a>
+
+    <a href="compare/san-francisco-ca-vs-austin-tx.html" class="card card-hover" style="text-decoration:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
+        <h3 class="card-title" style="color:var(--text);margin:0;font-size:1rem">San Francisco, CA vs Austin, TX</h3>
+        <span class="badge badge-green">-38.9% COL</span>
+      </div>
+      <p class="card-text">Salary equivalence: $92,000 in San Francisco, CA = $56,222 in Austin, TX</p>
+    </a>
+
+    <a href="compare/new-york-ny-vs-miami-fl.html" class="card card-hover" style="text-decoration:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
+        <h3 class="card-title" style="color:var(--text);margin:0;font-size:1rem">New York, NY vs Miami, FL</h3>
+        <span class="badge badge-green">-33.3% COL</span>
+      </div>
+      <p class="card-text">Salary equivalence: $75,000 in New York, NY = $50,000 in Miami, FL</p>
+    </a>
+
+    <a href="compare/toronto-on-vs-vancouver-bc.html" class="card card-hover" style="text-decoration:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
+        <h3 class="card-title" style="color:var(--text);margin:0;font-size:1rem">Toronto, ON vs Vancouver, BC</h3>
+        <span class="badge badge-red">+5.2% COL</span>
+      </div>
+      <p class="card-text">Salary equivalence: $72,000 in Toronto, ON = $75,733 in Vancouver, BC</p>
+    </a>
+
+    <a href="compare/toronto-on-vs-calgary-ab.html" class="card card-hover" style="text-decoration:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
+        <h3 class="card-title" style="color:var(--text);margin:0;font-size:1rem">Toronto, ON vs Calgary, AB</h3>
+        <span class="badge badge-green">-20.0% COL</span>
+      </div>
+      <p class="card-text">Salary equivalence: $72,000 in Toronto, ON = $57,600 in Calgary, AB</p>
+    </a>
+
+    <a href="compare/vancouver-bc-vs-calgary-ab.html" class="card card-hover" style="text-decoration:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
+        <h3 class="card-title" style="color:var(--text);margin:0;font-size:1rem">Vancouver, BC vs Calgary, AB</h3>
+        <span class="badge badge-green">-23.9% COL</span>
+      </div>
+      <p class="card-text">Salary equivalence: $68,000 in Vancouver, BC = $51,718 in Calgary, AB</p>
+    </a>
+
+    <a href="compare/new-york-ny-vs-toronto-on.html" class="card card-hover" style="text-decoration:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
+        <h3 class="card-title" style="color:var(--text);margin:0;font-size:1rem">New York, NY vs Toronto, ON</h3>
+        <span class="badge badge-green">-21.7% COL</span>
+      </div>
+      <p class="card-text">Salary equivalence: $75,000 in New York, NY = $58,695 in Toronto, ON</p>
+    </a>
+
+    <a href="compare/san-francisco-ca-vs-vancouver-bc.html" class="card card-hover" style="text-decoration:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
+        <h3 class="card-title" style="color:var(--text);margin:0;font-size:1rem">San Francisco, CA vs Vancouver, BC</h3>
+        <span class="badge badge-green">-21.1% COL</span>
+      </div>
+      <p class="card-text">Salary equivalence: $92,000 in San Francisco, CA = $72,577 in Vancouver, BC</p>
+    </a>
+
+    <a href="compare/los-angeles-ca-vs-toronto-on.html" class="card card-hover" style="text-decoration:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
+        <h3 class="card-title" style="color:var(--text);margin:0;font-size:1rem">Los Angeles, CA vs Toronto, ON</h3>
+        <span class="badge badge-green">-6.9% COL</span>
+      </div>
+      <p class="card-text">Salary equivalence: $68,000 in Los Angeles, CA = $63,310 in Toronto, ON</p>
+    </a>
+
+    <a href="compare/seattle-wa-vs-vancouver-bc.html" class="card card-hover" style="text-decoration:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
+        <h3 class="card-title" style="color:var(--text);margin:0;font-size:1rem">Seattle, WA vs Vancouver, BC</h3>
+        <span class="badge badge-red">+5.2% COL</span>
+      </div>
+      <p class="card-text">Salary equivalence: $78,000 in Seattle, WA = $82,044 in Vancouver, BC</p>
+    </a>
+
+    <a href="compare/chicago-il-vs-toronto-on.html" class="card card-hover" style="text-decoration:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
+        <h3 class="card-title" style="color:var(--text);margin:0;font-size:1rem">Chicago, IL vs Toronto, ON</h3>
+        <span class="badge badge-red">+25.0% COL</span>
+      </div>
+      <p class="card-text">Salary equivalence: $62,000 in Chicago, IL = $77,500 in Toronto, ON</p>
+    </a>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="ad-container ad-inline">Ad — Responsive</div>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid grid-2">
+        <div class="card">
+          <h3 style="font-size:1.125rem;font-weight:700;margin-bottom:1rem">Most Expensive Cities</h3>
+          <a href="compare/san-francisco-ca-vs-national-average.html" style="display:flex;justify-content:space-between;padding:0.5rem 0;border-bottom:1px solid var(--border);text-decoration:none"><span>San Francisco, CA</span><span style="color:var(--text-muted)">180.0 index</span></a><a href="compare/new-york-ny-vs-national-average.html" style="display:flex;justify-content:space-between;padding:0.5rem 0;border-bottom:1px solid var(--border);text-decoration:none"><span>New York, NY</span><span style="color:var(--text-muted)">172.5 index</span></a><a href="compare/san-jose-ca-vs-national-average.html" style="display:flex;justify-content:space-between;padding:0.5rem 0;border-bottom:1px solid var(--border);text-decoration:none"><span>San Jose, CA</span><span style="color:var(--text-muted)">165.0 index</span></a><a href="compare/honolulu-hi-vs-national-average.html" style="display:flex;justify-content:space-between;padding:0.5rem 0;border-bottom:1px solid var(--border);text-decoration:none"><span>Honolulu, HI</span><span style="color:var(--text-muted)">158.0 index</span></a><a href="compare/iqaluit-nu-vs-national-average.html" style="display:flex;justify-content:space-between;padding:0.5rem 0;border-bottom:1px solid var(--border);text-decoration:none"><span>Iqaluit, NU</span><span style="color:var(--text-muted)">155.0 index</span></a><a href="compare/los-angeles-ca-vs-national-average.html" style="display:flex;justify-content:space-between;padding:0.5rem 0;border-bottom:1px solid var(--border);text-decoration:none"><span>Los Angeles, CA</span><span style="color:var(--text-muted)">145.0 index</span></a>
+        </div>
+        <div class="card">
+          <h3 style="font-size:1.125rem;font-weight:700;margin-bottom:1rem">Most Affordable Cities</h3>
+          <a href="compare/memphis-tn-vs-national-average.html" style="display:flex;justify-content:space-between;padding:0.5rem 0;border-bottom:1px solid var(--border);text-decoration:none"><span>Memphis, TN</span><span style="color:var(--text-muted)">84.0 index</span></a><a href="compare/little-rock-ar-vs-national-average.html" style="display:flex;justify-content:space-between;padding:0.5rem 0;border-bottom:1px solid var(--border);text-decoration:none"><span>Little Rock, AR</span><span style="color:var(--text-muted)">84.0 index</span></a><a href="compare/toledo-oh-vs-national-average.html" style="display:flex;justify-content:space-between;padding:0.5rem 0;border-bottom:1px solid var(--border);text-decoration:none"><span>Toledo, OH</span><span style="color:var(--text-muted)">84.0 index</span></a><a href="compare/charleston-wv-vs-national-average.html" style="display:flex;justify-content:space-between;padding:0.5rem 0;border-bottom:1px solid var(--border);text-decoration:none"><span>Charleston, WV</span><span style="color:var(--text-muted)">84.0 index</span></a><a href="compare/oklahoma-city-ok-vs-national-average.html" style="display:flex;justify-content:space-between;padding:0.5rem 0;border-bottom:1px solid var(--border);text-decoration:none"><span>Oklahoma City, OK</span><span style="color:var(--text-muted)">85.0 index</span></a><a href="compare/el-paso-tx-vs-national-average.html" style="display:flex;justify-content:space-between;padding:0.5rem 0;border-bottom:1px solid var(--border);text-decoration:none"><span>El Paso, TX</span><span style="color:var(--text-muted)">85.0 index</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ad-container ad-leaderboard">Ad — 728×90 / 320×100</div>
+
+  <section class="section" style="background:var(--surface);border-top:1px solid var(--border)">
+    <div class="container">
+      <h2 class="section-title">Frequently Asked Questions</h2>
+      <div class="grid grid-2" style="gap:1rem">
+        <div class="card">
+          <h3 style="font-size:1rem;font-weight:700;margin-bottom:0.5rem">How is the cost-of-living index calculated?</h3>
+          <p style="color:var(--text-muted);font-size:0.875rem">Our composite index weights housing (30%), groceries (15%), utilities (10%), transportation (15%), healthcare (10%), and miscellaneous goods/services (20%). The US national average is set to 100.</p>
+        </div>
+        <div class="card">
+          <h3 style="font-size:1rem;font-weight:700;margin-bottom:0.5rem">Does this include taxes?</h3>
+          <p style="color:var(--text-muted);font-size:0.875rem">We show approximate state/provincial income tax rates, but federal taxes, deductions, and credits vary significantly. Use the figure as a directional estimate, not a tax planning tool.</p>
+        </div>
+        <div class="card">
+          <h3 style="font-size:1rem;font-weight:700;margin-bottom:0.5rem">Is Canadian data comparable to US data?</h3>
+          <p style="color:var(--text-muted);font-size:0.875rem">Canadian metros are indexed on the same scale using OECD purchasing power parity adjustments and cross-border cost surveys. Currency is shown in USD for consistency; CAD figures use approximate exchange rates.</p>
+        </div>
+        <div class="card">
+          <h3 style="font-size:1rem;font-weight:700;margin-bottom:0.5rem">How often is the data updated?</h3>
+          <p style="color:var(--text-muted);font-size:0.875rem">Cost-of-living indices are refreshed quarterly using Census ACS data, CMHC rental reports (Canada), and regional economic indicators. Rent figures update monthly.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<script>window.METROS_DATA = [{"name": "New York, NY", "col_index": 172.5, "housing_index": 230.0}, {"name": "San Francisco, CA", "col_index": 180.0, "housing_index": 265.0}, {"name": "Los Angeles, CA", "col_index": 145.0, "housing_index": 195.0}, {"name": "San Jose, CA", "col_index": 165.0, "housing_index": 250.0}, {"name": "Seattle, WA", "col_index": 135.0, "housing_index": 175.0}, {"name": "Boston, MA", "col_index": 140.0, "housing_index": 185.0}, {"name": "Washington, DC", "col_index": 138.0, "housing_index": 180.0}, {"name": "Miami, FL", "col_index": 115.0, "housing_index": 140.0}, {"name": "Chicago, IL", "col_index": 108.0, "housing_index": 120.0}, {"name": "Denver, CO", "col_index": 112.0, "housing_index": 135.0}, {"name": "Austin, TX", "col_index": 110.0, "housing_index": 130.0}, {"name": "Dallas, TX", "col_index": 102.0, "housing_index": 110.0}, {"name": "Houston, TX", "col_index": 98.0, "housing_index": 105.0}, {"name": "Atlanta, GA", "col_index": 100.0, "housing_index": 108.0}, {"name": "Phoenix, AZ", "col_index": 105.0, "housing_index": 118.0}, {"name": "Philadelphia, PA", "col_index": 108.0, "housing_index": 115.0}, {"name": "Portland, OR", "col_index": 118.0, "housing_index": 138.0}, {"name": "San Diego, CA", "col_index": 142.0, "housing_index": 200.0}, {"name": "Nashville, TN", "col_index": 95.0, "housing_index": 102.0}, {"name": "Charlotte, NC", "col_index": 96.0, "housing_index": 100.0}, {"name": "Las Vegas, NV", "col_index": 102.0, "housing_index": 112.0}, {"name": "Minneapolis, MN", "col_index": 104.0, "housing_index": 110.0}, {"name": "Detroit, MI", "col_index": 88.0, "housing_index": 78.0}, {"name": "Tampa, FL", "col_index": 98.0, "housing_index": 105.0}, {"name": "Orlando, FL", "col_index": 97.0, "housing_index": 103.0}, {"name": "Salt Lake City, UT", "col_index": 103.0, "housing_index": 115.0}, {"name": "Kansas City, MO", "col_index": 90.0, "housing_index": 88.0}, {"name": "Indianapolis, IN", "col_index": 89.0, "housing_index": 85.0}, {"name": "Columbus, OH", "col_index": 91.0, "housing_index": 90.0}, {"name": "Raleigh, NC", "col_index": 98.0, "housing_index": 105.0}, {"name": "Milwaukee, WI", "col_index": 92.0, "housing_index": 88.0}, {"name": "Cleveland, OH", "col_index": 87.0, "housing_index": 80.0}, {"name": "Cincinnati, OH", "col_index": 90.0, "housing_index": 86.0}, {"name": "Pittsburgh, PA", "col_index": 93.0, "housing_index": 92.0}, {"name": "St. Louis, MO", "col_index": 88.0, "housing_index": 82.0}, {"name": "Sacramento, CA", "col_index": 120.0, "housing_index": 145.0}, {"name": "Riverside, CA", "col_index": 115.0, "housing_index": 135.0}, {"name": "Baltimore, MD", "col_index": 106.0, "housing_index": 115.0}, {"name": "San Antonio, TX", "col_index": 92.0, "housing_index": 90.0}, {"name": "Oklahoma City, OK", "col_index": 85.0, "housing_index": 78.0}, {"name": "Memphis, TN", "col_index": 84.0, "housing_index": 75.0}, {"name": "Louisville, KY", "col_index": 89.0, "housing_index": 85.0}, {"name": "Richmond, VA", "col_index": 98.0, "housing_index": 102.0}, {"name": "New Orleans, LA", "col_index": 96.0, "housing_index": 98.0}, {"name": "Buffalo, NY", "col_index": 92.0, "housing_index": 82.0}, {"name": "Birmingham, AL", "col_index": 86.0, "housing_index": 78.0}, {"name": "Rochester, NY", "col_index": 90.0, "housing_index": 80.0}, {"name": "Tucson, AZ", "col_index": 93.0, "housing_index": 88.0}, {"name": "Honolulu, HI", "col_index": 158.0, "housing_index": 210.0}, {"name": "Boise, ID", "col_index": 100.0, "housing_index": 108.0}, {"name": "Des Moines, IA", "col_index": 88.0, "housing_index": 82.0}, {"name": "Omaha, NE", "col_index": 89.0, "housing_index": 84.0}, {"name": "Albuquerque, NM", "col_index": 92.0, "housing_index": 90.0}, {"name": "El Paso, TX", "col_index": 85.0, "housing_index": 78.0}, {"name": "Fresno, CA", "col_index": 108.0, "housing_index": 115.0}, {"name": "Bakersfield, CA", "col_index": 102.0, "housing_index": 105.0}, {"name": "Colorado Springs, CO", "col_index": 106.0, "housing_index": 118.0}, {"name": "Wichita, KS", "col_index": 85.0, "housing_index": 78.0}, {"name": "Little Rock, AR", "col_index": 84.0, "housing_index": 76.0}, {"name": "Madison, WI", "col_index": 100.0, "housing_index": 108.0}, {"name": "Providence, RI", "col_index": 110.0, "housing_index": 118.0}, {"name": "Jacksonville, FL", "col_index": 96.0, "housing_index": 98.0}, {"name": "Virginia Beach, VA", "col_index": 102.0, "housing_index": 108.0}, {"name": "Hartford, CT", "col_index": 108.0, "housing_index": 112.0}, {"name": "Bridgeport, CT", "col_index": 112.0, "housing_index": 120.0}, {"name": "Oxnard, CA", "col_index": 130.0, "housing_index": 165.0}, {"name": "Greenville, SC", "col_index": 92.0, "housing_index": 88.0}, {"name": "Knoxville, TN", "col_index": 90.0, "housing_index": 86.0}, {"name": "Spokane, WA", "col_index": 98.0, "housing_index": 102.0}, {"name": "Springfield, MA", "col_index": 105.0, "housing_index": 108.0}, {"name": "Syracuse, NY", "col_index": 90.0, "housing_index": 82.0}, {"name": "Dayton, OH", "col_index": 86.0, "housing_index": 78.0}, {"name": "Toledo, OH", "col_index": 84.0, "housing_index": 74.0}, {"name": "Akron, OH", "col_index": 87.0, "housing_index": 80.0}, {"name": "Tulsa, OK", "col_index": 86.0, "housing_index": 80.0}, {"name": "Fort Wayne, IN", "col_index": 85.0, "housing_index": 78.0}, {"name": "Winston-Salem, NC", "col_index": 90.0, "housing_index": 86.0}, {"name": "Charleston, SC", "col_index": 102.0, "housing_index": 112.0}, {"name": "Greensboro, NC", "col_index": 89.0, "housing_index": 84.0}, {"name": "Lexington, KY", "col_index": 90.0, "housing_index": 86.0}, {"name": "Huntsville, AL", "col_index": 90.0, "housing_index": 86.0}, {"name": "Chattanooga, TN", "col_index": 88.0, "housing_index": 84.0}, {"name": "Fort Myers, FL", "col_index": 100.0, "housing_index": 108.0}, {"name": "Asheville, NC", "col_index": 98.0, "housing_index": 105.0}, {"name": "Savannah, GA", "col_index": 95.0, "housing_index": 95.0}, {"name": "Myrtle Beach, SC", "col_index": 92.0, "housing_index": 90.0}, {"name": "Lancaster, PA", "col_index": 96.0, "housing_index": 98.0}, {"name": "Allentown, PA", "col_index": 98.0, "housing_index": 100.0}, {"name": "Scranton, PA", "col_index": 88.0, "housing_index": 80.0}, {"name": "Trenton, NJ", "col_index": 108.0, "housing_index": 115.0}, {"name": "Camden, NJ", "col_index": 106.0, "housing_index": 112.0}, {"name": "Newark, NJ", "col_index": 118.0, "housing_index": 135.0}, {"name": "Burlington, VT", "col_index": 110.0, "housing_index": 118.0}, {"name": "Manchester, NH", "col_index": 108.0, "housing_index": 115.0}, {"name": "Portland, ME", "col_index": 108.0, "housing_index": 115.0}, {"name": "Billings, MT", "col_index": 95.0, "housing_index": 98.0}, {"name": "Cheyenne, WY", "col_index": 95.0, "housing_index": 96.0}, {"name": "Fargo, ND", "col_index": 88.0, "housing_index": 82.0}, {"name": "Sioux Falls, SD", "col_index": 88.0, "housing_index": 84.0}, {"name": "Anchorage, AK", "col_index": 115.0, "housing_index": 125.0}, {"name": "Wilmington, DE", "col_index": 102.0, "housing_index": 105.0}, {"name": "Dover, DE", "col_index": 96.0, "housing_index": 95.0}, {"name": "Charleston, WV", "col_index": 84.0, "housing_index": 76.0}, {"name": "Toronto, ON", "col_index": 135.0, "housing_index": 175.0}, {"name": "Vancouver, BC", "col_index": 142.0, "housing_index": 195.0}, {"name": "Montreal, QC", "col_index": 105.0, "housing_index": 115.0}, {"name": "Calgary, AB", "col_index": 108.0, "housing_index": 118.0}, {"name": "Ottawa, ON", "col_index": 108.0, "housing_index": 115.0}, {"name": "Edmonton, AB", "col_index": 102.0, "housing_index": 108.0}, {"name": "Winnipeg, MB", "col_index": 92.0, "housing_index": 88.0}, {"name": "Quebec City, QC", "col_index": 95.0, "housing_index": 92.0}, {"name": "Hamilton, ON", "col_index": 108.0, "housing_index": 118.0}, {"name": "Kitchener, ON", "col_index": 102.0, "housing_index": 108.0}, {"name": "London, ON", "col_index": 98.0, "housing_index": 100.0}, {"name": "Victoria, BC", "col_index": 118.0, "housing_index": 135.0}, {"name": "Halifax, NS", "col_index": 95.0, "housing_index": 92.0}, {"name": "Saskatoon, SK", "col_index": 92.0, "housing_index": 88.0}, {"name": "Regina, SK", "col_index": 90.0, "housing_index": 85.0}, {"name": "St. John's, NL", "col_index": 92.0, "housing_index": 88.0}, {"name": "Kelowna, BC", "col_index": 108.0, "housing_index": 120.0}, {"name": "Barrie, ON", "col_index": 105.0, "housing_index": 112.0}, {"name": "Guelph, ON", "col_index": 102.0, "housing_index": 108.0}, {"name": "Oshawa, ON", "col_index": 108.0, "housing_index": 118.0}, {"name": "Windsor, ON", "col_index": 92.0, "housing_index": 88.0}, {"name": "Moncton, NB", "col_index": 88.0, "housing_index": 82.0}, {"name": "Fredericton, NB", "col_index": 88.0, "housing_index": 82.0}, {"name": "Charlottetown, PE", "col_index": 88.0, "housing_index": 82.0}, {"name": "Yellowknife, NT", "col_index": 125.0, "housing_index": 140.0}, {"name": "Whitehorse, YT", "col_index": 115.0, "housing_index": 120.0}, {"name": "Iqaluit, NU", "col_index": 155.0, "housing_index": 180.0}];</script>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">MoveCostIQ</div>
+        <p class="footer-desc">Salary equivalence and cost-of-living comparisons for US and Canadian metros. Move smarter.</p>
+      </div>
+      <div>
+        <div class="footer-heading">Tools</div>
+        <div class="footer-links">
+          <a href="index.html#comparisons">City Comparisons</a>
+          <a href="index.html#calculator">Salary Calculator</a>
+          <a href="methodology.html">Methodology</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-heading">Company</div>
+        <div class="footer-links">
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-heading">Legal</div>
+        <div class="footer-links">
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Use</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 MoveCostIQ. Data from Census ACS, OECD, and regional cost indices. Not financial advice.
+    </div>
+  </div>
+</footer>
+<script src="/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Our data sources, calculation methods, and assumptions for solar payback and NPV estimates across U.S. metros.">
+<meta name="color-scheme" content="light dark">
+<title>Methodology — How We Calculate Solar ROI | SolarPayback</title>
+<link rel="canonical" href="https://solarpayback.com/methodology.html">
+<link rel="stylesheet" href="/css/styles.css">
+<script>!function(){var t=localStorage.getItem('theme');if(t==='dark'||(!t||t==='system')&&matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.classList.add('dark')}()</script>
+
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a href="index.html" class="logo">
+      <span class="logo-icon">☀</span>
+      SolarPayback
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="index.html">Home</a><a href="#states">States</a><a href="#metros">Metros</a><a href="#calculator">Calculator</a><a href="methodology.html" style="color:var(--accent-dark)">Methodology</a>
+    </nav>
+    <div class="header-actions">
+      <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">
+        <svg class="sun" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72 1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        <svg class="moon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Open menu" aria-expanded="false">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile">
+    <a href="index.html">Home</a><a href="#states">States</a><a href="#metros">Metros</a><a href="#calculator">Calculator</a><a href="methodology.html">Methodology</a>
+  </nav>
+</header>
+<div class="breadcrumbs"><div class="container"><a href="index.html">Home</a> › <span>Methodology</span></div></div>
+<main>
+  <div class="hero" style="padding:2rem 0">
+    <div class="container">
+      <h1>Methodology</h1>
+      <p class="meta">How we calculate solar ROI, payback, and NPV. Data sources, assumptions, and limitations.</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="content-layout">
+        <div class="article-content">
+          <h2>Data Sources</h2>
+          <h3>Solar Irradiance</h3>
+          <p>We use the <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a> historical weather API to fetch daily shortwave radiation sums for each metro. The API aggregates satellite observations and reanalysis models (ERA5, etc.). We average a full year of data (July–June) to smooth seasonal variation.</p>
+          <p>Peak sun hours are derived by converting MJ/m²/day to kWh/m²/day (÷ 3.6). This is a modeled estimate, not a site-specific measurement. Shading, roof pitch, and azimuth are not accounted for.</p>
+
+          <h3>Electricity Rates</h3>
+          <p>Average residential electricity rates are sourced from the U.S. Energy Information Administration (EIA) <a href="https://www.eia.gov/electricity/monthly/" target="_blank" rel="noopener">Electric Power Monthly</a> reports. We use state-level averages as a proxy for metro-level rates. Actual utility rates vary by provider and rate schedule (TOU, tiered, etc.).</p>
+
+          <h3>Incentives</h3>
+          <p>State incentive summaries are derived from the <a href="https://www.dsireusa.org" target="_blank" rel="noopener">DSIRE</a> database (N.C. Clean Energy Technology Center). We verify key programs quarterly. Incentive data is flagged with a "last verified" date on each state page.</p>
+
+          <h2>Calculation Model</h2>
+          <h3>Annual Production</h3>
+          <p><code>Annual kWh = System Size (kW) × Peak Sun Hours × 365 × Derate Factor</code></p>
+          <p>Default derate factor: <strong>80%</strong>. This accounts for:</p>
+          <ul>
+            <li>Temperature losses (panels operate hotter than STC)</li>
+            <li>Inverter efficiency (≈ 97–98%)</li>
+            <li>Soiling / dust (≈ 2–5%)</li>
+            <li>Wiring and mismatch losses (≈ 1–3%)</li>
+            <li>System availability (≈ 1–2%)</li>
+          </ul>
+
+          <h3>Net System Cost</h3>
+          <p><code>Net Cost = Gross Cost × (1 − Federal ITC − State ITC)</code></p>
+          <p>Federal ITC is fixed at <strong>30%</strong> (Residential Clean Energy Credit, valid through 2032 per current law). State ITC varies by jurisdiction. We cap total credits at 55% to avoid unrealistic negative cost scenarios.</p>
+
+          <h3>Payback Period</h3>
+          <p><code>Simple Payback = Net Cost ÷ Year 1 Savings</code></p>
+          <p>Year 1 savings = Year 1 production × Current electricity rate. This is a simplified metric; it does not account for utility rate escalation, panel degradation, or financing costs.</p>
+
+          <h3>25-Year NPV</h3>
+          <p>We model 25 years of cash flows with the following assumptions:</p>
+          <ul>
+            <li><strong>Panel degradation:</strong> 0.5% per year (compounded)</li>
+            <li><strong>Utility rate escalation:</strong> 2.5% per year (compounded)</li>
+            <li><strong>Discount rate:</strong> 4% (real)</li>
+            <li><strong>System life:</strong> 25 years (inverter replacement at year 12–15 is not modeled)</li>
+          </ul>
+          <p>NPV = Σ (Annual Savingsₜ / (1 + discount)ᵗ⁻¹) − Net Cost, for t = 1 to 25.</p>
+
+          <h2>Limitations</h2>
+          <ul>
+            <li><strong>Not a substitute for a professional quote.</strong> Roof condition, shading, structural capacity, and local permitting are not modeled.</li>
+            <li><strong>Rate structures matter.</strong> Time-of-use (TOU) rates, demand charges, and tiered pricing can significantly alter savings. We use a flat average rate.</li>
+            <li><strong>Financing changes everything.</strong> Our calculator assumes cash purchase. Loans, leases, and PPAs have different tax and cash-flow implications.</li>
+            <li><strong>Incentive staleness.</strong> State legislatures update programs frequently. Verify current incentives with DSIRE and your tax advisor.</li>
+            <li><strong>Open-Meteo precision.</strong> While Open-Meteo is a high-quality open dataset, it is a reanalysis product. Site-specific pyranometer measurements will differ.</li>
+          </ul>
+
+          <h2>Updates</h2>
+          <p>Solar irradiance data is refreshed annually. Electricity rates are updated when EIA releases new monthly data. Incentive data is verified quarterly against DSIRE.</p>
+          <div class="data-freshness"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Data last updated: July 25, 2026</div>
+        </div>
+        <aside>
+          <div class="ad-container ad-sidebar">Ad — 300×600</div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">SolarPayback</div>
+        <p class="footer-desc">Solar ROI calculators and payback estimates for every U.S. metro. Data from Open-Meteo, EIA, and DSIRE.</p>
+      </div>
+      <div>
+        <div class="footer-heading">Tools</div>
+        <div class="footer-links">
+          <a href="index.html#states">State Incentives</a>
+          <a href="index.html#metros">Metro Rankings</a>
+          <a href="methodology.html">Methodology</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-heading">Company</div>
+        <div class="footer-links">
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-heading">Legal</div>
+        <div class="footer-links">
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Use</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 SolarPayback. Data from Open-Meteo, EIA, DSIRE. Not investment advice. Incentive data subject to change; verify with your tax professional.
+    </div>
+  </div>
+</footer>
+<script src="/js/app.js"></script>
+</body>
+</html>

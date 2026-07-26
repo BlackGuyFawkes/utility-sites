@@ -1,0 +1,74 @@
+[
+  {
+    "slug": "ac-repair",
+    "name": "AC Repair",
+    "category": "cooling",
+    "avg_cost_low": 150,
+    "avg_cost_high": 650,
+    "unit": "per visit",
+    "desc": "Central air conditioning repair including refrigerant recharge, compressor replacement, and electrical fixes."
+  },
+  {
+    "slug": "ac-installation",
+    "name": "AC Installation",
+    "category": "cooling",
+    "avg_cost_low": 3500,
+    "avg_cost_high": 7500,
+    "unit": "per system",
+    "desc": "Complete central AC system replacement including unit, labor, and basic ductwork modifications."
+  },
+  {
+    "slug": "furnace-repair",
+    "name": "Furnace Repair",
+    "category": "heating",
+    "avg_cost_low": 150,
+    "avg_cost_high": 600,
+    "unit": "per visit",
+    "desc": "Gas or electric furnace repair including igniter replacement, blower motor fixes, and heat exchanger inspection."
+  },
+  {
+    "slug": "furnace-installation",
+    "name": "Furnace Installation",
+    "category": "heating",
+    "avg_cost_low": 2800,
+    "avg_cost_high": 6500,
+    "unit": "per system",
+    "desc": "Complete furnace replacement including unit removal, new gas/electric furnace, and venting."
+  },
+  {
+    "slug": "heat-pump-installation",
+    "name": "Heat Pump Installation",
+    "category": "both",
+    "avg_cost_low": 4500,
+    "avg_cost_high": 10000,
+    "unit": "per system",
+    "desc": "Ducted or ductless heat pump installation. Provides both heating and cooling in one system."
+  },
+  {
+    "slug": "duct-cleaning",
+    "name": "Duct Cleaning",
+    "category": "maintenance",
+    "avg_cost_low": 300,
+    "avg_cost_high": 700,
+    "unit": "per system",
+    "desc": "Professional HVAC duct cleaning including supply and return vents, main trunk lines, and sanitization."
+  },
+  {
+    "slug": "hvac-maintenance",
+    "name": "HVAC Maintenance",
+    "category": "maintenance",
+    "avg_cost_low": 75,
+    "avg_cost_high": 200,
+    "unit": "per visit",
+    "desc": "Annual or bi-annual tune-up including filter replacement, coil cleaning, refrigerant check, and safety inspection."
+  },
+  {
+    "slug": "thermostat-installation",
+    "name": "Smart Thermostat Installation",
+    "category": "upgrade",
+    "avg_cost_low": 150,
+    "avg_cost_high": 400,
+    "unit": "per unit",
+    "desc": "Wi-Fi smart thermostat installation including wiring, configuration, and app setup."
+  }
+]

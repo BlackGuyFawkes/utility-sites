@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Compare HVAC service costs across 30 US cities. AC repair, furnace installation, heat pump costs, and climate-driven home service guides.">
+<meta name="color-scheme" content="light dark">
+<title>HVACcostMap — AC & Furnace Costs by City | Heat Pump Calculator</title>
+<link rel="canonical" href="https://hvaccostmap.com/">
+<link rel="stylesheet" href="/css/styles.css">
+<script>!function(){var t=localStorage.getItem('theme');if(t==='dark'||(!t||t==='system')&&matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.classList.add('dark')}()</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "HVACcostMap", "url": "https://hvaccostmap.com/", "description": "HVAC service costs and heat pump calculators for US cities. Compare AC, furnace, and heat pump installation prices by climate zone.", "potentialAction": {"@type": "SearchAction", "target": "https://hvaccostmap.com/?q={search_term_string}", "query-input": "required name=search_term_string"}}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a href="index.html" class="logo">
+      <span class="logo-icon">H</span>
+      HVACcostMap
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="index.html" style="color:var(--accent-dark)">Home</a><a href="#services">Services</a><a href="#cities">Cities</a><a href="heat-pump-vs-furnace.html">Heat Pump vs Furnace</a><a href="methodology.html">Methodology</a>
+    </nav>
+    <div class="header-actions">
+      <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">
+        <svg class="sun" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72 1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        <svg class="moon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Open menu" aria-expanded="false">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile">
+    <a href="index.html">Home</a><a href="#services">Services</a><a href="#cities">Cities</a><a href="heat-pump-vs-furnace.html">Heat Pump vs Furnace</a><a href="methodology.html">Methodology</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="container">
+      <h1>HVAC Costs in Your City.<br>Before You Call a Contractor.</h1>
+      <p>Compare AC repair, furnace installation, and heat pump costs across 30 US metros. Climate-adjusted estimates based on local heating and cooling degree days.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:0.75rem">
+        <a href="#services" style="display:inline-flex;align-items:center;gap:0.5rem;padding:0.75rem 1.5rem;background:var(--accent);color:white;border-radius:var(--radius);font-weight:600;text-decoration:none">Browse Services →</a>
+        <a href="heat-pump-vs-furnace.html" style="display:inline-flex;align-items:center;gap:0.5rem;padding:0.75rem 1.5rem;background:var(--surface-2);color:var(--text);border:1px solid var(--border);border-radius:var(--radius);font-weight:600;text-decoration:none">Heat Pump Calculator</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="ad-container ad-leaderboard">Ad — 728×90 / 320×100</div>
+
+  <section style="padding:1.5rem 0;border-bottom:1px solid var(--border)">
+    <div class="container">
+      <div class="grid grid-4" style="gap:1rem;text-align:center">
+        <div><div style="font-size:1.5rem;font-weight:800;color:var(--accent-dark)">30</div><div style="font-size:0.875rem;color:var(--text-muted)">US Cities</div></div>
+        <div><div style="font-size:1.5rem;font-weight:800;color:var(--accent-dark)">8</div><div style="font-size:0.875rem;color:var(--text-muted)">HVAC Services</div></div>
+        <div><div style="font-size:1.5rem;font-weight:800;color:var(--accent-dark)">Climate</div><div style="font-size:0.875rem;color:var(--text-muted)">Adjusted</div></div>
+        <div><div style="font-size:1.5rem;font-weight:800;color:var(--accent-dark)">Free</div><div style="font-size:0.875rem;color:var(--text-muted)">Estimates</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="services">
+    <div class="container">
+      <h2 class="section-title">HVAC Services & Cost Ranges</h2>
+      <p class="section-subtitle">National average costs. Visit a city page for climate-adjusted estimates.</p>
+      <div class="grid grid-3">
+        
+    <a href="service/ac-repair.html" class="card card-hover" style="text-decoration:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
+        <h3 class="card-title" style="color:var(--text);margin:0;font-size:1rem">AC Repair</h3>
+        <span class="badge badge-blue">Cooling</span>
+      </div>
+      <p class="card-text">Central air conditioning repair including refrigerant recharge, compressor replacement, and electric...</p>
+      <p class="card-text" style="font-weight:600;color:var(--accent-dark);margin-top:0.5rem">$150 – $650 per visit</p>
+    </a>
+
+    <a href="service/ac-installation.html" class="card card-hover" style="text-decoration:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
+        <h3 class="card-title" style="color:var(--text);margin:0;font-size:1rem">AC Installation</h3>
+        <span class="badge badge-blue">Cooling</span>
+      </div>
+      <p class="card-text">Complete central AC system replacement including unit, labor, and basic ductwork modifications....</p>
+      <p class="card-text" style="font-weight:600;color:var(--accent-dark);margin-top:0.5rem">$3,500 – $7,500 per system</p>
+    </a>
+
+    <a href="service/furnace-repair.html" class="card card-hover" style="text-decoration:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
+        <h3 class="card-title" style="color:var(--text);margin:0;font-size:1rem">Furnace Repair</h3>
+        <span class="badge badge-red">Heating</span>
+      </div>
+      <p class="card-text">Gas or electric furnace repair including igniter replacement, blower motor fixes, and heat exchanger...</p>
+      <p class="card-text" style="font-weight:600;color:var(--accent-dark);margin-top:0.5rem">$150 – $600 per visit</p>
+    </a>
+
+    <a href="service/furnace-installation.html" class="card card-hover" style="text-decoration:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
+        <h3 class="card-title" style="color:var(--text);margin:0;font-size:1rem">Furnace Installation</h3>
+        <span class="badge badge-red">Heating</span>
+      </div>
+      <p class="card-text">Complete furnace replacement including unit removal, new gas/electric furnace, and venting....</p>
+      <p class="card-text" style="font-weight:600;color:var(--accent-dark);margin-top:0.5rem">$2,800 – $6,500 per system</p>
+    </a>
+
+    <a href="service/heat-pump-installation.html" class="card card-hover" style="text-decoration:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
+        <h3 class="card-title" style="color:var(--text);margin:0;font-size:1rem">Heat Pump Installation</h3>
+        <span class="badge badge-green">Both</span>
+      </div>
+      <p class="card-text">Ducted or ductless heat pump installation. Provides both heating and cooling in one system....</p>
+      <p class="card-text" style="font-weight:600;color:var(--accent-dark);margin-top:0.5rem">$4,500 – $10,000 per system</p>
+    </a>
+
+    <a href="service/duct-cleaning.html" class="card card-hover" style="text-decoration:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
+        <h3 class="card-title" style="color:var(--text);margin:0;font-size:1rem">Duct Cleaning</h3>
+        <span class="badge badge-gray">Maintenance</span>
+      </div>
+      <p class="card-text">Professional HVAC duct cleaning including supply and return vents, main trunk lines, and sanitizatio...</p>
+      <p class="card-text" style="font-weight:600;color:var(--accent-dark);margin-top:0.5rem">$300 – $700 per system</p>
+    </a>
+
+    <a href="service/hvac-maintenance.html" class="card card-hover" style="text-decoration:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
+        <h3 class="card-title" style="color:var(--text);margin:0;font-size:1rem">HVAC Maintenance</h3>
+        <span class="badge badge-gray">Maintenance</span>
+      </div>
+      <p class="card-text">Annual or bi-annual tune-up including filter replacement, coil cleaning, refrigerant check, and safe...</p>
+      <p class="card-text" style="font-weight:600;color:var(--accent-dark);margin-top:0.5rem">$75 – $200 per visit</p>
+    </a>
+
+    <a href="service/thermostat-installation.html" class="card card-hover" style="text-decoration:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
+        <h3 class="card-title" style="color:var(--text);margin:0;font-size:1rem">Smart Thermostat Installation</h3>
+        <span class="badge badge-gray">Upgrade</span>
+      </div>
+      <p class="card-text">Wi-Fi smart thermostat installation including wiring, configuration, and app setup....</p>
+      <p class="card-text" style="font-weight:600;color:var(--accent-dark);margin-top:0.5rem">$150 – $400 per unit</p>
+    </a>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="ad-container ad-inline">Ad — Responsive</div>
+
+  <section class="section" id="cities" style="background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+    <div class="container">
+      <h2 class="section-title">Popular Cities</h2>
+      <p class="section-subtitle">Top metros with climate-adjusted HVAC cost guides.</p>
+      <div class="grid grid-4">
+        
+    <a href="service/ac-installation-phoenix-az.html" class="card card-hover" style="text-decoration:none">
+      <h3 class="card-title" style="color:var(--text);margin:0;font-size:1rem">Phoenix, AZ</h3>
+      <p class="card-text">Hot-Dry climate · Avg 75.0°F</p>
+    </a>
+
+    <a href="service/ac-installation-los-angeles-ca.html" class="card card-hover" style="text-decoration:none">
+      <h3 class="card-title" style="color:var(--text);margin:0;font-size:1rem">Los Angeles, CA</h3>
+      <p class="card-text">Mediterranean climate · Avg 66.0°F</p>
+    </a>
+
+    <a href="service/ac-installation-san-diego-ca.html" class="card card-hover" style="text-decoration:none">
+      <h3 class="card-title" style="color:var(--text);margin:0;font-size:1rem">San Diego, CA</h3>
+      <p class="card-text">Mediterranean climate · Avg 64.0°F</p>
+    </a>
+
+    <a href="service/ac-installation-san-francisco-ca.html" class="card card-hover" style="text-decoration:none">
+      <h3 class="card-title" style="color:var(--text);margin:0;font-size:1rem">San Francisco, CA</h3>
+      <p class="card-text">Mediterranean climate · Avg 58.0°F</p>
+    </a>
+
+    <a href="service/ac-installation-san-jose-ca.html" class="card card-hover" style="text-decoration:none">
+      <h3 class="card-title" style="color:var(--text);margin:0;font-size:1rem">San Jose, CA</h3>
+      <p class="card-text">Mediterranean climate · Avg 60.0°F</p>
+    </a>
+
+    <a href="service/ac-installation-denver-co.html" class="card card-hover" style="text-decoration:none">
+      <h3 class="card-title" style="color:var(--text);margin:0;font-size:1rem">Denver, CO</h3>
+      <p class="card-text">Semi-Arid climate · Avg 51.0°F</p>
+    </a>
+
+    <a href="service/ac-installation-miami-fl.html" class="card card-hover" style="text-decoration:none">
+      <h3 class="card-title" style="color:var(--text);margin:0;font-size:1rem">Miami, FL</h3>
+      <p class="card-text">Hot-Humid climate · Avg 77.0°F</p>
+    </a>
+
+    <a href="service/ac-installation-tampa-fl.html" class="card card-hover" style="text-decoration:none">
+      <h3 class="card-title" style="color:var(--text);margin:0;font-size:1rem">Tampa, FL</h3>
+      <p class="card-text">Hot-Humid climate · Avg 73.0°F</p>
+    </a>
+
+    <a href="service/ac-installation-orlando-fl.html" class="card card-hover" style="text-decoration:none">
+      <h3 class="card-title" style="color:var(--text);margin:0;font-size:1rem">Orlando, FL</h3>
+      <p class="card-text">Hot-Humid climate · Avg 73.0°F</p>
+    </a>
+
+    <a href="service/ac-installation-atlanta-ga.html" class="card card-hover" style="text-decoration:none">
+      <h3 class="card-title" style="color:var(--text);margin:0;font-size:1rem">Atlanta, GA</h3>
+      <p class="card-text">Mixed-Humid climate · Avg 63.0°F</p>
+    </a>
+
+    <a href="service/ac-installation-chicago-il.html" class="card card-hover" style="text-decoration:none">
+      <h3 class="card-title" style="color:var(--text);margin:0;font-size:1rem">Chicago, IL</h3>
+      <p class="card-text">Cold climate · Avg 50.0°F</p>
+    </a>
+
+    <a href="service/ac-installation-boston-ma.html" class="card card-hover" style="text-decoration:none">
+      <h3 class="card-title" style="color:var(--text);margin:0;font-size:1rem">Boston, MA</h3>
+      <p class="card-text">Cold climate · Avg 52.0°F</p>
+    </a>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="ad-container ad-inline">Ad — Responsive</div>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Heat Pump vs. Furnace + AC</h2>
+      <p class="section-subtitle">Which is cheaper to install and operate in your climate? Use our calculator.</p>
+      <div class="card" style="max-width:700px">
+        <p style="color:var(--text-muted);margin-bottom:1rem">Heat pumps work efficiently in moderate climates but may need backup heat in very cold regions. Furnaces provide powerful heat but require separate AC for cooling.</p>
+        <a href="heat-pump-vs-furnace.html" style="display:inline-flex;align-items:center;gap:0.5rem;padding:0.75rem 1.5rem;background:var(--accent);color:white;border-radius:var(--radius);font-weight:600;text-decoration:none">Compare Heat Pump vs Furnace →</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="ad-container ad-leaderboard">Ad — 728×90 / 320×100</div>
+
+  <section class="section" style="background:var(--surface);border-top:1px solid var(--border)">
+    <div class="container">
+      <h2 class="section-title">Frequently Asked Questions</h2>
+      <div class="grid grid-2" style="gap:1rem">
+        <div class="card">
+          <h3 style="font-size:1rem;font-weight:700;margin-bottom:0.5rem">How accurate are these cost estimates?</h3>
+          <p style="color:var(--text-muted);font-size:0.875rem">Ranges are compiled from RS Means, contractor surveys, and HomeAdvisor/Angi data. Actual quotes vary by equipment brand, home size, ductwork condition, and local labor rates. Always get 3+ quotes.</p>
+        </div>
+        <div class="card">
+          <h3 style="font-size:1rem;font-weight:700;margin-bottom:0.5rem">Does climate really affect HVAC costs?</h3>
+          <p style="color:var(--text-muted);font-size:0.875rem">Yes. Hot climates need larger AC units and more frequent maintenance. Cold climates need higher-capacity furnaces or cold-climate heat pumps. We adjust estimates using NOAA heating/cooling degree days.</p>
+        </div>
+        <div class="card">
+          <h3 style="font-size:1rem;font-weight:700;margin-bottom:0.5rem">When should I replace vs. repair?</h3>
+          <p style="color:var(--text-muted);font-size:0.875rem">Industry rule of thumb: if repair costs exceed 50% of replacement cost and the unit is 10+ years old, replace. New units are significantly more efficient (SEER2, HSPF2 standards).</p>
+        </div>
+        <div class="card">
+          <h3 style="font-size:1rem;font-weight:700;margin-bottom:0.5rem">Are heat pumps worth it in cold climates?</h3>
+          <p style="color:var(--text-muted);font-size:0.875rem">Modern cold-climate heat pumps (HSPF 10+) work efficiently down to -15°F. In very cold regions, a dual-fuel system (heat pump + gas backup) often provides the best balance of efficiency and reliability.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">HVACcostMap</div>
+        <p class="footer-desc">HVAC service costs, heat pump calculators, and climate-driven home service guides for US metros.</p>
+      </div>
+      <div>
+        <div class="footer-heading">Tools</div>
+        <div class="footer-links">
+          <a href="index.html#services">Services</a>
+          <a href="index.html#cities">Cities</a>
+          <a href="heat-pump-vs-furnace.html">Heat Pump Calculator</a>
+          <a href="methodology.html">Methodology</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-heading">Company</div>
+        <div class="footer-links">
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-heading">Legal</div>
+        <div class="footer-links">
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Use</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 HVACcostMap. Data from Open-Meteo, NOAA, Census ACS. Not a substitute for professional HVAC quotes.
+    </div>
+  </div>
+</footer>
+<script src="/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="How MoveCostIQ calculates salary equivalence, cost-of-living indices, and housing costs for US and Canadian metros.">
+<meta name="color-scheme" content="light dark">
+<title>Methodology — Cost of Living Data Sources & Calculation | MoveCostIQ</title>
+<link rel="canonical" href="https://movecostiq.com/methodology.html">
+<link rel="stylesheet" href="/css/styles.css">
+<script>!function(){var t=localStorage.getItem('theme');if(t==='dark'||(!t||t==='system')&&matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.classList.add('dark')}()</script>
+
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a href="index.html" class="logo">
+      <span class="logo-icon">M</span>
+      MoveCostIQ
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="index.html">Home</a><a href="#comparisons">Comparisons</a><a href="#calculator">Calculator</a><a href="methodology.html" style="color:var(--accent-dark)">Methodology</a>
+    </nav>
+    <div class="header-actions">
+      <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">
+        <svg class="sun" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72 1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        <svg class="moon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Open menu" aria-expanded="false">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile">
+    <a href="index.html">Home</a><a href="#comparisons">Comparisons</a><a href="#calculator">Calculator</a><a href="methodology.html">Methodology</a>
+  </nav>
+</header>
+<div class="breadcrumbs"><div class="container"><a href="index.html">Home</a> › <span>Methodology</span></div></div>
+<main>
+  <div class="hero" style="padding:2rem 0">
+    <div class="container">
+      <h1>Methodology</h1>
+      <p class="meta">How we calculate cost-of-living indices, salary equivalence, and housing costs.</p>
+    </div>
+  </div>
+  <section class="section">
+    <div class="container">
+      <div class="content-layout">
+        <div class="article-content">
+          <h2>Data Sources</h2>
+          <h3>Cost of Living Index</h3>
+          <p>Our composite cost-of-living index is derived from:</p>
+          <ul>
+            <li><strong>Census American Community Survey (ACS)</strong> — median household income, rent, and housing cost data</li>
+            <li><strong>OECD Regional Statistics</strong> — purchasing power parity adjustments for Canadian metros</li>
+            <li><strong>CMHC Rental Market Reports</strong> (Canada) — average rents by bedroom count</li>
+            <li><strong>Regional economic indicators</strong> — state/provincial price level indices</li>
+          </ul>
+          <p>The US national average is set to 100. Canadian cities are indexed on the same scale using PPP adjustments.</p>
+
+          <h3>Component Weights</h3>
+          <table class="data-table" style="margin:1rem 0">
+            <thead><tr><th>Category</th><th>Weight</th><th>Source</th></tr></thead>
+            <tbody>
+              <tr><td>Housing</td><td>30%</td><td>Census ACS / CMHC</td></tr>
+              <tr><td>Groceries</td><td>15%</td><td>BLS / StatCan regional price indices</td></tr>
+              <tr><td>Utilities</td><td>10%</td><td>EIA / utility commission data</td></tr>
+              <tr><td>Transportation</td><td>15%</td><td>AAA / CAA cost estimates</td></tr>
+              <tr><td>Healthcare</td><td>10%</td><td>CMS / provincial health data</td></tr>
+              <tr><td>Miscellaneous</td><td>20%</td><td>Regional consumer price indices</td></tr>
+            </tbody>
+          </table>
+
+          <h2>Calculation Methods</h2>
+          <h3>Salary Equivalence</h3>
+          <p><code>Equivalent Salary = Current Salary × (New City COL Index / Current City COL Index)</code></p>
+          <p>This gives the nominal salary required in the new city to purchase the same basket of goods and services.</p>
+
+          <h3>Housing-Adjusted Salary</h3>
+          <p><code>Housing-Adjusted Salary = Current Salary × (New City Housing Index / Current City Housing Index)</code></p>
+          <p>This isolates housing costs only, useful for comparing rent/mortgage burdens.</p>
+
+          <h3>Tax Rates</h3>
+          <p>Displayed tax rates are approximate state (US) or provincial (Canada) income tax rates for median earners. They do not include:</p>
+          <ul>
+            <li>Federal income tax</li>
+            <li>Social Security / Medicare (US)</li>
+            <li>CPP / EI (Canada)</li>
+            <li>Sales tax, property tax, or local taxes</li>
+          </ul>
+
+          <h2>Limitations</h2>
+          <ul>
+            <li><strong>Not a substitute for professional advice.</strong> Always consult a financial planner and tax professional before relocating.</li>
+            <li><strong>Neighborhood variation.</strong> City-wide averages mask significant neighborhood differences. Downtown vs. suburban costs can vary 50%+.</li>
+            <li><strong>Lifestyle differences.</strong> Our index assumes an "average" consumption basket. Your actual costs depend on housing preferences, commute, family size, and spending habits.</li>
+            <li><strong>Currency.</strong> Canadian figures are shown in USD equivalent for comparison. Actual CAD costs fluctuate with exchange rates.</li>
+            <li><strong>Tax complexity.</strong> State and provincial tax systems have brackets, deductions, and credits not captured by a single rate.</li>
+          </ul>
+
+          <h2>Update Schedule</h2>
+          <p>Cost-of-living indices: Quarterly (aligned with Census ACS releases). Rent figures: Monthly. Tax rates: Annually (following legislative sessions).</p>
+          <div class="data-freshness"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Data last updated: July 25, 2026</div>
+        </div>
+        <aside>
+          <div class="ad-container ad-sidebar">Ad — 300×600</div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">MoveCostIQ</div>
+        <p class="footer-desc">Salary equivalence and cost-of-living comparisons for US and Canadian metros. Move smarter.</p>
+      </div>
+      <div>
+        <div class="footer-heading">Tools</div>
+        <div class="footer-links">
+          <a href="index.html#comparisons">City Comparisons</a>
+          <a href="index.html#calculator">Salary Calculator</a>
+          <a href="methodology.html">Methodology</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-heading">Company</div>
+        <div class="footer-links">
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-heading">Legal</div>
+        <div class="footer-links">
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Use</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 MoveCostIQ. Data from Census ACS, OECD, and regional cost indices. Not financial advice.
+    </div>
+  </div>
+</footer>
+<script src="/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Track Federal Register rules, proposed regulations, and agency notices. Free daily-updated tracker for 30+ agencies across 10 industries.">
+<meta name="color-scheme" content="light dark">
+<title>RegWatchHQ — Federal Regulation Tracker & Agency Rule Monitor</title>
+<link rel="canonical" href="https://regwatchhq.com/">
+<link rel="stylesheet" href="/css/styles.css">
+<script>!function(){var t=localStorage.getItem('theme');if(t==='dark'||(!t||t==='system')&&matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.classList.add('dark')}()</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "RegWatchHQ", "url": "https://regwatchhq.com/", "description": "Track Federal Register rules, proposed regulations, and agency notices. Free daily-updated regulatory tracker.", "potentialAction": {"@type": "SearchAction", "target": "https://regwatchhq.com/?q={search_term_string}", "query-input": "required name=search_term_string"}}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a href="index.html" class="logo">
+      <span class="logo-icon">R</span>
+      RegWatchHQ
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="index.html" style="color:var(--accent-dark)">Home</a><a href="#agencies">Agencies</a><a href="#topics">Topics</a><a href="#industries">Industries</a><a href="methodology.html">Methodology</a>
+    </nav>
+    <div class="header-actions">
+      <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">
+        <svg class="sun" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72 1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        <svg class="moon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Open menu" aria-expanded="false">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile">
+    <a href="index.html">Home</a><a href="#agencies">Agencies</a><a href="#topics">Topics</a><a href="#industries">Industries</a><a href="methodology.html">Methodology</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="container">
+      <h1>Track Federal Regulations.<br>Before They Affect Your Business.</h1>
+      <p>Daily-updated Federal Register tracker for 30+ agencies. Search rules, proposed regulations, and notices by agency or industry.</p>
+      <div class="search-box" style="max-width:600px">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" id="reg-search" placeholder="Search agencies, topics, or rule types..." autocomplete="off" aria-label="Search regulations">
+        <div id="search-results" style="display:none;position:absolute;top:calc(100%+0.5rem);left:0;right:0;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow-md);max-height:300px;overflow-y:auto;z-index:40"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ad-container ad-leaderboard">Ad — 728×90 / 320×100</div>
+
+  <section style="padding:1.5rem 0;border-bottom:1px solid var(--border)">
+    <div class="container">
+      <div class="grid grid-4" style="gap:1rem;text-align:center">
+        <div><div style="font-size:1.5rem;font-weight:800;color:var(--accent-dark)">30+</div><div style="font-size:0.875rem;color:var(--text-muted)">Agencies</div></div>
+        <div><div style="font-size:1.5rem;font-weight:800;color:var(--accent-dark)">Daily</div><div style="font-size:0.875rem;color:var(--text-muted)">Updates</div></div>
+        <div><div style="font-size:1.5rem;font-weight:800;color:var(--accent-dark)">10</div><div style="font-size:0.875rem;color:var(--text-muted)">Industry Trackers</div></div>
+        <div><div style="font-size:1.5rem;font-weight:800;color:var(--accent-dark)">Free</div><div style="font-size:0.875rem;color:var(--text-muted)">No Login</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="agencies">
+    <div class="container">
+      <h2 class="section-title">Agency Regulatory Trackers</h2>
+      <p class="section-subtitle">Monitor the most active federal rulemaking agencies. Each page shows recent rules, proposed rules, and notices.</p>
+      <div class="grid grid-3">
+        
+    <a href="agency/environmental-protection-agency.html" class="card card-hover" style="text-decoration:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
+        <h3 class="card-title" style="color:var(--text);margin:0;font-size:1rem">EPA</h3>
+        <span class="badge badge-purple">5 new</span>
+      </div>
+      <p class="card-text">The Environmental Protection Agency protects human health and safeguards the natural environment.
+
+The Environmental Protection Agency was...</p>
+    </a>
+
+    <a href="agency/federal-communications-commission.html" class="card card-hover" style="text-decoration:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
+        <h3 class="card-title" style="color:var(--text);margin:0;font-size:1rem">FCC</h3>
+        <span class="badge badge-purple">5 new</span>
+      </div>
+      <p class="card-text">The Federal Communications Commission regulates interstate and foreign communications by radio, television, wire, satellite, and cable. It i...</p>
+    </a>
+
+    <a href="agency/securities-and-exchange-commission.html" class="card card-hover" style="text-decoration:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
+        <h3 class="card-title" style="color:var(--text);margin:0;font-size:1rem">SEC</h3>
+        <span class="badge badge-purple">5 new</span>
+      </div>
+      <p class="card-text">The Securities and Exchange Commission administers Federal securities laws that seek to provide protection for investors; to ensure that sec...</p>
+    </a>
+
+    <a href="agency/food-and-drug-administration.html" class="card card-hover" style="text-decoration:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
+        <h3 class="card-title" style="color:var(--text);margin:0;font-size:1rem">FDA</h3>
+        <span class="badge badge-purple">5 new</span>
+      </div>
+      <p class="card-text">The Food and Drug Administration (FDA) is responsible for protecting the public health by ensuring the safety, efficacy, and security of hum...</p>
+    </a>
+
+    <a href="agency/federal-trade-commission.html" class="card card-hover" style="text-decoration:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
+        <h3 class="card-title" style="color:var(--text);margin:0;font-size:1rem">FTC</h3>
+        <span class="badge badge-purple">5 new</span>
+      </div>
+      <p class="card-text">The Federal Trade Commission has jurisdiction to enhance consumer welfare and protect competition in broad sectors of the economy. The Commi...</p>
+    </a>
+
+    <a href="agency/consumer-financial-protection-bureau.html" class="card card-hover" style="text-decoration:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
+        <h3 class="card-title" style="color:var(--text);margin:0;font-size:1rem">CFPB</h3>
+        <span class="badge badge-purple">5 new</span>
+      </div>
+      <p class="card-text">The Bureau of Consumer Financial Protection (CFPB) is an independent bureau within the Federal Reserve System that empowers consumers with t...</p>
+    </a>
+
+    <a href="agency/equal-employment-opportunity-commission.html" class="card card-hover" style="text-decoration:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
+        <h3 class="card-title" style="color:var(--text);margin:0;font-size:1rem">EEOC</h3>
+        <span class="badge badge-purple">5 new</span>
+      </div>
+      <p class="card-text">The Equal Employment Opportunity Commission enforces laws prohibiting employment discrimination based on race, color, gender, religion, nati...</p>
+    </a>
+
+    <a href="agency/national-labor-relations-board.html" class="card card-hover" style="text-decoration:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
+        <h3 class="card-title" style="color:var(--text);margin:0;font-size:1rem">NLRB</h3>
+        <span class="badge badge-purple">5 new</span>
+      </div>
+      <p class="card-text">The National Labor Relations Board is vested with the power to prevent and remedy unfair labor practices committed by private sector employe...</p>
+    </a>
+
+    <a href="agency/occupational-safety-and-health-administration.html" class="card card-hover" style="text-decoration:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
+        <h3 class="card-title" style="color:var(--text);margin:0;font-size:1rem">OSHA</h3>
+        <span class="badge badge-purple">5 new</span>
+      </div>
+      <p class="card-text">The Occupational Safety and Health Administration (OSHA) was created pursuant to the Occupational Safety and Health Act of 1970 (29 U.S.C. 6...</p>
+    </a>
+
+    <a href="agency/centers-for-medicare-medicaid-services.html" class="card card-hover" style="text-decoration:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
+        <h3 class="card-title" style="color:var(--text);margin:0;font-size:1rem">CMS</h3>
+        <span class="badge badge-purple">5 new</span>
+      </div>
+      <p class="card-text">The Centers for Medicare and Medicaid Services, originally designated the Health Care Finance Administration (HCFA), was established as a su...</p>
+    </a>
+
+    <a href="agency/federal-reserve-system.html" class="card card-hover" style="text-decoration:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
+        <h3 class="card-title" style="color:var(--text);margin:0;font-size:1rem">FRS</h3>
+        <span class="badge badge-purple">5 new</span>
+      </div>
+      <p class="card-text">The Federal Reserve System, the central bank of the United States, is charged with administering and formulating the Nation's credit and mon...</p>
+    </a>
+
+    <a href="agency/commodity-futures-trading-commission.html" class="card card-hover" style="text-decoration:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
+        <h3 class="card-title" style="color:var(--text);margin:0;font-size:1rem">CFTC</h3>
+        <span class="badge badge-purple">5 new</span>
+      </div>
+      <p class="card-text">The Commodity Futures Trading Commission, the Federal regulatory agency for futures trading, was established by the Commodity Futures Tradin...</p>
+    </a>
+
+      </div>
+      <p style="text-align:center;color:var(--text-muted);font-size:0.875rem;margin-top:1.5rem">Showing top 12 agencies. Full directory: 30 agencies tracked.</p>
+      <div class="data-freshness"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Data last updated: July 25, 2026</div>
+    </div>
+  </section>
+
+  <div class="ad-container ad-inline">Ad — Responsive</div>
+
+  <section class="section" id="topics" style="background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+    <div class="container">
+      <h2 class="section-title">Topic & Industry Trackers</h2>
+      <p class="section-subtitle">Cross-agency regulatory tracking by subject matter. See which agencies are active in your industry.</p>
+      <div class="grid grid-3">
+        
+    <a href="topic/environmental.html" class="card card-hover" style="text-decoration:none">
+      <h3 class="card-title" style="color:var(--text)">Environmental Regulations</h3>
+      <p class="card-text">EPA rules, Clean Air Act, NEPA, water quality standards, and climate disclosure rules.</p>
+    </a>
+
+    <a href="topic/financial.html" class="card card-hover" style="text-decoration:none">
+      <h3 class="card-title" style="color:var(--text)">Financial Services</h3>
+      <p class="card-text">SEC, CFTC, CFPB rules on disclosure, trading, lending, and consumer protection.</p>
+    </a>
+
+    <a href="topic/healthcare.html" class="card card-hover" style="text-decoration:none">
+      <h3 class="card-title" style="color:var(--text)">Healthcare & FDA</h3>
+      <p class="card-text">FDA approvals, CMS rules, drug pricing, medical device regulations, and public health orders.</p>
+    </a>
+
+    <a href="topic/labor.html" class="card card-hover" style="text-decoration:none">
+      <h3 class="card-title" style="color:var(--text)">Labor & Employment</h3>
+      <p class="card-text">DOL wage rules, OSHA standards, NLRB decisions, and EEOC guidance.</p>
+    </a>
+
+    <a href="topic/transportation.html" class="card card-hover" style="text-decoration:none">
+      <h3 class="card-title" style="color:var(--text)">Transportation</h3>
+      <p class="card-text">DOT, FAA, FMCSA rules on safety, emissions, autonomous vehicles, and infrastructure.</p>
+    </a>
+
+    <a href="topic/energy.html" class="card card-hover" style="text-decoration:none">
+      <h3 class="card-title" style="color:var(--text)">Energy & Utilities</h3>
+      <p class="card-text">DOE efficiency standards, FERC orders, grid modernization, and renewable energy policy.</p>
+    </a>
+
+    <a href="topic/agriculture.html" class="card card-hover" style="text-decoration:none">
+      <h3 class="card-title" style="color:var(--text)">Agriculture & Food</h3>
+      <p class="card-text">USDA rules, FSIS inspections, crop subsidies, and food labeling requirements.</p>
+    </a>
+
+    <a href="topic/housing.html" class="card card-hover" style="text-decoration:none">
+      <h3 class="card-title" style="color:var(--text)">Housing & Urban Development</h3>
+      <p class="card-text">HUD fair housing rules, FHA lending standards, and homelessness programs.</p>
+    </a>
+
+    <a href="topic/immigration.html" class="card card-hover" style="text-decoration:none">
+      <h3 class="card-title" style="color:var(--text)">Immigration & Border</h3>
+      <p class="card-text">DHS rules, visa policies, asylum procedures, and border security directives.</p>
+    </a>
+
+    <a href="topic/technology.html" class="card card-hover" style="text-decoration:none">
+      <h3 class="card-title" style="color:var(--text)">Technology & Telecom</h3>
+      <p class="card-text">FCC spectrum rules, FTC privacy enforcement, AI policy, and broadband regulations.</p>
+    </a>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="ad-container ad-inline">Ad — Responsive</div>
+
+  <section class="section" id="recent">
+    <div class="container">
+      <h2 class="section-title">Latest Federal Register Documents</h2>
+      <p class="section-subtitle">Most recent rules, proposed rules, and notices published across all tracked agencies.</p>
+      <div style="max-width:800px">
+        
+    <a href="https://www.federalregister.gov/documents/2026/07/27/2026-15151/sunshine-act-meetings" target="_blank" rel="noopener" class="card card-hover" style="text-decoration:none;display:block;margin-bottom:0.75rem">
+      <div style="display:flex;gap:0.5rem;align-items:center;margin-bottom:0.25rem;flex-wrap:wrap">
+        <span class="badge badge-gray">Notice</span>
+        <span style="font-size:0.75rem;color:var(--text-subtle)">2026-07-27 · Unified Carrier Registration Plan</span>
+      </div>
+      <div style="font-weight:600;color:var(--text);font-size:0.9375rem">Sunshine Act Meetings</div>
+    </a>
+
+    <a href="https://www.federalregister.gov/documents/2026/07/27/2026-15146/privacy-act-of-1974-matching-program" target="_blank" rel="noopener" class="card card-hover" style="text-decoration:none;display:block;margin-bottom:0.75rem">
+      <div style="display:flex;gap:0.5rem;align-items:center;margin-bottom:0.25rem;flex-wrap:wrap">
+        <span class="badge badge-gray">Notice</span>
+        <span style="font-size:0.75rem;color:var(--text-subtle)">2026-07-27 · Health and Human Services Department, Children and Families Administration</span>
+      </div>
+      <div style="font-weight:600;color:var(--text);font-size:0.9375rem">Privacy Act of 1974; Matching Program</div>
+    </a>
+
+    <a href="https://www.federalregister.gov/documents/2026/07/27/2026-15145/modernizing-reactor-licensing-safety-oversight-and-siting-practices-correction" target="_blank" rel="noopener" class="card card-hover" style="text-decoration:none;display:block;margin-bottom:0.75rem">
+      <div style="display:flex;gap:0.5rem;align-items:center;margin-bottom:0.25rem;flex-wrap:wrap">
+        <span class="badge badge-gray">Proposed Rule</span>
+        <span style="font-size:0.75rem;color:var(--text-subtle)">2026-07-27 · Nuclear Regulatory Commission</span>
+      </div>
+      <div style="font-weight:600;color:var(--text);font-size:0.9375rem">Modernizing Reactor Licensing, Safety Oversight, and Siting Practices; Correction</div>
+    </a>
+
+    <a href="https://www.federalregister.gov/documents/2026/07/27/2026-15144/agency-information-collection-activities-proposed-collection-comment-request-extension-rule-15c1-6" target="_blank" rel="noopener" class="card card-hover" style="text-decoration:none;display:block;margin-bottom:0.75rem">
+      <div style="display:flex;gap:0.5rem;align-items:center;margin-bottom:0.25rem;flex-wrap:wrap">
+        <span class="badge badge-gray">Notice</span>
+        <span style="font-size:0.75rem;color:var(--text-subtle)">2026-07-27 · Securities and Exchange Commission</span>
+      </div>
+      <div style="font-weight:600;color:var(--text);font-size:0.9375rem">Agency Information Collection Activities; Proposed Collection; Comment Request; Extension: Rule 15c1-6</div>
+    </a>
+
+    <a href="https://www.federalregister.gov/documents/2026/07/27/2026-15143/agency-information-collection-activities-proposed-collection-comment-request-extension-rule" target="_blank" rel="noopener" class="card card-hover" style="text-decoration:none;display:block;margin-bottom:0.75rem">
+      <div style="display:flex;gap:0.5rem;align-items:center;margin-bottom:0.25rem;flex-wrap:wrap">
+        <span class="badge badge-gray">Notice</span>
+        <span style="font-size:0.75rem;color:var(--text-subtle)">2026-07-27 · Securities and Exchange Commission</span>
+      </div>
+      <div style="font-weight:600;color:var(--text);font-size:0.9375rem">Agency Information Collection Activities; Proposed Collection; Comment Request; Extension: Rule 13f-2-Short Position and</div>
+    </a>
+
+    <a href="https://www.federalregister.gov/documents/2026/07/27/2026-15142/agency-information-collection-activities-comment-request-information-collections-employee-polygraph" target="_blank" rel="noopener" class="card card-hover" style="text-decoration:none;display:block;margin-bottom:0.75rem">
+      <div style="display:flex;gap:0.5rem;align-items:center;margin-bottom:0.25rem;flex-wrap:wrap">
+        <span class="badge badge-gray">Notice</span>
+        <span style="font-size:0.75rem;color:var(--text-subtle)">2026-07-27 · Labor Department, Wage and Hour Division</span>
+      </div>
+      <div style="font-weight:600;color:var(--text);font-size:0.9375rem">Agency Information Collection Activities; Comment Request; Information Collections: Employee Polygraph Protection Act</div>
+    </a>
+
+    <a href="https://www.federalregister.gov/documents/2026/07/27/2026-15141/proposed-extension-of-information-collection-safety-program-for-surface-mobile-equipment" target="_blank" rel="noopener" class="card card-hover" style="text-decoration:none;display:block;margin-bottom:0.75rem">
+      <div style="display:flex;gap:0.5rem;align-items:center;margin-bottom:0.25rem;flex-wrap:wrap">
+        <span class="badge badge-gray">Notice</span>
+        <span style="font-size:0.75rem;color:var(--text-subtle)">2026-07-27 · Labor Department, Mine Safety and Health Administration</span>
+      </div>
+      <div style="font-weight:600;color:var(--text);font-size:0.9375rem">Proposed Extension of Information Collection: Safety Program for Surface Mobile Equipment</div>
+    </a>
+
+    <a href="https://www.federalregister.gov/documents/2026/07/27/2026-15140/proposed-extension-of-information-collection-sealing-of-abandoned-areas" target="_blank" rel="noopener" class="card card-hover" style="text-decoration:none;display:block;margin-bottom:0.75rem">
+      <div style="display:flex;gap:0.5rem;align-items:center;margin-bottom:0.25rem;flex-wrap:wrap">
+        <span class="badge badge-gray">Notice</span>
+        <span style="font-size:0.75rem;color:var(--text-subtle)">2026-07-27 · Labor Department, Mine Safety and Health Administration</span>
+      </div>
+      <div style="font-weight:600;color:var(--text);font-size:0.9375rem">Proposed Extension of Information Collection: Sealing of Abandoned Areas</div>
+    </a>
+
+    <a href="https://www.federalregister.gov/documents/2026/07/27/2026-15139/proposed-extension-of-information-collection-safety-standards-for-underground-coal-mine" target="_blank" rel="noopener" class="card card-hover" style="text-decoration:none;display:block;margin-bottom:0.75rem">
+      <div style="display:flex;gap:0.5rem;align-items:center;margin-bottom:0.25rem;flex-wrap:wrap">
+        <span class="badge badge-gray">Notice</span>
+        <span style="font-size:0.75rem;color:var(--text-subtle)">2026-07-27 · Labor Department, Mine Safety and Health Administration</span>
+      </div>
+      <div style="font-weight:600;color:var(--text);font-size:0.9375rem">Proposed Extension of Information Collection: Safety Standards for Underground Coal Mine Ventilation-Belt Entry Used as </div>
+    </a>
+
+    <a href="https://www.federalregister.gov/documents/2026/07/27/2026-15138/proposed-extension-of-information-collection-hazard-communication-hazcom-30-cfr-part-47" target="_blank" rel="noopener" class="card card-hover" style="text-decoration:none;display:block;margin-bottom:0.75rem">
+      <div style="display:flex;gap:0.5rem;align-items:center;margin-bottom:0.25rem;flex-wrap:wrap">
+        <span class="badge badge-gray">Notice</span>
+        <span style="font-size:0.75rem;color:var(--text-subtle)">2026-07-27 · Labor Department, Mine Safety and Health Administration</span>
+      </div>
+      <div style="font-weight:600;color:var(--text);font-size:0.9375rem">Proposed Extension of Information Collection: Hazard Communication (HazCom)-30 CFR Part 47</div>
+    </a>
+
+      </div>
+      <p style="font-size:0.875rem;color:var(--text-muted);margin-top:1rem">Links open to official Federal Register publications.</p>
+    </div>
+  </section>
+
+  <div class="ad-container ad-leaderboard">Ad — 728×90 / 320×100</div>
+
+  <section class="section" style="background:var(--surface);border-top:1px solid var(--border)">
+    <div class="container">
+      <h2 class="section-title">Frequently Asked Questions</h2>
+      <div class="grid grid-2" style="gap:1rem">
+        <div class="card">
+          <h3 style="font-size:1rem;font-weight:700;margin-bottom:0.5rem">Where does the data come from?</h3>
+          <p style="color:var(--text-muted);font-size:0.875rem">All document data is sourced from the official Federal Register API (federalregister.gov) and eCFR (ecfr.gov), both public-domain U.S. government services. No paywalls or registrations required.</p>
+        </div>
+        <div class="card">
+          <h3 style="font-size:1rem;font-weight:700;margin-bottom:0.5rem">How often is the data updated?</h3>
+          <p style="color:var(--text-muted);font-size:0.875rem">The Federal Register publishes new documents daily (Mon–Fri, excluding federal holidays). Our tracker refreshes daily to capture new rules, proposed rules, and notices as they are published.</p>
+        </div>
+        <div class="card">
+          <h3 style="font-size:1rem;font-weight:700;margin-bottom:0.5rem">Can I get alerts for specific agencies?</h3>
+          <p style="color:var(--text-muted);font-size:0.875rem">We recommend subscribing directly to agency-specific RSS feeds from federalregister.gov, or using the GovDelivery service offered by many agencies for email alerts.</p>
+        </div>
+        <div class="card">
+          <h3 style="font-size:1rem;font-weight:700;margin-bottom:0.5rem">Is this legal advice?</h3>
+          <p style="color:var(--text-muted);font-size:0.875rem">No. RegWatchHQ is an informational aggregation tool. Always consult qualified legal counsel for compliance decisions. We do not interpret regulations or provide binding guidance.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">RegWatchHQ</div>
+        <p class="footer-desc">Track Federal Register rules, proposed regulations, and agency notices. Data from federalregister.gov and eCFR.</p>
+      </div>
+      <div>
+        <div class="footer-heading">Trackers</div>
+        <div class="footer-links">
+          <a href="index.html#agencies">Agency Directory</a>
+          <a href="index.html#topics">Topic Trackers</a>
+          <a href="index.html#industries">Industry Trackers</a>
+          <a href="methodology.html">Methodology</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-heading">Company</div>
+        <div class="footer-links">
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-heading">Legal</div>
+        <div class="footer-links">
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Use</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 RegWatchHQ. Data from Federal Register API and eCFR (public domain). Not legal advice.
+    </div>
+  </div>
+</footer>
+<script src="/js/app.js"></script>
+</body>
+</html>

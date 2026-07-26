@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Calculate solar panel payback, NPV, and ROI for your city. Compare 30+ U.S. metros with real irradiance data, electricity rates, and state incentives.">
+<meta name="color-scheme" content="light dark">
+<title>SolarPayback — Solar ROI Calculator by City & State</title>
+<link rel="canonical" href="https://solarpayback.com/">
+<link rel="stylesheet" href="/css/styles.css">
+<script>!function(){var t=localStorage.getItem('theme');if(t==='dark'||(!t||t==='system')&&matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.classList.add('dark')}()</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "SolarPayback", "url": "https://solarpayback.com/", "description": "Solar panel ROI calculator and payback estimator for every U.S. city. Compare state incentives, electricity rates, and solar irradiance.", "potentialAction": {"@type": "SearchAction", "target": "https://solarpayback.com/?q={search_term_string}", "query-input": "required name=search_term_string"}}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a href="index.html" class="logo">
+      <span class="logo-icon">☀</span>
+      SolarPayback
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="index.html" style="color:var(--accent-dark)">Home</a><a href="#states">States</a><a href="#metros">Metros</a><a href="#calculator">Calculator</a><a href="methodology.html">Methodology</a>
+    </nav>
+    <div class="header-actions">
+      <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">
+        <svg class="sun" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72 1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        <svg class="moon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Open menu" aria-expanded="false">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile">
+    <a href="index.html">Home</a><a href="#states">States</a><a href="#metros">Metros</a><a href="#calculator">Calculator</a><a href="methodology.html">Methodology</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="container">
+      <h1>Is Solar Worth It in Your City?<br>Calculate Your Payback.</h1>
+      <p>Real solar irradiance data from Open-Meteo + EIA electricity rates + federal & state incentives. Get a 25-year ROI estimate in seconds.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:0.75rem">
+        <a href="#metros" style="display:inline-flex;align-items:center;gap:0.5rem;padding:0.75rem 1.5rem;background:var(--accent);color:white;border-radius:var(--radius);font-weight:600;text-decoration:none">Find Your City →</a>
+        <a href="#calculator" style="display:inline-flex;align-items:center;gap:0.5rem;padding:0.75rem 1.5rem;background:var(--surface-2);color:var(--text);border:1px solid var(--border);border-radius:var(--radius);font-weight:600;text-decoration:none">Try the Calculator</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="ad-container ad-leaderboard">Ad — 728×90 / 320×100</div>
+
+  <section style="padding:1.5rem 0;border-bottom:1px solid var(--border)">
+    <div class="container">
+      <div class="grid grid-4" style="gap:1rem;text-align:center">
+        <div><div style="font-size:1.5rem;font-weight:800;color:var(--accent-dark)">30+</div><div style="font-size:0.875rem;color:var(--text-muted)">U.S. Metros</div></div>
+        <div><div style="font-size:1.5rem;font-weight:800;color:var(--accent-dark)">21</div><div style="font-size:0.875rem;color:var(--text-muted)">States Covered</div></div>
+        <div><div style="font-size:1.5rem;font-weight:800;color:var(--accent-dark)">Open-Meteo</div><div style="font-size:0.875rem;color:var(--text-muted)">Solar Data</div></div>
+        <div><div style="font-size:1.5rem;font-weight:800;color:var(--accent-dark)">Free</div><div style="font-size:0.875rem;color:var(--text-muted)">Always</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="metros">
+    <div class="container">
+      <h2 class="section-title">Top Solar Markets by ROI</h2>
+      <p class="section-subtitle">Ranked by combined solar resource and electricity rate. Higher score = faster payback.</p>
+      <div class="grid grid-3">
+        
+    <a href="metro/honolulu-hi.html" class="card card-hover" style="text-decoration:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
+        <h3 class="card-title" style="color:var(--text);margin:0">Honolulu, HI</h3>
+        <span class="badge badge-amber">5.81 hrs</span>
+      </div>
+      <p class="card-text">Electricity: $0.328/kWh · Hawaii</p>
+      <p class="card-text" style="font-size:0.75rem;margin-top:0.5rem">Solar potential score: 1.91</p>
+    </a>
+
+    <a href="metro/san-jose-ca.html" class="card card-hover" style="text-decoration:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
+        <h3 class="card-title" style="color:var(--text);margin:0">San Jose, CA</h3>
+        <span class="badge badge-amber">5.44 hrs</span>
+      </div>
+      <p class="card-text">Electricity: $0.198/kWh · California</p>
+      <p class="card-text" style="font-size:0.75rem;margin-top:0.5rem">Solar potential score: 1.08</p>
+    </a>
+
+    <a href="metro/san-diego-ca.html" class="card card-hover" style="text-decoration:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
+        <h3 class="card-title" style="color:var(--text);margin:0">San Diego, CA</h3>
+        <span class="badge badge-amber">5.4 hrs</span>
+      </div>
+      <p class="card-text">Electricity: $0.198/kWh · California</p>
+      <p class="card-text" style="font-size:0.75rem;margin-top:0.5rem">Solar potential score: 1.07</p>
+    </a>
+
+    <a href="metro/los-angeles-ca.html" class="card card-hover" style="text-decoration:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
+        <h3 class="card-title" style="color:var(--text);margin:0">Los Angeles, CA</h3>
+        <span class="badge badge-amber">5.37 hrs</span>
+      </div>
+      <p class="card-text">Electricity: $0.198/kWh · California</p>
+      <p class="card-text" style="font-size:0.75rem;margin-top:0.5rem">Solar potential score: 1.06</p>
+    </a>
+
+    <a href="metro/san-francisco-ca.html" class="card card-hover" style="text-decoration:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
+        <h3 class="card-title" style="color:var(--text);margin:0">San Francisco, CA</h3>
+        <span class="badge badge-amber">5.07 hrs</span>
+      </div>
+      <p class="card-text">Electricity: $0.198/kWh · California</p>
+      <p class="card-text" style="font-size:0.75rem;margin-top:0.5rem">Solar potential score: 1.00</p>
+    </a>
+
+    <a href="metro/boston-ma.html" class="card card-hover" style="text-decoration:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
+        <h3 class="card-title" style="color:var(--text);margin:0">Boston, MA</h3>
+        <span class="badge badge-amber">4.06 hrs</span>
+      </div>
+      <p class="card-text">Electricity: $0.224/kWh · Massachusetts</p>
+      <p class="card-text" style="font-size:0.75rem;margin-top:0.5rem">Solar potential score: 0.91</p>
+    </a>
+
+    <a href="metro/new-york-ny.html" class="card card-hover" style="text-decoration:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
+        <h3 class="card-title" style="color:var(--text);margin:0">New York, NY</h3>
+        <span class="badge badge-amber">4.11 hrs</span>
+      </div>
+      <p class="card-text">Electricity: $0.218/kWh · New York</p>
+      <p class="card-text" style="font-size:0.75rem;margin-top:0.5rem">Solar potential score: 0.90</p>
+    </a>
+
+    <a href="metro/las-vegas-nv.html" class="card card-hover" style="text-decoration:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
+        <h3 class="card-title" style="color:var(--text);margin:0">Las Vegas, NV</h3>
+        <span class="badge badge-amber">5.59 hrs</span>
+      </div>
+      <p class="card-text">Electricity: $0.158/kWh · Nevada</p>
+      <p class="card-text" style="font-size:0.75rem;margin-top:0.5rem">Solar potential score: 0.88</p>
+    </a>
+
+    <a href="metro/phoenix-az.html" class="card card-hover" style="text-decoration:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
+        <h3 class="card-title" style="color:var(--text);margin:0">Phoenix, AZ</h3>
+        <span class="badge badge-amber">5.62 hrs</span>
+      </div>
+      <p class="card-text">Electricity: $0.145/kWh · Arizona</p>
+      <p class="card-text" style="font-size:0.75rem;margin-top:0.5rem">Solar potential score: 0.81</p>
+    </a>
+
+    <a href="metro/miami-fl.html" class="card card-hover" style="text-decoration:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
+        <h3 class="card-title" style="color:var(--text);margin:0">Miami, FL</h3>
+        <span class="badge badge-amber">5.26 hrs</span>
+      </div>
+      <p class="card-text">Electricity: $0.152/kWh · Florida</p>
+      <p class="card-text" style="font-size:0.75rem;margin-top:0.5rem">Solar potential score: 0.80</p>
+    </a>
+
+    <a href="metro/albuquerque-nm.html" class="card card-hover" style="text-decoration:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
+        <h3 class="card-title" style="color:var(--text);margin:0">Albuquerque, NM</h3>
+        <span class="badge badge-amber">5.71 hrs</span>
+      </div>
+      <p class="card-text">Electricity: $0.138/kWh · New Mexico</p>
+      <p class="card-text" style="font-size:0.75rem;margin-top:0.5rem">Solar potential score: 0.79</p>
+    </a>
+
+    <a href="metro/tampa-fl.html" class="card card-hover" style="text-decoration:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
+        <h3 class="card-title" style="color:var(--text);margin:0">Tampa, FL</h3>
+        <span class="badge badge-amber">5.18 hrs</span>
+      </div>
+      <p class="card-text">Electricity: $0.152/kWh · Florida</p>
+      <p class="card-text" style="font-size:0.75rem;margin-top:0.5rem">Solar potential score: 0.79</p>
+    </a>
+
+      </div>
+      <p style="text-align:center;color:var(--text-muted);font-size:0.875rem;margin-top:1.5rem">Showing top 12 metros. Browse all 30 cities below.</p>
+      <div class="data-freshness"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Data last updated: July 25, 2026</div>
+    </div>
+  </section>
+
+  <div class="ad-container ad-inline">Ad — Responsive</div>
+
+  <section class="section" id="states" style="background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+    <div class="container">
+      <h2 class="section-title">State Incentive & Net Metering Guide</h2>
+      <p class="section-subtitle">Federal ITC is 30% nationwide. See what your state adds on top.</p>
+      <div class="grid grid-3">
+        
+    <a href="state/arizona.html" class="card card-hover" style="text-decoration:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
+        <h3 class="card-title" style="color:var(--text);margin:0">Arizona</h3>
+        <span class="badge badge-green">State ITC</span>
+      </div>
+      <p class="card-text">NEM 3.0 exported at ~75% retail</p>
+      <p class="card-text" style="font-size:0.75rem;margin-top:0.5rem">No state tax credit. APS and SRP offer battery incentives.</p>
+    </a>
+
+    <a href="state/california.html" class="card card-hover" style="text-decoration:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
+        <h3 class="card-title" style="color:var(--text);margin:0">California</h3>
+        <span class="badge badge-gray">No State ITC</span>
+      </div>
+      <p class="card-text">NEM 3.0 (export rates ~5–8¢/kWh)</p>
+      <p class="card-text" style="font-size:0.75rem;margin-top:0.5rem">SGIP battery rebates available. No state income tax credit.</p>
+    </a>
+
+    <a href="state/colorado.html" class="card card-hover" style="text-decoration:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
+        <h3 class="card-title" style="color:var(--text);margin:0">Colorado</h3>
+        <span class="badge badge-gray">No State ITC</span>
+      </div>
+      <p class="card-text">Full retail net metering</p>
+      <p class="card-text" style="font-size:0.75rem;margin-top:0.5rem">Xcel Energy offers renewable*energy credits. Property tax exemption.</p>
+    </a>
+
+    <a href="state/florida.html" class="card card-hover" style="text-decoration:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
+        <h3 class="card-title" style="color:var(--text);margin:0">Florida</h3>
+        <span class="badge badge-gray">No State ITC</span>
+      </div>
+      <p class="card-text">Retail net metering (varies by utility)</p>
+      <p class="card-text" style="font-size:0.75rem;margin-top:0.5rem">Property tax exemption. No state income tax = no state ITC.</p>
+    </a>
+
+    <a href="state/georgia.html" class="card card-hover" style="text-decoration:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
+        <h3 class="card-title" style="color:var(--text);margin:0">Georgia</h3>
+        <span class="badge badge-gray">No State ITC</span>
+      </div>
+      <p class="card-text"> avoided-cost net metering</p>
+      <p class="card-text" style="font-size:0.75rem;margin-top:0.5rem">No statewide net metering. Some utility rebates exist.</p>
+    </a>
+
+    <a href="state/hawaii.html" class="card card-hover" style="text-decoration:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
+        <h3 class="card-title" style="color:var(--text);margin:0">Hawaii</h3>
+        <span class="badge badge-green">State ITC</span>
+      </div>
+      <p class="card-text">Customer Grid Supply / CGS+</p>
+      <p class="card-text" style="font-size:0.75rem;margin-top:0.5rem">State tax credit up to $5,000. High electricity rates make solar very attractive.</p>
+    </a>
+
+    <a href="state/illinois.html" class="card card-hover" style="text-decoration:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
+        <h3 class="card-title" style="color:var(--text);margin:0">Illinois</h3>
+        <span class="badge badge-gray">No State ITC</span>
+      </div>
+      <p class="card-text">Full retail net metering</p>
+      <p class="card-text" style="font-size:0.75rem;margin-top:0.5rem">Illinois Shines SREC program. Property tax exemption.</p>
+    </a>
+
+    <a href="state/massachusetts.html" class="card card-hover" style="text-decoration:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
+        <h3 class="card-title" style="color:var(--text);margin:0">Massachusetts</h3>
+        <span class="badge badge-green">State ITC</span>
+      </div>
+      <p class="card-text">Full retail net metering</p>
+      <p class="card-text" style="font-size:0.75rem;margin-top:0.5rem">SMART program base rates. State ITC 15% up to $1,000.</p>
+    </a>
+
+    <a href="state/nevada.html" class="card card-hover" style="text-decoration:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
+        <h3 class="card-title" style="color:var(--text);margin:0">Nevada</h3>
+        <span class="badge badge-gray">No State ITC</span>
+      </div>
+      <p class="card-text">Tiered export rates (75% retail)</p>
+      <p class="card-text" style="font-size:0.75rem;margin-top:0.5rem">No state income tax. NV Energy offers battery incentives.</p>
+    </a>
+
+    <a href="state/new-york.html" class="card card-hover" style="text-decoration:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
+        <h3 class="card-title" style="color:var(--text);margin:0">New York</h3>
+        <span class="badge badge-green">State ITC</span>
+      </div>
+      <p class="card-text">Full retail net metering</p>
+      <p class="card-text" style="font-size:0.75rem;margin-top:0.5rem">NY-Sun Megawatt Block incentives. State tax credit 25% up to $5,000.</p>
+    </a>
+
+    <a href="state/north-carolina.html" class="card card-hover" style="text-decoration:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
+        <h3 class="card-title" style="color:var(--text);margin:0">North Carolina</h3>
+        <span class="badge badge-gray">No State ITC</span>
+      </div>
+      <p class="card-text">Retail net metering</p>
+      <p class="card-text" style="font-size:0.75rem;margin-top:0.5rem">Duke Energy rebates. Property tax exemption.</p>
+    </a>
+
+    <a href="state/oregon.html" class="card card-hover" style="text-decoration:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
+        <h3 class="card-title" style="color:var(--text);margin:0">Oregon</h3>
+        <span class="badge badge-gray">No State ITC</span>
+      </div>
+      <p class="card-text">Full retail net metering</p>
+      <p class="card-text" style="font-size:0.75rem;margin-top:0.5rem">Energy Trust of Oregon rebates. Property tax exemption.</p>
+    </a>
+
+    <a href="state/pennsylvania.html" class="card card-hover" style="text-decoration:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
+        <h3 class="card-title" style="color:var(--text);margin:0">Pennsylvania</h3>
+        <span class="badge badge-gray">No State ITC</span>
+      </div>
+      <p class="card-text">Full retail net metering</p>
+      <p class="card-text" style="font-size:0.75rem;margin-top:0.5rem">SREC market active. Property tax exemption.</p>
+    </a>
+
+    <a href="state/texas.html" class="card card-hover" style="text-decoration:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
+        <h3 class="card-title" style="color:var(--text);margin:0">Texas</h3>
+        <span class="badge badge-gray">No State ITC</span>
+      </div>
+      <p class="card-text">No statewide mandate (varies by utility)</p>
+      <p class="card-text" style="font-size:0.75rem;margin-top:0.5rem">No state income tax. Some municipal utilities offer rebates.</p>
+    </a>
+
+    <a href="state/washington.html" class="card card-hover" style="text-decoration:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
+        <h3 class="card-title" style="color:var(--text);margin:0">Washington</h3>
+        <span class="badge badge-gray">No State ITC</span>
+      </div>
+      <p class="card-text">Full retail net metering</p>
+      <p class="card-text" style="font-size:0.75rem;margin-top:0.5rem">Sales tax exemption. State production incentive ended 2020.</p>
+    </a>
+
+    <a href="state/wisconsin.html" class="card card-hover" style="text-decoration:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
+        <h3 class="card-title" style="color:var(--text);margin:0">Wisconsin</h3>
+        <span class="badge badge-gray">No State ITC</span>
+      </div>
+      <p class="card-text">Retail net metering</p>
+      <p class="card-text" style="font-size:0.75rem;margin-top:0.5rem">Focus on Energy rebates. Property tax exemption.</p>
+    </a>
+
+    <a href="state/new-mexico.html" class="card card-hover" style="text-decoration:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
+        <h3 class="card-title" style="color:var(--text);margin:0">New Mexico</h3>
+        <span class="badge badge-green">State ITC</span>
+      </div>
+      <p class="card-text">Full retail net metering</p>
+      <p class="card-text" style="font-size:0.75rem;margin-top:0.5rem">State tax credit 10% up to $6,000. Solar sales tax exemption.</p>
+    </a>
+
+    <a href="state/utah.html" class="card card-hover" style="text-decoration:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
+        <h3 class="card-title" style="color:var(--text);margin:0">Utah</h3>
+        <span class="badge badge-gray">No State ITC</span>
+      </div>
+      <p class="card-text">Export at ~90% retail</p>
+      <p class="card-text" style="font-size:0.75rem;margin-top:0.5rem">State tax credit ended 2021. Rocky Mountain Power transition program.</p>
+    </a>
+
+    <a href="state/tennessee.html" class="card card-hover" style="text-decoration:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
+        <h3 class="card-title" style="color:var(--text);margin:0">Tennessee</h3>
+        <span class="badge badge-gray">No State ITC</span>
+      </div>
+      <p class="card-text"> avoided-cost</p>
+      <p class="card-text" style="font-size:0.75rem;margin-top:0.5rem">TVA Green Power Providers. No state income tax.</p>
+    </a>
+
+    <a href="state/indiana.html" class="card card-hover" style="text-decoration:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
+        <h3 class="card-title" style="color:var(--text);margin:0">Indiana</h3>
+        <span class="badge badge-gray">No State ITC</span>
+      </div>
+      <p class="card-text">Retail net metering</p>
+      <p class="card-text" style="font-size:0.75rem;margin-top:0.5rem">Net metering capped. Property tax exemption.</p>
+    </a>
+
+    <a href="state/ohio.html" class="card card-hover" style="text-decoration:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
+        <h3 class="card-title" style="color:var(--text);margin:0">Ohio</h3>
+        <span class="badge badge-gray">No State ITC</span>
+      </div>
+      <p class="card-text">Retail net metering</p>
+      <p class="card-text" style="font-size:0.75rem;margin-top:0.5rem">SREC market. Property tax exemption.</p>
+    </a>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="ad-container ad-inline">Ad — Responsive</div>
+
+  <section class="section" id="calculator">
+    <div class="container">
+      <h2 class="section-title">Quick Solar ROI Calculator</h2>
+      <p class="section-subtitle">Adjust system size and cost. Assumes 30% federal tax credit. For state-specific incentives, visit your city page.</p>
+      <div class="calculator" style="max-width:700px">
+        <form id="solar-calc" data-peak-sun="5.0" data-rate="0.14" data-state-itc="0">
+          <div class="calc-row">
+            <div>
+              <label class="calc-label">System Size (kW)</label>
+              <input type="number" id="calc-size" class="calc-input" value="6" min="1" max="50" step="0.5">
+            </div>
+            <div>
+              <label class="calc-label">Cost per Watt ($)</label>
+              <input type="number" id="calc-cost" class="calc-input" value="3.00" min="1.50" max="6.00" step="0.10">
+            </div>
+          </div>
+        </form>
+        <div id="calc-output"></div>
+        <p style="font-size:0.75rem;color:var(--text-subtle);margin-top:0.75rem">Defaults: 5.0 peak sun hours, $0.14/kWh, 80% derating. Visit a city page for location-specific rates and state incentives.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="ad-container ad-leaderboard">Ad — 728×90 / 320×100</div>
+
+  <section class="section" style="background:var(--surface);border-top:1px solid var(--border)">
+    <div class="container">
+      <h2 class="section-title">Frequently Asked Questions</h2>
+      <div class="grid grid-2" style="gap:1rem">
+        <div class="card">
+          <h3 style="font-size:1rem;font-weight:700;margin-bottom:0.5rem">How accurate is the solar data?</h3>
+          <p style="color:var(--text-muted);font-size:0.875rem">Solar irradiance comes from Open-Meteo's historical archive (satellite + reanalysis models). It is a reliable proxy but not a site-specific assessment. For a precise quote, get a professional shading analysis.</p>
+        </div>
+        <div class="card">
+          <h3 style="font-size:1rem;font-weight:700;margin-bottom:0.5rem">Does the 30% federal tax credit apply to everyone?</h3>
+          <p style="color:var(--text-muted);font-size:0.875rem">The Residential Clean Energy Credit (30% through 2032) applies to federal income tax liability. You must owe enough tax to use the credit. Consult a tax professional for your situation.</p>
+        </div>
+        <div class="card">
+          <h3 style="font-size:1rem;font-weight:700;margin-bottom:0.5rem">What about battery storage?</h3>
+          <p style="color:var(--text-muted);font-size:0.875rem">Standalone batteries qualify for the 30% ITC if ≥ 3 kWh. Batteries paired with solar also qualify. This calculator focuses on PV-only ROI; battery payback depends heavily on time-of-use rates and backup value.</p>
+        </div>
+        <div class="card">
+          <h3 style="font-size:1rem;font-weight:700;margin-bottom:0.5rem">How often is incentive data updated?</h3>
+          <p style="color:var(--text-muted);font-size:0.875rem">We flag DSIRE updates quarterly. State legislatures can change programs mid-year. Always verify current incentives with your installer and state energy office before signing.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">SolarPayback</div>
+        <p class="footer-desc">Solar ROI calculators and payback estimates for every U.S. metro. Data from Open-Meteo, EIA, and DSIRE.</p>
+      </div>
+      <div>
+        <div class="footer-heading">Tools</div>
+        <div class="footer-links">
+          <a href="index.html#states">State Incentives</a>
+          <a href="index.html#metros">Metro Rankings</a>
+          <a href="methodology.html">Methodology</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-heading">Company</div>
+        <div class="footer-links">
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-heading">Legal</div>
+        <div class="footer-links">
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Use</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 SolarPayback. Data from Open-Meteo, EIA, DSIRE. Not investment advice. Incentive data subject to change; verify with your tax professional.
+    </div>
+  </div>
+</footer>
+<script src="/js/app.js"></script>
+</body>
+</html>

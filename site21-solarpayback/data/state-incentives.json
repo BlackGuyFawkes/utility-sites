@@ -1,0 +1,149 @@
+{
+  "arizona": {
+    "itc": 0.25,
+    "name": "Arizona",
+    "rebate": 0,
+    "net_metering": "NEM 3.0 exported at ~75% retail",
+    "note": "No state tax credit. APS and SRP offer battery incentives."
+  },
+  "california": {
+    "itc": 0,
+    "name": "California",
+    "rebate": 0,
+    "net_metering": "NEM 3.0 (export rates ~5\u20138\u00a2/kWh)",
+    "note": "SGIP battery rebates available. No state income tax credit."
+  },
+  "colorado": {
+    "itc": 0,
+    "name": "Colorado",
+    "rebate": 0,
+    "net_metering": "Full retail net metering",
+    "note": "Xcel Energy offers renewable*energy credits. Property tax exemption."
+  },
+  "florida": {
+    "itc": 0,
+    "name": "Florida",
+    "rebate": 0,
+    "net_metering": "Retail net metering (varies by utility)",
+    "note": "Property tax exemption. No state income tax = no state ITC."
+  },
+  "georgia": {
+    "itc": 0,
+    "name": "Georgia",
+    "rebate": 0,
+    "net_metering": " avoided-cost net metering",
+    "note": "No statewide net metering. Some utility rebates exist."
+  },
+  "hawaii": {
+    "itc": 0.35,
+    "name": "Hawaii",
+    "rebate": 0,
+    "net_metering": "Customer Grid Supply / CGS+",
+    "note": "State tax credit up to $5,000. High electricity rates make solar very attractive."
+  },
+  "illinois": {
+    "itc": 0,
+    "name": "Illinois",
+    "rebate": 0,
+    "net_metering": "Full retail net metering",
+    "note": "Illinois Shines SREC program. Property tax exemption."
+  },
+  "massachusetts": {
+    "itc": 0.15,
+    "name": "Massachusetts",
+    "rebate": 0,
+    "net_metering": "Full retail net metering",
+    "note": "SMART program base rates. State ITC 15% up to $1,000."
+  },
+  "nevada": {
+    "itc": 0,
+    "name": "Nevada",
+    "rebate": 0,
+    "net_metering": "Tiered export rates (75% retail)",
+    "note": "No state income tax. NV Energy offers battery incentives."
+  },
+  "new-york": {
+    "itc": 0.25,
+    "name": "New York",
+    "rebate": 0,
+    "net_metering": "Full retail net metering",
+    "note": "NY-Sun Megawatt Block incentives. State tax credit 25% up to $5,000."
+  },
+  "north-carolina": {
+    "itc": 0,
+    "name": "North Carolina",
+    "rebate": 0,
+    "net_metering": "Retail net metering",
+    "note": "Duke Energy rebates. Property tax exemption."
+  },
+  "oregon": {
+    "itc": 0,
+    "name": "Oregon",
+    "rebate": 0,
+    "net_metering": "Full retail net metering",
+    "note": "Energy Trust of Oregon rebates. Property tax exemption."
+  },
+  "pennsylvania": {
+    "itc": 0,
+    "name": "Pennsylvania",
+    "rebate": 0,
+    "net_metering": "Full retail net metering",
+    "note": "SREC market active. Property tax exemption."
+  },
+  "texas": {
+    "itc": 0,
+    "name": "Texas",
+    "rebate": 0,
+    "net_metering": "No statewide mandate (varies by utility)",
+    "note": "No state income tax. Some municipal utilities offer rebates."
+  },
+  "washington": {
+    "itc": 0,
+    "name": "Washington",
+    "rebate": 0,
+    "net_metering": "Full retail net metering",
+    "note": "Sales tax exemption. State production incentive ended 2020."
+  },
+  "wisconsin": {
+    "itc": 0,
+    "name": "Wisconsin",
+    "rebate": 0,
+    "net_metering": "Retail net metering",
+    "note": "Focus on Energy rebates. Property tax exemption."
+  },
+  "new-mexico": {
+    "itc": 0.1,
+    "name": "New Mexico",
+    "rebate": 0,
+    "net_metering": "Full retail net metering",
+    "note": "State tax credit 10% up to $6,000. Solar sales tax exemption."
+  },
+  "utah": {
+    "itc": 0,
+    "name": "Utah",
+    "rebate": 0,
+    "net_metering": "Export at ~90% retail",
+    "note": "State tax credit ended 2021. Rocky Mountain Power transition program."
+  },
+  "tennessee": {
+    "itc": 0,
+    "name": "Tennessee",
+    "rebate": 0,
+    "net_metering": " avoided-cost",
+    "note": "TVA Green Power Providers. No state income tax."
+  },
+  "indiana": {
+    "itc": 0,
+    "name": "Indiana",
+    "rebate": 0,
+    "net_metering": "Retail net metering",
+    "note": "Net metering capped. Property tax exemption."
+  },
+  "ohio": {
+    "itc": 0,
+    "name": "Ohio",
+    "rebate": 0,
+    "net_metering": "Retail net metering",
+    "note": "SREC market. Property tax exemption."
+  }
+}
