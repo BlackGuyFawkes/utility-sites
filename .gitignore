@@ -9,3 +9,29 @@ dist/
 **/.vite/
 **/.cache/
 site-check-report.txt
+
+# Dependencies
+**/node_modules/
+
+# Build output
+**/dist/
+**/.next/
+**/out/
+
+# Tool caches
+**/.vite/
+**/.cache/
+
+# Python
+**/.venv/
+**/__pycache__/
+**/*.pyc
+
+# Environment files
+**/.env
+**/.env.*
+!**/.env.example
+
+# Local deployment files
+site-check-report.txt
+utility-sites-import-work/
