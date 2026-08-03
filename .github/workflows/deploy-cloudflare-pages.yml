@@ -4,10 +4,6 @@ on:
   push:
     branches:
       - main
-    paths:
-      - "site*/**"
-      - ".github/workflows/deploy-cloudflare-pages.yml"
-
   workflow_dispatch:
 
 permissions:
