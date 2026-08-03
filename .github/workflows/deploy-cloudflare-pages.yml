@@ -157,6 +157,8 @@ jobs:
 
       - name: Create project if necessary
         shell: bash
+        env:
+          PROJECT_NAME: ${{ matrix.site.project }}
         run: |
           set -uo pipefail
 
