@@ -1,0 +1,72 @@
+[
+  {
+    "slug": "computer-science",
+    "name": "Computer Science",
+    "description": "Compare colleges offering computing-related programs using institution-level cost, completion, debt and earnings indicators.",
+    "cpcTier": "Premium",
+    "related": [
+      "engineering",
+      "business"
+    ]
+  },
+  {
+    "slug": "engineering",
+    "name": "Engineering",
+    "description": "Explore colleges with engineering programs and compare affordability, completion and post-college outcomes.",
+    "cpcTier": "High",
+    "related": [
+      "computer-science",
+      "business"
+    ]
+  },
+  {
+    "slug": "business",
+    "name": "Business",
+    "description": "Compare colleges associated with business programs using cost, student debt, completion and earnings benchmarks.",
+    "cpcTier": "Premium",
+    "related": [
+      "economics",
+      "computer-science"
+    ]
+  },
+  {
+    "slug": "nursing",
+    "name": "Nursing",
+    "description": "Review colleges with nursing programs and compare value indicators relevant to healthcare education decisions.",
+    "cpcTier": "Premium",
+    "related": [
+      "biology",
+      "psychology"
+    ]
+  },
+  {
+    "slug": "economics",
+    "name": "Economics",
+    "description": "Compare colleges offering economics-related study using transparent cost and outcome measures.",
+    "cpcTier": "High",
+    "related": [
+      "business",
+      "computer-science"
+    ]
+  },
+  {
+    "slug": "biology",
+    "name": "Biology",
+    "description": "Explore biology-focused colleges and compare price, completion and general post-college outcomes.",
+    "cpcTier": "High",
+    "related": [
+      "nursing",
+      "psychology"
+    ]
+  },
+  {
+    "slug": "psychology",
+    "name": "Psychology",
+    "description": "Compare colleges connected to psychology programs using affordability and student outcome benchmarks.",
+    "cpcTier": "High",
+    "related": [
+      "biology",
+      "nursing"
+    ]
+  }
+]

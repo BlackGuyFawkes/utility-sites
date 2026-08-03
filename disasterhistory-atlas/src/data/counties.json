@@ -1,0 +1,1163 @@
+[
+  {
+    "stateCode": "CA",
+    "stateName": "California",
+    "name": "Los Angeles",
+    "slug": "los-angeles",
+    "countyFips": "037",
+    "fips": "06037",
+    "apiArea": "Los Angeles (County)"
+  },
+  {
+    "stateCode": "CA",
+    "stateName": "California",
+    "name": "San Diego",
+    "slug": "san-diego",
+    "countyFips": "073",
+    "fips": "06073",
+    "apiArea": "San Diego (County)"
+  },
+  {
+    "stateCode": "CA",
+    "stateName": "California",
+    "name": "Orange",
+    "slug": "orange",
+    "countyFips": "059",
+    "fips": "06059",
+    "apiArea": "Orange (County)"
+  },
+  {
+    "stateCode": "CA",
+    "stateName": "California",
+    "name": "Riverside",
+    "slug": "riverside",
+    "countyFips": "065",
+    "fips": "06065",
+    "apiArea": "Riverside (County)"
+  },
+  {
+    "stateCode": "CA",
+    "stateName": "California",
+    "name": "San Bernardino",
+    "slug": "san-bernardino",
+    "countyFips": "071",
+    "fips": "06071",
+    "apiArea": "San Bernardino (County)"
+  },
+  {
+    "stateCode": "CA",
+    "stateName": "California",
+    "name": "Sacramento",
+    "slug": "sacramento",
+    "countyFips": "067",
+    "fips": "06067",
+    "apiArea": "Sacramento (County)"
+  },
+  {
+    "stateCode": "CA",
+    "stateName": "California",
+    "name": "Alameda",
+    "slug": "alameda",
+    "countyFips": "001",
+    "fips": "06001",
+    "apiArea": "Alameda (County)"
+  },
+  {
+    "stateCode": "CA",
+    "stateName": "California",
+    "name": "Santa Clara",
+    "slug": "santa-clara",
+    "countyFips": "085",
+    "fips": "06085",
+    "apiArea": "Santa Clara (County)"
+  },
+  {
+    "stateCode": "CA",
+    "stateName": "California",
+    "name": "San Francisco",
+    "slug": "san-francisco",
+    "countyFips": "075",
+    "fips": "06075",
+    "apiArea": "San Francisco (County)"
+  },
+  {
+    "stateCode": "CA",
+    "stateName": "California",
+    "name": "Fresno",
+    "slug": "fresno",
+    "countyFips": "019",
+    "fips": "06019",
+    "apiArea": "Fresno (County)"
+  },
+  {
+    "stateCode": "TX",
+    "stateName": "Texas",
+    "name": "Harris",
+    "slug": "harris",
+    "countyFips": "201",
+    "fips": "48201",
+    "apiArea": "Harris (County)"
+  },
+  {
+    "stateCode": "TX",
+    "stateName": "Texas",
+    "name": "Dallas",
+    "slug": "dallas",
+    "countyFips": "113",
+    "fips": "48113",
+    "apiArea": "Dallas (County)"
+  },
+  {
+    "stateCode": "TX",
+    "stateName": "Texas",
+    "name": "Tarrant",
+    "slug": "tarrant",
+    "countyFips": "439",
+    "fips": "48439",
+    "apiArea": "Tarrant (County)"
+  },
+  {
+    "stateCode": "TX",
+    "stateName": "Texas",
+    "name": "Bexar",
+    "slug": "bexar",
+    "countyFips": "029",
+    "fips": "48029",
+    "apiArea": "Bexar (County)"
+  },
+  {
+    "stateCode": "TX",
+    "stateName": "Texas",
+    "name": "Travis",
+    "slug": "travis",
+    "countyFips": "453",
+    "fips": "48453",
+    "apiArea": "Travis (County)"
+  },
+  {
+    "stateCode": "TX",
+    "stateName": "Texas",
+    "name": "Collin",
+    "slug": "collin",
+    "countyFips": "085",
+    "fips": "48085",
+    "apiArea": "Collin (County)"
+  },
+  {
+    "stateCode": "TX",
+    "stateName": "Texas",
+    "name": "Denton",
+    "slug": "denton",
+    "countyFips": "121",
+    "fips": "48121",
+    "apiArea": "Denton (County)"
+  },
+  {
+    "stateCode": "TX",
+    "stateName": "Texas",
+    "name": "El Paso",
+    "slug": "el-paso",
+    "countyFips": "141",
+    "fips": "48141",
+    "apiArea": "El Paso (County)"
+  },
+  {
+    "stateCode": "TX",
+    "stateName": "Texas",
+    "name": "Fort Bend",
+    "slug": "fort-bend",
+    "countyFips": "157",
+    "fips": "48157",
+    "apiArea": "Fort Bend (County)"
+  },
+  {
+    "stateCode": "TX",
+    "stateName": "Texas",
+    "name": "Montgomery",
+    "slug": "montgomery",
+    "countyFips": "339",
+    "fips": "48339",
+    "apiArea": "Montgomery (County)"
+  },
+  {
+    "stateCode": "FL",
+    "stateName": "Florida",
+    "name": "Miami-Dade",
+    "slug": "miami-dade",
+    "countyFips": "086",
+    "fips": "12086",
+    "apiArea": "Miami-Dade (County)"
+  },
+  {
+    "stateCode": "FL",
+    "stateName": "Florida",
+    "name": "Broward",
+    "slug": "broward",
+    "countyFips": "011",
+    "fips": "12011",
+    "apiArea": "Broward (County)"
+  },
+  {
+    "stateCode": "FL",
+    "stateName": "Florida",
+    "name": "Palm Beach",
+    "slug": "palm-beach",
+    "countyFips": "099",
+    "fips": "12099",
+    "apiArea": "Palm Beach (County)"
+  },
+  {
+    "stateCode": "FL",
+    "stateName": "Florida",
+    "name": "Hillsborough",
+    "slug": "hillsborough",
+    "countyFips": "057",
+    "fips": "12057",
+    "apiArea": "Hillsborough (County)"
+  },
+  {
+    "stateCode": "FL",
+    "stateName": "Florida",
+    "name": "Orange",
+    "slug": "orange",
+    "countyFips": "095",
+    "fips": "12095",
+    "apiArea": "Orange (County)"
+  },
+  {
+    "stateCode": "FL",
+    "stateName": "Florida",
+    "name": "Duval",
+    "slug": "duval",
+    "countyFips": "031",
+    "fips": "12031",
+    "apiArea": "Duval (County)"
+  },
+  {
+    "stateCode": "FL",
+    "stateName": "Florida",
+    "name": "Pinellas",
+    "slug": "pinellas",
+    "countyFips": "103",
+    "fips": "12103",
+    "apiArea": "Pinellas (County)"
+  },
+  {
+    "stateCode": "FL",
+    "stateName": "Florida",
+    "name": "Lee",
+    "slug": "lee",
+    "countyFips": "071",
+    "fips": "12071",
+    "apiArea": "Lee (County)"
+  },
+  {
+    "stateCode": "FL",
+    "stateName": "Florida",
+    "name": "Polk",
+    "slug": "polk",
+    "countyFips": "105",
+    "fips": "12105",
+    "apiArea": "Polk (County)"
+  },
+  {
+    "stateCode": "FL",
+    "stateName": "Florida",
+    "name": "Brevard",
+    "slug": "brevard",
+    "countyFips": "009",
+    "fips": "12009",
+    "apiArea": "Brevard (County)"
+  },
+  {
+    "stateCode": "NY",
+    "stateName": "New York",
+    "name": "Kings",
+    "slug": "kings",
+    "countyFips": "047",
+    "fips": "36047",
+    "apiArea": "Kings (County)"
+  },
+  {
+    "stateCode": "NY",
+    "stateName": "New York",
+    "name": "Queens",
+    "slug": "queens",
+    "countyFips": "081",
+    "fips": "36081",
+    "apiArea": "Queens (County)"
+  },
+  {
+    "stateCode": "NY",
+    "stateName": "New York",
+    "name": "New York",
+    "slug": "new-york",
+    "countyFips": "061",
+    "fips": "36061",
+    "apiArea": "New York (County)"
+  },
+  {
+    "stateCode": "NY",
+    "stateName": "New York",
+    "name": "Bronx",
+    "slug": "bronx",
+    "countyFips": "005",
+    "fips": "36005",
+    "apiArea": "Bronx (County)"
+  },
+  {
+    "stateCode": "NY",
+    "stateName": "New York",
+    "name": "Richmond",
+    "slug": "richmond",
+    "countyFips": "085",
+    "fips": "36085",
+    "apiArea": "Richmond (County)"
+  },
+  {
+    "stateCode": "NY",
+    "stateName": "New York",
+    "name": "Nassau",
+    "slug": "nassau",
+    "countyFips": "059",
+    "fips": "36059",
+    "apiArea": "Nassau (County)"
+  },
+  {
+    "stateCode": "NY",
+    "stateName": "New York",
+    "name": "Suffolk",
+    "slug": "suffolk",
+    "countyFips": "103",
+    "fips": "36103",
+    "apiArea": "Suffolk (County)"
+  },
+  {
+    "stateCode": "NY",
+    "stateName": "New York",
+    "name": "Westchester",
+    "slug": "westchester",
+    "countyFips": "119",
+    "fips": "36119",
+    "apiArea": "Westchester (County)"
+  },
+  {
+    "stateCode": "NY",
+    "stateName": "New York",
+    "name": "Erie",
+    "slug": "erie",
+    "countyFips": "029",
+    "fips": "36029",
+    "apiArea": "Erie (County)"
+  },
+  {
+    "stateCode": "NY",
+    "stateName": "New York",
+    "name": "Monroe",
+    "slug": "monroe",
+    "countyFips": "055",
+    "fips": "36055",
+    "apiArea": "Monroe (County)"
+  },
+  {
+    "stateCode": "IL",
+    "stateName": "Illinois",
+    "name": "Cook",
+    "slug": "cook",
+    "countyFips": "031",
+    "fips": "17031",
+    "apiArea": "Cook (County)"
+  },
+  {
+    "stateCode": "IL",
+    "stateName": "Illinois",
+    "name": "DuPage",
+    "slug": "dupage",
+    "countyFips": "043",
+    "fips": "17043",
+    "apiArea": "DuPage (County)"
+  },
+  {
+    "stateCode": "IL",
+    "stateName": "Illinois",
+    "name": "Lake",
+    "slug": "lake",
+    "countyFips": "097",
+    "fips": "17097",
+    "apiArea": "Lake (County)"
+  },
+  {
+    "stateCode": "IL",
+    "stateName": "Illinois",
+    "name": "Will",
+    "slug": "will",
+    "countyFips": "197",
+    "fips": "17197",
+    "apiArea": "Will (County)"
+  },
+  {
+    "stateCode": "PA",
+    "stateName": "Pennsylvania",
+    "name": "Philadelphia",
+    "slug": "philadelphia",
+    "countyFips": "101",
+    "fips": "42101",
+    "apiArea": "Philadelphia (County)"
+  },
+  {
+    "stateCode": "PA",
+    "stateName": "Pennsylvania",
+    "name": "Allegheny",
+    "slug": "allegheny",
+    "countyFips": "003",
+    "fips": "42003",
+    "apiArea": "Allegheny (County)"
+  },
+  {
+    "stateCode": "PA",
+    "stateName": "Pennsylvania",
+    "name": "Montgomery",
+    "slug": "montgomery",
+    "countyFips": "091",
+    "fips": "42091",
+    "apiArea": "Montgomery (County)"
+  },
+  {
+    "stateCode": "PA",
+    "stateName": "Pennsylvania",
+    "name": "Bucks",
+    "slug": "bucks",
+    "countyFips": "017",
+    "fips": "42017",
+    "apiArea": "Bucks (County)"
+  },
+  {
+    "stateCode": "PA",
+    "stateName": "Pennsylvania",
+    "name": "Delaware",
+    "slug": "delaware",
+    "countyFips": "045",
+    "fips": "42045",
+    "apiArea": "Delaware (County)"
+  },
+  {
+    "stateCode": "OH",
+    "stateName": "Ohio",
+    "name": "Cuyahoga",
+    "slug": "cuyahoga",
+    "countyFips": "035",
+    "fips": "39035",
+    "apiArea": "Cuyahoga (County)"
+  },
+  {
+    "stateCode": "OH",
+    "stateName": "Ohio",
+    "name": "Franklin",
+    "slug": "franklin",
+    "countyFips": "049",
+    "fips": "39049",
+    "apiArea": "Franklin (County)"
+  },
+  {
+    "stateCode": "OH",
+    "stateName": "Ohio",
+    "name": "Hamilton",
+    "slug": "hamilton",
+    "countyFips": "061",
+    "fips": "39061",
+    "apiArea": "Hamilton (County)"
+  },
+  {
+    "stateCode": "OH",
+    "stateName": "Ohio",
+    "name": "Summit",
+    "slug": "summit",
+    "countyFips": "153",
+    "fips": "39153",
+    "apiArea": "Summit (County)"
+  },
+  {
+    "stateCode": "OH",
+    "stateName": "Ohio",
+    "name": "Montgomery",
+    "slug": "montgomery",
+    "countyFips": "113",
+    "fips": "39113",
+    "apiArea": "Montgomery (County)"
+  },
+  {
+    "stateCode": "GA",
+    "stateName": "Georgia",
+    "name": "Fulton",
+    "slug": "fulton",
+    "countyFips": "121",
+    "fips": "13121",
+    "apiArea": "Fulton (County)"
+  },
+  {
+    "stateCode": "GA",
+    "stateName": "Georgia",
+    "name": "Gwinnett",
+    "slug": "gwinnett",
+    "countyFips": "135",
+    "fips": "13135",
+    "apiArea": "Gwinnett (County)"
+  },
+  {
+    "stateCode": "GA",
+    "stateName": "Georgia",
+    "name": "Cobb",
+    "slug": "cobb",
+    "countyFips": "067",
+    "fips": "13067",
+    "apiArea": "Cobb (County)"
+  },
+  {
+    "stateCode": "GA",
+    "stateName": "Georgia",
+    "name": "DeKalb",
+    "slug": "dekalb",
+    "countyFips": "089",
+    "fips": "13089",
+    "apiArea": "DeKalb (County)"
+  },
+  {
+    "stateCode": "GA",
+    "stateName": "Georgia",
+    "name": "Clayton",
+    "slug": "clayton",
+    "countyFips": "063",
+    "fips": "13063",
+    "apiArea": "Clayton (County)"
+  },
+  {
+    "stateCode": "NC",
+    "stateName": "North Carolina",
+    "name": "Mecklenburg",
+    "slug": "mecklenburg",
+    "countyFips": "119",
+    "fips": "37119",
+    "apiArea": "Mecklenburg (County)"
+  },
+  {
+    "stateCode": "NC",
+    "stateName": "North Carolina",
+    "name": "Wake",
+    "slug": "wake",
+    "countyFips": "183",
+    "fips": "37183",
+    "apiArea": "Wake (County)"
+  },
+  {
+    "stateCode": "NC",
+    "stateName": "North Carolina",
+    "name": "Guilford",
+    "slug": "guilford",
+    "countyFips": "081",
+    "fips": "37081",
+    "apiArea": "Guilford (County)"
+  },
+  {
+    "stateCode": "NC",
+    "stateName": "North Carolina",
+    "name": "Forsyth",
+    "slug": "forsyth",
+    "countyFips": "067",
+    "fips": "37067",
+    "apiArea": "Forsyth (County)"
+  },
+  {
+    "stateCode": "NC",
+    "stateName": "North Carolina",
+    "name": "Cumberland",
+    "slug": "cumberland",
+    "countyFips": "051",
+    "fips": "37051",
+    "apiArea": "Cumberland (County)"
+  },
+  {
+    "stateCode": "NJ",
+    "stateName": "New Jersey",
+    "name": "Bergen",
+    "slug": "bergen",
+    "countyFips": "003",
+    "fips": "34003",
+    "apiArea": "Bergen (County)"
+  },
+  {
+    "stateCode": "NJ",
+    "stateName": "New Jersey",
+    "name": "Essex",
+    "slug": "essex",
+    "countyFips": "013",
+    "fips": "34013",
+    "apiArea": "Essex (County)"
+  },
+  {
+    "stateCode": "NJ",
+    "stateName": "New Jersey",
+    "name": "Middlesex",
+    "slug": "middlesex",
+    "countyFips": "023",
+    "fips": "34023",
+    "apiArea": "Middlesex (County)"
+  },
+  {
+    "stateCode": "NJ",
+    "stateName": "New Jersey",
+    "name": "Hudson",
+    "slug": "hudson",
+    "countyFips": "017",
+    "fips": "34017",
+    "apiArea": "Hudson (County)"
+  },
+  {
+    "stateCode": "NJ",
+    "stateName": "New Jersey",
+    "name": "Monmouth",
+    "slug": "monmouth",
+    "countyFips": "025",
+    "fips": "34025",
+    "apiArea": "Monmouth (County)"
+  },
+  {
+    "stateCode": "MI",
+    "stateName": "Michigan",
+    "name": "Wayne",
+    "slug": "wayne",
+    "countyFips": "163",
+    "fips": "26163",
+    "apiArea": "Wayne (County)"
+  },
+  {
+    "stateCode": "MI",
+    "stateName": "Michigan",
+    "name": "Oakland",
+    "slug": "oakland",
+    "countyFips": "125",
+    "fips": "26125",
+    "apiArea": "Oakland (County)"
+  },
+  {
+    "stateCode": "MI",
+    "stateName": "Michigan",
+    "name": "Macomb",
+    "slug": "macomb",
+    "countyFips": "099",
+    "fips": "26099",
+    "apiArea": "Macomb (County)"
+  },
+  {
+    "stateCode": "MI",
+    "stateName": "Michigan",
+    "name": "Kent",
+    "slug": "kent",
+    "countyFips": "081",
+    "fips": "26081",
+    "apiArea": "Kent (County)"
+  },
+  {
+    "stateCode": "WA",
+    "stateName": "Washington",
+    "name": "King",
+    "slug": "king",
+    "countyFips": "033",
+    "fips": "53033",
+    "apiArea": "King (County)"
+  },
+  {
+    "stateCode": "WA",
+    "stateName": "Washington",
+    "name": "Pierce",
+    "slug": "pierce",
+    "countyFips": "053",
+    "fips": "53053",
+    "apiArea": "Pierce (County)"
+  },
+  {
+    "stateCode": "WA",
+    "stateName": "Washington",
+    "name": "Snohomish",
+    "slug": "snohomish",
+    "countyFips": "061",
+    "fips": "53061",
+    "apiArea": "Snohomish (County)"
+  },
+  {
+    "stateCode": "WA",
+    "stateName": "Washington",
+    "name": "Spokane",
+    "slug": "spokane",
+    "countyFips": "063",
+    "fips": "53063",
+    "apiArea": "Spokane (County)"
+  },
+  {
+    "stateCode": "AZ",
+    "stateName": "Arizona",
+    "name": "Maricopa",
+    "slug": "maricopa",
+    "countyFips": "013",
+    "fips": "04013",
+    "apiArea": "Maricopa (County)"
+  },
+  {
+    "stateCode": "AZ",
+    "stateName": "Arizona",
+    "name": "Pima",
+    "slug": "pima",
+    "countyFips": "019",
+    "fips": "04019",
+    "apiArea": "Pima (County)"
+  },
+  {
+    "stateCode": "AZ",
+    "stateName": "Arizona",
+    "name": "Pinal",
+    "slug": "pinal",
+    "countyFips": "021",
+    "fips": "04021",
+    "apiArea": "Pinal (County)"
+  },
+  {
+    "stateCode": "MA",
+    "stateName": "Massachusetts",
+    "name": "Middlesex",
+    "slug": "middlesex",
+    "countyFips": "017",
+    "fips": "25017",
+    "apiArea": "Middlesex (County)"
+  },
+  {
+    "stateCode": "MA",
+    "stateName": "Massachusetts",
+    "name": "Worcester",
+    "slug": "worcester",
+    "countyFips": "027",
+    "fips": "25027",
+    "apiArea": "Worcester (County)"
+  },
+  {
+    "stateCode": "MA",
+    "stateName": "Massachusetts",
+    "name": "Suffolk",
+    "slug": "suffolk",
+    "countyFips": "025",
+    "fips": "25025",
+    "apiArea": "Suffolk (County)"
+  },
+  {
+    "stateCode": "MA",
+    "stateName": "Massachusetts",
+    "name": "Essex",
+    "slug": "essex",
+    "countyFips": "009",
+    "fips": "25009",
+    "apiArea": "Essex (County)"
+  },
+  {
+    "stateCode": "VA",
+    "stateName": "Virginia",
+    "name": "Fairfax",
+    "slug": "fairfax",
+    "countyFips": "059",
+    "fips": "51059",
+    "apiArea": "Fairfax (County)"
+  },
+  {
+    "stateCode": "VA",
+    "stateName": "Virginia",
+    "name": "Prince William",
+    "slug": "prince-william",
+    "countyFips": "153",
+    "fips": "51153",
+    "apiArea": "Prince William (County)"
+  },
+  {
+    "stateCode": "VA",
+    "stateName": "Virginia",
+    "name": "Loudoun",
+    "slug": "loudoun",
+    "countyFips": "107",
+    "fips": "51107",
+    "apiArea": "Loudoun (County)"
+  },
+  {
+    "stateCode": "CO",
+    "stateName": "Colorado",
+    "name": "Denver",
+    "slug": "denver",
+    "countyFips": "031",
+    "fips": "08031",
+    "apiArea": "Denver (County)"
+  },
+  {
+    "stateCode": "CO",
+    "stateName": "Colorado",
+    "name": "El Paso",
+    "slug": "el-paso",
+    "countyFips": "041",
+    "fips": "08041",
+    "apiArea": "El Paso (County)"
+  },
+  {
+    "stateCode": "CO",
+    "stateName": "Colorado",
+    "name": "Arapahoe",
+    "slug": "arapahoe",
+    "countyFips": "005",
+    "fips": "08005",
+    "apiArea": "Arapahoe (County)"
+  },
+  {
+    "stateCode": "CO",
+    "stateName": "Colorado",
+    "name": "Jefferson",
+    "slug": "jefferson",
+    "countyFips": "059",
+    "fips": "08059",
+    "apiArea": "Jefferson (County)"
+  },
+  {
+    "stateCode": "MD",
+    "stateName": "Maryland",
+    "name": "Montgomery",
+    "slug": "montgomery",
+    "countyFips": "031",
+    "fips": "24031",
+    "apiArea": "Montgomery (County)"
+  },
+  {
+    "stateCode": "MD",
+    "stateName": "Maryland",
+    "name": "Prince George's",
+    "slug": "prince-george-s",
+    "countyFips": "033",
+    "fips": "24033",
+    "apiArea": "Prince George's (County)"
+  },
+  {
+    "stateCode": "MD",
+    "stateName": "Maryland",
+    "name": "Baltimore",
+    "slug": "baltimore",
+    "countyFips": "005",
+    "fips": "24005",
+    "apiArea": "Baltimore (County)"
+  },
+  {
+    "stateCode": "TN",
+    "stateName": "Tennessee",
+    "name": "Shelby",
+    "slug": "shelby",
+    "countyFips": "157",
+    "fips": "47157",
+    "apiArea": "Shelby (County)"
+  },
+  {
+    "stateCode": "TN",
+    "stateName": "Tennessee",
+    "name": "Davidson",
+    "slug": "davidson",
+    "countyFips": "037",
+    "fips": "47037",
+    "apiArea": "Davidson (County)"
+  },
+  {
+    "stateCode": "TN",
+    "stateName": "Tennessee",
+    "name": "Knox",
+    "slug": "knox",
+    "countyFips": "093",
+    "fips": "47093",
+    "apiArea": "Knox (County)"
+  },
+  {
+    "stateCode": "TN",
+    "stateName": "Tennessee",
+    "name": "Hamilton",
+    "slug": "hamilton",
+    "countyFips": "065",
+    "fips": "47065",
+    "apiArea": "Hamilton (County)"
+  },
+  {
+    "stateCode": "LA",
+    "stateName": "Louisiana",
+    "name": "Orleans",
+    "slug": "orleans",
+    "countyFips": "071",
+    "fips": "22071",
+    "apiArea": "Orleans (County)"
+  },
+  {
+    "stateCode": "LA",
+    "stateName": "Louisiana",
+    "name": "Jefferson",
+    "slug": "jefferson",
+    "countyFips": "051",
+    "fips": "22051",
+    "apiArea": "Jefferson (County)"
+  },
+  {
+    "stateCode": "LA",
+    "stateName": "Louisiana",
+    "name": "East Baton Rouge",
+    "slug": "east-baton-rouge",
+    "countyFips": "033",
+    "fips": "22033",
+    "apiArea": "East Baton Rouge (County)"
+  },
+  {
+    "stateCode": "LA",
+    "stateName": "Louisiana",
+    "name": "Caddo",
+    "slug": "caddo",
+    "countyFips": "017",
+    "fips": "22017",
+    "apiArea": "Caddo (County)"
+  },
+  {
+    "stateCode": "OK",
+    "stateName": "Oklahoma",
+    "name": "Oklahoma",
+    "slug": "oklahoma",
+    "countyFips": "109",
+    "fips": "40109",
+    "apiArea": "Oklahoma (County)"
+  },
+  {
+    "stateCode": "OK",
+    "stateName": "Oklahoma",
+    "name": "Tulsa",
+    "slug": "tulsa",
+    "countyFips": "143",
+    "fips": "40143",
+    "apiArea": "Tulsa (County)"
+  },
+  {
+    "stateCode": "NV",
+    "stateName": "Nevada",
+    "name": "Clark",
+    "slug": "clark",
+    "countyFips": "003",
+    "fips": "32003",
+    "apiArea": "Clark (County)"
+  },
+  {
+    "stateCode": "NV",
+    "stateName": "Nevada",
+    "name": "Washoe",
+    "slug": "washoe",
+    "countyFips": "031",
+    "fips": "32031",
+    "apiArea": "Washoe (County)"
+  },
+  {
+    "stateCode": "OR",
+    "stateName": "Oregon",
+    "name": "Multnomah",
+    "slug": "multnomah",
+    "countyFips": "051",
+    "fips": "41051",
+    "apiArea": "Multnomah (County)"
+  },
+  {
+    "stateCode": "OR",
+    "stateName": "Oregon",
+    "name": "Washington",
+    "slug": "washington",
+    "countyFips": "067",
+    "fips": "41067",
+    "apiArea": "Washington (County)"
+  },
+  {
+    "stateCode": "OR",
+    "stateName": "Oregon",
+    "name": "Clackamas",
+    "slug": "clackamas",
+    "countyFips": "005",
+    "fips": "41005",
+    "apiArea": "Clackamas (County)"
+  },
+  {
+    "stateCode": "MN",
+    "stateName": "Minnesota",
+    "name": "Hennepin",
+    "slug": "hennepin",
+    "countyFips": "053",
+    "fips": "27053",
+    "apiArea": "Hennepin (County)"
+  },
+  {
+    "stateCode": "MN",
+    "stateName": "Minnesota",
+    "name": "Ramsey",
+    "slug": "ramsey",
+    "countyFips": "123",
+    "fips": "27123",
+    "apiArea": "Ramsey (County)"
+  },
+  {
+    "stateCode": "MN",
+    "stateName": "Minnesota",
+    "name": "Dakota",
+    "slug": "dakota",
+    "countyFips": "037",
+    "fips": "27037",
+    "apiArea": "Dakota (County)"
+  },
+  {
+    "stateCode": "WI",
+    "stateName": "Wisconsin",
+    "name": "Milwaukee",
+    "slug": "milwaukee",
+    "countyFips": "079",
+    "fips": "55079",
+    "apiArea": "Milwaukee (County)"
+  },
+  {
+    "stateCode": "WI",
+    "stateName": "Wisconsin",
+    "name": "Dane",
+    "slug": "dane",
+    "countyFips": "025",
+    "fips": "55025",
+    "apiArea": "Dane (County)"
+  },
+  {
+    "stateCode": "WI",
+    "stateName": "Wisconsin",
+    "name": "Waukesha",
+    "slug": "waukesha",
+    "countyFips": "133",
+    "fips": "55133",
+    "apiArea": "Waukesha (County)"
+  },
+  {
+    "stateCode": "MO",
+    "stateName": "Missouri",
+    "name": "St. Louis",
+    "slug": "st-louis",
+    "countyFips": "189",
+    "fips": "29189",
+    "apiArea": "St. Louis (County)"
+  },
+  {
+    "stateCode": "MO",
+    "stateName": "Missouri",
+    "name": "Jackson",
+    "slug": "jackson",
+    "countyFips": "095",
+    "fips": "29095",
+    "apiArea": "Jackson (County)"
+  },
+  {
+    "stateCode": "IN",
+    "stateName": "Indiana",
+    "name": "Marion",
+    "slug": "marion",
+    "countyFips": "097",
+    "fips": "18097",
+    "apiArea": "Marion (County)"
+  },
+  {
+    "stateCode": "IN",
+    "stateName": "Indiana",
+    "name": "Lake",
+    "slug": "lake",
+    "countyFips": "089",
+    "fips": "18089",
+    "apiArea": "Lake (County)"
+  },
+  {
+    "stateCode": "IN",
+    "stateName": "Indiana",
+    "name": "Allen",
+    "slug": "allen",
+    "countyFips": "003",
+    "fips": "18003",
+    "apiArea": "Allen (County)"
+  },
+  {
+    "stateCode": "AL",
+    "stateName": "Alabama",
+    "name": "Jefferson",
+    "slug": "jefferson",
+    "countyFips": "073",
+    "fips": "01073",
+    "apiArea": "Jefferson (County)"
+  },
+  {
+    "stateCode": "AL",
+    "stateName": "Alabama",
+    "name": "Mobile",
+    "slug": "mobile",
+    "countyFips": "097",
+    "fips": "01097",
+    "apiArea": "Mobile (County)"
+  },
+  {
+    "stateCode": "AL",
+    "stateName": "Alabama",
+    "name": "Madison",
+    "slug": "madison",
+    "countyFips": "089",
+    "fips": "01089",
+    "apiArea": "Madison (County)"
+  },
+  {
+    "stateCode": "SC",
+    "stateName": "South Carolina",
+    "name": "Greenville",
+    "slug": "greenville",
+    "countyFips": "045",
+    "fips": "45045",
+    "apiArea": "Greenville (County)"
+  },
+  {
+    "stateCode": "SC",
+    "stateName": "South Carolina",
+    "name": "Richland",
+    "slug": "richland",
+    "countyFips": "079",
+    "fips": "45079",
+    "apiArea": "Richland (County)"
+  },
+  {
+    "stateCode": "SC",
+    "stateName": "South Carolina",
+    "name": "Charleston",
+    "slug": "charleston",
+    "countyFips": "019",
+    "fips": "45019",
+    "apiArea": "Charleston (County)"
+  },
+  {
+    "stateCode": "KY",
+    "stateName": "Kentucky",
+    "name": "Jefferson",
+    "slug": "jefferson",
+    "countyFips": "111",
+    "fips": "21111",
+    "apiArea": "Jefferson (County)"
+  },
+  {
+    "stateCode": "KY",
+    "stateName": "Kentucky",
+    "name": "Fayette",
+    "slug": "fayette",
+    "countyFips": "067",
+    "fips": "21067",
+    "apiArea": "Fayette (County)"
+  },
+  {
+    "stateCode": "KY",
+    "stateName": "Kentucky",
+    "name": "Kenton",
+    "slug": "kenton",
+    "countyFips": "117",
+    "fips": "21117",
+    "apiArea": "Kenton (County)"
+  }
+]

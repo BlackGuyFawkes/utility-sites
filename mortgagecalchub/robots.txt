@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Sitemap: https://mortgagecalchub.com/sitemap.xml
+Crawl-delay: 1
+Disallow: /admin/
+Disallow: /api/

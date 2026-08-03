@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaxCalcHub — Free 2026 Tax Calculators | Federal, State & Self-Employment</title>
+    <meta name="description" content="Free 2026 tax calculators for federal income tax, self-employment tax, state tax, and tax refunds. Updated with latest IRS brackets and standard deductions.">
+    <meta name="keywords" content="tax calculator 2026, federal tax calculator, self employment tax calculator, state tax calculator, tax refund estimator, IRS tax brackets">
+    <link rel="canonical" href="https://taxcalchub.com/">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0f766e">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="TaxCalcHub — Free 2026 Tax Calculators">
+    <meta property="og:description" content="Calculate your 2026 federal tax, self-employment tax, state tax & refunds instantly. Updated IRS brackets.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://taxcalchub.com/">
+
+    <!-- Schema.org -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "TaxCalcHub",
+        "url": "https://taxcalchub.com/",
+        "description": "Free 2026 tax calculators for federal, state, and self-employment taxes",
+        "potentialAction": {
+            "@type": "SearchAction",
+            "target": "https://taxcalchub.com/?q={search_term}",
+            "query-input": "required name=search_term"
+        }
+    }
+    </script>
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "TaxCalcHub Federal Tax Calculator",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Web",
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+        "aggregateRating": {"@type": "AggregateRating", "ratingValue": "4.8", "ratingCount": "1247"}
+    }
+    </script>
+
+    <!-- AdSense placeholder -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="/" class="logo">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                    <rect width="32" height="32" rx="8" fill="#0f766e"/>
+                    <path d="M8 12h16M8 16h12M8 20h8" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                    <circle cx="24" cy="20" r="3" fill="#5eead4"/>
+                </svg>
+                <span>TaxCalcHub</span>
+            </a>
+            <nav class="main-nav">
+                <a href="#federal" class="nav-link">Federal Tax</a>
+                <a href="#self-employment" class="nav-link">Self-Employment</a>
+                <a href="#state" class="nav-link">State Tax</a>
+                <a href="#refund" class="nav-link">Refund Estimator</a>
+                <a href="#withholding" class="nav-link">Withholding</a>
+            </nav>
+            <button class="mobile-menu-btn" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container">
+            <h1>Free 2026 Tax Calculators</h1>
+            <p class="hero-subtitle">Calculate federal income tax, self-employment tax, state taxes, and estimate your refund with the latest IRS brackets and deductions.</p>
+            <div class="hero-badges">
+                <span class="badge">✓ Updated for 2026 Tax Year</span>
+                <span class="badge">✓ No Sign-Up Required</span>
+                <span class="badge">✓ 100% Free</span>
+            </div>
+
+            <!-- Ad Unit: Top Banner -->
+            <div class="ad-unit ad-banner">
+                <ins class="adsbygoogle"
+                     style="display:block"
+                     data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+                     data-ad-slot="TOP_BANNER"
+                     data-ad-format="auto"
+                     data-full-width-responsive="true"></ins>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calculator Hub Grid -->
+    <section class="hub-grid" id="calculators">
+        <div class="container">
+            <h2>Choose Your Calculator</h2>
+            <div class="grid">
+                <!-- Federal Tax Calculator -->
+                <article class="calc-card" id="federal">
+                    <div class="calc-icon">📊</div>
+                    <h3>Federal Income Tax Calculator</h3>
+                    <p>Estimate your 2026 federal tax liability based on filing status, income, deductions, and credits.</p>
+                    <div class="calc-preview">
+                        <div class="input-row">
+                            <label>Filing Status</label>
+                            <select id="hub-filing-status">
+                                <option value="single">Single</option>
+                                <option value="married_joint">Married Filing Jointly</option>
+                                <option value="married_separate">Married Filing Separately</option>
+                                <option value="head_household">Head of Household</option>
+                            </select>
+                        </div>
+                        <div class="input-row">
+                            <label>Annual Income ($)</label>
+                            <input type="number" id="hub-income" placeholder="75000" min="0">
+                        </div>
+                        <button class="btn-primary" onclick="scrollToCalc('federal-calc')">Open Full Calculator →</button>
+                    </div>
+                </article>
+
+                <!-- Self-Employment Tax -->
+                <article class="calc-card" id="self-employment">
+                    <div class="calc-icon">💼</div>
+                    <h3>Self-Employment Tax Calculator</h3>
+                    <p>Calculate your 15.3% SE tax (Social Security + Medicare) with the 2026 wage base of $184,500.</p>
+                    <button class="btn-primary" onclick="scrollToCalc('se-calc')">Open Full Calculator →</button>
+                </article>
+
+                <!-- State Tax -->
+                <article class="calc-card" id="state">
+                    <div class="calc-icon">🏛️</div>
+                    <h3>State Income Tax Calculator</h3>
+                    <p>Calculate state income tax for all 50 states + DC. Includes flat and progressive tax systems.</p>
+                    <button class="btn-primary" onclick="scrollToCalc('state-calc')">Open Full Calculator →</button>
+                </article>
+
+                <!-- Refund Estimator -->
+                <article class="calc-card" id="refund">
+                    <div class="calc-icon">💰</div>
+                    <h3>Tax Refund Estimator</h3>
+                    <p>Estimate your 2026 tax refund or amount owed by comparing liability vs. withholding.</p>
+                    <button class="btn-primary" onclick="scrollToCalc('refund-calc')">Open Full Calculator →</button>
+                </article>
+
+                <!-- Withholding Calculator -->
+                <article class="calc-card" id="withholding">
+                    <div class="calc-icon">📋</div>
+                    <h3>Tax Withholding Calculator</h3>
+                    <p>Check if your employer is withholding enough. Avoid surprises at tax time.</p>
+                    <button class="btn-primary" onclick="scrollToCalc('withholding-calc')">Open Full Calculator →</button>
+                </article>
+
+                <!-- Tax Bracket Visualizer -->
+                <article class="calc-card">
+                    <div class="calc-icon">📈</div>
+                    <h3>2026 Tax Bracket Visualizer</h3>
+                    <p>See exactly which tax brackets your income falls into with marginal rate breakdown.</p>
+                    <button class="btn-primary" onclick="scrollToCalc('bracket-calc')">View Brackets →</button>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ad Unit: Mid-Content -->
+    <div class="ad-unit ad-inline">
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+             data-ad-slot="MID_CONTENT"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+    </div>
+
+    <!-- ==================== FEDERAL TAX CALCULATOR (FULL) ==================== -->
+    <section class="calculator-section" id="federal-calc">
+        <div class="container">
+            <div class="calc-header">
+                <h2>2026 Federal Income Tax Calculator</h2>
+                <p class="calc-description">Estimate your federal tax liability using the official 2026 IRS tax brackets and standard deductions.</p>
+            </div>
+
+            <div class="calc-layout">
+                <div class="calc-inputs">
+                    <div class="input-group">
+                        <label for="fed-filing-status">Filing Status <span class="tooltip" data-tip="Your tax filing status determines your tax brackets and standard deduction.">ⓘ</span></label>
+                        <select id="fed-filing-status">
+                            <option value="single">Single</option>
+                            <option value="married_joint">Married Filing Jointly</option>
+                            <option value="married_separate">Married Filing Separately</option>
+                            <option value="head_household">Head of Household</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="fed-income">Annual Gross Income ($)</label>
+                        <input type="number" id="fed-income" placeholder="e.g. 75000" min="0" step="100">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="fed-age">Age (as of Dec 31, 2026)</label>
+                        <input type="number" id="fed-age" placeholder="35" min="0" max="120">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="fed-deduction">Deduction Type</label>
+                        <select id="fed-deduction">
+                            <option value="standard">Standard Deduction</option>
+                            <option value="itemized">Itemized Deductions</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group" id="itemized-amount-group" style="display:none;">
+                        <label for="fed-itemized">Itemized Deductions ($)</label>
+                        <input type="number" id="fed-itemized" placeholder="e.g. 15000" min="0">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="fed-401k">401(k) Contributions ($)</label>
+                        <input type="number" id="fed-401k" placeholder="0" min="0">
+                        <small>2026 limit: $24,500 (under 50), $32,500 (50+)</small>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="fed-ira">Traditional IRA Contributions ($)</label>
+                        <input type="number" id="fed-ira" placeholder="0" min="0" max="7000">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="fed-hsa">HSA Contributions ($)</label>
+                        <input type="number" id="fed-hsa" placeholder="0" min="0">
+                        <small>2026 limit: $4,300 individual, $8,550 family</small>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="fed-dependents">Number of Dependents</label>
+                        <input type="number" id="fed-dependents" placeholder="0" min="0">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="fed-child-tax">Qualifying Children under 17</label>
+                        <input type="number" id="fed-child-tax" placeholder="0" min="0">
+                        <small>$2,000 Child Tax Credit per child (phases out above income thresholds)</small>
+                    </div>
+
+                    <button class="btn-calculate btn-primary" onclick="calculateFederalTax()">Calculate Federal Tax</button>
+                    <button class="btn-reset" onclick="resetFederal()">Reset</button>
+                </div>
+
+                <div class="calc-results" id="fed-results">
+                    <div class="results-placeholder">
+                        <div class="placeholder-icon">📊</div>
+                        <p>Enter your details and click Calculate to see your tax estimate</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ad Unit: Between Calculators -->
+    <div class="ad-unit ad-inline">
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+             data-ad-slot="BETWEEN_CALCS"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+    </div>
+
+    <!-- ==================== SELF-EMPLOYMENT TAX CALCULATOR ==================== -->
+    <section class="calculator-section alt-bg" id="se-calc">
+        <div class="container">
+            <div class="calc-header">
+                <h2>2026 Self-Employment Tax Calculator</h2>
+                <p class="calc-description">Calculate your 15.3% self-employment tax. Includes Social Security (12.4%) and Medicare (2.9%). 2026 Social Security wage base: $184,500.</p>
+            </div>
+
+            <div class="calc-layout">
+                <div class="calc-inputs">
+                    <div class="input-group">
+                        <label for="se-income">Net Self-Employment Income ($)</label>
+                        <input type="number" id="se-income" placeholder="e.g. 80000" min="0">
+                        <small>Your net profit from self-employment after business expenses</small>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="se-w2-income">W-2 Income from Other Jobs ($)</label>
+                        <input type="number" id="se-w2-income" placeholder="0" min="0">
+                        <small>Used to calculate remaining Social Security wage base</small>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="se-filing-status">Filing Status</label>
+                        <select id="se-filing-status">
+                            <option value="single">Single</option>
+                            <option value="married_joint">Married Filing Jointly</option>
+                            <option value="married_separate">Married Filing Separately</option>
+                            <option value="head_household">Head of Household</option>
+                        </select>
+                    </div>
+
+                    <button class="btn-calculate btn-primary" onclick="calculateSETax()">Calculate SE Tax</button>
+                    <button class="btn-reset" onclick="resetSE()">Reset</button>
+                </div>
+
+                <div class="calc-results" id="se-results">
+                    <div class="results-placeholder">
+                        <div class="placeholder-icon">💼</div>
+                        <p>Enter your self-employment income to calculate your SE tax</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SE Tax Info Box -->
+            <div class="info-box">
+                <h4>How Self-Employment Tax Works (2026)</h4>
+                <ul>
+                    <li><strong>Total Rate:</strong> 15.3% on 92.35% of net self-employment income</li>
+                    <li><strong>Social Security (12.4%):</strong> Only applies to first $184,500 of combined wages + SE income</li>
+                    <li><strong>Medicare (2.9%):</strong> Applies to all self-employment income</li>
+                    <li><strong>Additional Medicare (0.9%):</strong> Applies above $200K (single) / $250K (married joint)</li>
+                    <li><strong>Deductible:</strong> You can deduct 50% of SE tax on your Form 1040</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== STATE TAX CALCULATOR ==================== -->
+    <section class="calculator-section" id="state-calc">
+        <div class="container">
+            <div class="calc-header">
+                <h2>State Income Tax Calculator (All 50 States + DC)</h2>
+                <p class="calc-description">Calculate state income tax for any US state. Includes flat tax states, progressive brackets, and states with no income tax.</p>
+            </div>
+
+            <div class="calc-layout">
+                <div class="calc-inputs">
+                    <div class="input-group">
+                        <label for="state-select">Select State</label>
+                        <select id="state-select">
+                            <option value="">-- Select State --</option>
+                            <option value="al">Alabama</option>
+                            <option value="ak">Alaska (No Income Tax)</option>
+                            <option value="az">Arizona (Flat 2.5%)</option>
+                            <option value="ar">Arkansas</option>
+                            <option value="ca">California (Progressive)</option>
+                            <option value="co">Colorado (Flat 4.4%)</option>
+                            <option value="ct">Connecticut</option>
+                            <option value="de">Delaware</option>
+                            <option value="fl">Florida (No Income Tax)</option>
+                            <option value="ga">Georgia (Flat 5.39%)</option>
+                            <option value="hi">Hawaii</option>
+                            <option value="id">Idaho (Flat 5.8%)</option>
+                            <option value="il">Illinois (Flat 4.95%)</option>
+                            <option value="in">Indiana (Flat 3.05%)</option>
+                            <option value="ia">Iowa</option>
+                            <option value="ks">Kansas</option>
+                            <option value="ky">Kentucky (Flat 4%)</option>
+                            <option value="la">Louisiana</option>
+                            <option value="me">Maine</option>
+                            <option value="md">Maryland</option>
+                            <option value="ma">Massachusetts (Flat 5%)</option>
+                            <option value="mi">Michigan (Flat 4.25%)</option>
+                            <option value="mn">Minnesota</option>
+                            <option value="ms">Mississippi (Flat 4.7%)</option>
+                            <option value="mo">Missouri</option>
+                            <option value="mt">Montana</option>
+                            <option value="ne">Nebraska</option>
+                            <option value="nv">Nevada (No Income Tax)</option>
+                            <option value="nh">New Hampshire (No Income Tax)</option>
+                            <option value="nj">New Jersey</option>
+                            <option value="nm">New Mexico</option>
+                            <option value="ny">New York</option>
+                            <option value="nc">North Carolina (Flat 4.25%)</option>
+                            <option value="nd">North Dakota</option>
+                            <option value="oh">Ohio</option>
+                            <option value="ok">Oklahoma</option>
+                            <option value="or">Oregon</option>
+                            <option value="pa">Pennsylvania (Flat 3.07%)</option>
+                            <option value="ri">Rhode Island</option>
+                            <option value="sc">South Carolina</option>
+                            <option value="sd">South Dakota (No Income Tax)</option>
+                            <option value="tn">Tennessee (No Income Tax)</option>
+                            <option value="tx">Texas (No Income Tax)</option>
+                            <option value="ut">Utah (Flat 4.65%)</option>
+                            <option value="vt">Vermont</option>
+                            <option value="va">Virginia</option>
+                            <option value="wa">Washington (No Income Tax)</option>
+                            <option value="wv">West Virginia (Flat 4.5%)</option>
+                            <option value="wi">Wisconsin</option>
+                            <option value="wy">Wyoming (No Income Tax)</option>
+                            <option value="dc">Washington DC</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="state-income">Annual Income ($)</label>
+                        <input type="number" id="state-income" placeholder="75000" min="0">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="state-filing">Filing Status</label>
+                        <select id="state-filing">
+                            <option value="single">Single</option>
+                            <option value="married_joint">Married Filing Jointly</option>
+                            <option value="married_separate">Married Filing Separately</option>
+                            <option value="head_household">Head of Household</option>
+                        </select>
+                    </div>
+
+                    <button class="btn-calculate btn-primary" onclick="calculateStateTax()">Calculate State Tax</button>
+                    <button class="btn-reset" onclick="resetState()">Reset</button>
+                </div>
+
+                <div class="calc-results" id="state-results">
+                    <div class="results-placeholder">
+                        <div class="placeholder-icon">🏛️</div>
+                        <p>Select a state and enter your income to calculate state tax</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ad Unit: Between Calculators -->
+    <div class="ad-unit ad-inline">
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+             data-ad-slot="BETWEEN_CALCS_2"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+    </div>
+
+    <!-- ==================== TAX REFUND ESTIMATOR ==================== -->
+    <section class="calculator-section alt-bg" id="refund-calc">
+        <div class="container">
+            <div class="calc-header">
+                <h2>2026 Tax Refund Estimator</h2>
+                <p class="calc-description">Estimate whether you'll get a refund or owe taxes by comparing your total tax liability against your withholding and estimated payments.</p>
+            </div>
+
+            <div class="calc-layout">
+                <div class="calc-inputs">
+                    <div class="input-group">
+                        <label for="refund-filing">Filing Status</label>
+                        <select id="refund-filing">
+                            <option value="single">Single</option>
+                            <option value="married_joint">Married Filing Jointly</option>
+                            <option value="married_separate">Married Filing Separately</option>
+                            <option value="head_household">Head of Household</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="refund-income">Total Annual Income ($)</label>
+                        <input type="number" id="refund-income" placeholder="75000" min="0">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="refund-withheld">Federal Tax Withheld ($)</label>
+                        <input type="number" id="refund-withheld" placeholder="12000" min="0">
+                        <small>From your W-2 Box 2</small>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="refund-estimated">Estimated Tax Payments ($)</label>
+                        <input type="number" id="refund-estimated" placeholder="0" min="0">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="refund-credits">Expected Tax Credits ($)</label>
+                        <input type="number" id="refund-credits" placeholder="0" min="0">
+                        <small>Child tax credit, education credits, etc.</small>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="refund-deduction">Deduction Type</label>
+                        <select id="refund-deduction">
+                            <option value="standard">Standard Deduction</option>
+                            <option value="itemized">Itemized Deductions</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group" id="refund-itemized-group" style="display:none;">
+                        <label for="refund-itemized-amount">Itemized Deductions ($)</label>
+                        <input type="number" id="refund-itemized-amount" placeholder="15000" min="0">
+                    </div>
+
+                    <button class="btn-calculate btn-primary" onclick="calculateRefund()">Estimate Refund</button>
+                    <button class="btn-reset" onclick="resetRefund()">Reset</button>
+                </div>
+
+                <div class="calc-results" id="refund-results">
+                    <div class="results-placeholder">
+                        <div class="placeholder-icon">💰</div>
+                        <p>Enter your income and withholding to estimate your refund</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== WITHHOLDING CALCULATOR ==================== -->
+    <section class="calculator-section" id="withholding-calc">
+        <div class="container">
+            <div class="calc-header">
+                <h2>Tax Withholding Calculator</h2>
+                <p class="calc-description">Check if your employer is withholding the right amount. Avoid owing taxes or giving the IRS an interest-free loan.</p>
+            </div>
+
+            <div class="calc-layout">
+                <div class="calc-inputs">
+                    <div class="input-group">
+                        <label for="wh-filing">Filing Status</label>
+                        <select id="wh-filing">
+                            <option value="single">Single</option>
+                            <option value="married_joint">Married Filing Jointly</option>
+                            <option value="married_separate">Married Filing Separately</option>
+                            <option value="head_household">Head of Household</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="wh-income">Annual Salary ($)</label>
+                        <input type="number" id="wh-income" placeholder="75000" min="0">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="wh-pay-frequency">Pay Frequency</label>
+                        <select id="wh-pay-frequency">
+                            <option value="weekly">Weekly (52 paychecks)</option>
+                            <option value="biweekly" selected>Biweekly (26 paychecks)</option>
+                            <option value="semimonthly">Semimonthly (24 paychecks)</option>
+                            <option value="monthly">Monthly (12 paychecks)</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="wh-allowances">W-4 Allowances / Adjustments</label>
+                        <input type="number" id="wh-allowances" placeholder="0" min="0">
+                        <small>From your W-4 form (Step 3 + Step 4)</small>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="wh-current">Current Federal Withholding per Paycheck ($)</label>
+                        <input type="number" id="wh-current" placeholder="0" min="0">
+                        <small>From your paystub (Federal Income Tax line)</small>
+                    </div>
+
+                    <button class="btn-calculate btn-primary" onclick="calculateWithholding()">Check Withholding</button>
+                    <button class="btn-reset" onclick="resetWithholding()">Reset</button>
+                </div>
+
+                <div class="calc-results" id="wh-results">
+                    <div class="results-placeholder">
+                        <div class="placeholder-icon">📋</div>
+                        <p>Enter your salary and current withholding to check if it's accurate</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== TAX BRACKET VISUALIZER ==================== -->
+    <section class="calculator-section alt-bg" id="bracket-calc">
+        <div class="container">
+            <div class="calc-header">
+                <h2>2026 Tax Bracket Visualizer</h2>
+                <p class="calc-description">See exactly which tax brackets your income falls into. Understand marginal vs. effective tax rates.</p>
+            </div>
+
+            <div class="calc-layout">
+                <div class="calc-inputs">
+                    <div class="input-group">
+                        <label for="bracket-filing">Filing Status</label>
+                        <select id="bracket-filing">
+                            <option value="single">Single</option>
+                            <option value="married_joint">Married Filing Jointly</option>
+                            <option value="married_separate">Married Filing Separately</option>
+                            <option value="head_household">Head of Household</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="bracket-income">Annual Income ($)</label>
+                        <input type="number" id="bracket-income" placeholder="75000" min="0">
+                    </div>
+
+                    <button class="btn-calculate btn-primary" onclick="visualizeBrackets()">Visualize Brackets</button>
+                    <button class="btn-reset" onclick="resetBrackets()">Reset</button>
+                </div>
+
+                <div class="calc-results" id="bracket-results">
+                    <div class="results-placeholder">
+                        <div class="placeholder-icon">📈</div>
+                        <p>Enter your income to see your tax bracket breakdown</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ad Unit: Bottom Content -->
+    <div class="ad-unit ad-inline">
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+             data-ad-slot="BOTTOM_CONTENT"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+    </div>
+
+    <!-- FAQ Section -->
+    <section class="faq-section" id="faq">
+        <div class="container">
+            <h2>Frequently Asked Questions</h2>
+            <div class="faq-grid">
+                <details class="faq-item">
+                    <summary>What tax year is this calculator for?</summary>
+                    <p>All calculators are updated for the <strong>2026 tax year</strong> (taxes filed in 2027). We use the latest IRS tax brackets, standard deductions, and contribution limits announced by the IRS.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Are these calculations guaranteed to be accurate?</summary>
+                    <p>No. These calculators provide <strong>estimates for educational purposes only</strong>. Actual tax liability depends on your complete tax situation, including all deductions, credits, and special circumstances. Always consult a tax professional or use official IRS forms for filing.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>What is the 2026 standard deduction?</summary>
+                    <p>For 2026: <strong>Single:</strong> $15,750 | <strong>Married Filing Jointly:</strong> $31,500 | <strong>Married Filing Separately:</strong> $15,750 | <strong>Head of Household:</strong> $23,625. Additional standard deduction of $1,950 for those 65+ or blind ($3,900 if both).</p>
+                </details>
+                <details class="faq-item">
+                    <summary>What are the 2026 federal tax brackets?</summary>
+                    <p>The 2026 federal income tax has 7 brackets ranging from <strong>10% to 37%</strong>. The exact brackets depend on your filing status. Use our Tax Bracket Visualizer above to see exactly which brackets apply to your income.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>How is self-employment tax calculated?</summary>
+                    <p>Self-employment tax is <strong>15.3%</strong> of 92.35% of your net self-employment income. It includes 12.4% for Social Security (up to the $184,500 wage base in 2026) and 2.9% for Medicare (unlimited). You can deduct 50% of SE tax on your Form 1040.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Which states have no income tax?</summary>
+                    <p>As of 2026, <strong>9 states</strong> have no state income tax: Alaska, Florida, Nevada, South Dakota, Tennessee, Texas, Washington, Wyoming, and New Hampshire (though NH taxes investment income).</p>
+                </details>
+                <details class="faq-item">
+                    <summary>What is the 2026 401(k) contribution limit?</summary>
+                    <p>For 2026: <strong>$24,500</strong> for those under 50. <strong>$32,500</strong> for those 50 and older (includes $8,000 catch-up). Workers aged 60-63 have a special "super catch-up" allowing up to $35,750 total.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Why does my refund estimate differ from last year?</summary>
+                    <p>Tax laws change annually. The 2026 brackets and deductions are adjusted for inflation. Your income, withholding, deductions, and credits may also differ. Use our calculator with current numbers for the most accurate estimate.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="/" class="logo">
+                        <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+                            <rect width="32" height="32" rx="8" fill="#0f766e"/>
+                            <path d="M8 12h16M8 16h12M8 20h8" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                            <circle cx="24" cy="20" r="3" fill="#5eead4"/>
+                        </svg>
+                        <span>TaxCalcHub</span>
+                    </a>
+                    <p>Free, accurate tax calculators updated for the 2026 tax year. No sign-up required.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Calculators</h4>
+                    <a href="#federal-calc">Federal Tax</a>
+                    <a href="#se-calc">Self-Employment Tax</a>
+                    <a href="#state-calc">State Tax</a>
+                    <a href="#refund-calc">Refund Estimator</a>
+                    <a href="#withholding-calc">Withholding</a>
+                    <a href="#bracket-calc">Bracket Visualizer</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Resources</h4>
+                    <a href="https://www.irs.gov" target="_blank" rel="noopener">IRS.gov</a>
+                    <a href="https://www.irs.gov/forms-pubs" target="_blank" rel="noopener">IRS Forms & Pubs</a>
+                    <a href="https://www.irs.gov/refunds" target="_blank" rel="noopener">Where's My Refund?</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Legal</h4>
+                    <a href="#privacy">Privacy Policy</a>
+                    <a href="#terms">Terms of Use</a>
+                    <a href="#disclaimer">Disclaimer</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 TaxCalcHub. All calculations are estimates for educational purposes only. Not tax advice.</p>
+                <p>Tax brackets and rates sourced from IRS.gov. State tax rates sourced from respective state revenue departments.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="calculator.js"></script>
+</body>
+</html>

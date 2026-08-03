@@ -1,0 +1,20 @@
+import statesData from '../data/states.json';
+import countiesData from '../data/counties.json';
+import generatedCounties from '../data/generated-counties.json';
+import hazardsData from '../data/hazards.json';
+import yearsData from '../data/years.json';
+import { slugify } from './format';
+
+export const states = statesData;
+export const counties = [...countiesData, ...generatedCounties].filter((item, index, rows) => rows.findIndex((row) => row.stateCode === item.stateCode && row.slug === item.slug) === index);
+export const hazards = hazardsData;
+export const years = yearsData;
+export const stateByCode = (code) => states.find((state) => state.code === String(code || '').toUpperCase());
+export const stateBySlug = (slug) => states.find((state) => state.slug === slug);
+export const countyBySlug = (stateCode, slug) => counties.find((county) => county.stateCode === String(stateCode || '').toUpperCase() && county.slug === slug);
+export const hazardBySlug = (slug) => hazards.find((hazard) => hazard.slug === slug);
+export const statePath = (state) => `/state/${state.slug || String(state.code).toLowerCase()}`;
+export const countyPath = (county) => `/county/${county.stateCode.toLowerCase()}/${county.slug}`;
+export const hazardPath = (hazard) => `/hazard/${hazard.slug}`;
+export const yearPath = (year) => `/year/${year}`;
+export const disasterPath = (disaster) => `/disaster/${disaster.disasterNumber}/${slugify(disaster.title || 'fema-disaster')}`;

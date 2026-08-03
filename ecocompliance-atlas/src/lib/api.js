@@ -1,0 +1,4 @@
+import { PREVIEW_FACILITIES } from '../data/seedFacilities';
+async function request(params){const url=new URL('/api/echo',window.location.origin);Object.entries(params).forEach(([k,v])=>{if(v!==undefined&&v!==null&&v!=='')url.searchParams.set(k,v)});try{const response=await fetch(url);if(!response.ok)throw new Error(`HTTP ${response.status}`);return await response.json()}catch(error){return{preview:true,error:error.message,source:'Fictional interface preview',summary:{total:PREVIEW_FACILITIES.length},items:PREVIEW_FACILITIES}}}
+export const fetchFacilities=params=>request({action:'facilities',...params});
+export async function fetchFacility(registryId){const data=await request({action:'facility',registryId});if(data.preview){return{...data,item:PREVIEW_FACILITIES.find(f=>f.registryId===registryId)||PREVIEW_FACILITIES[0]}}return data}

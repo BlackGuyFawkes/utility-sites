@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retirement Savings Calculator 2026 — Project Your Nest Egg & Social Security</title>
+    <meta name="description" content="Free retirement savings calculator for 2026. Project your 401(k), IRA, Social Security benefits, and withdrawal strategy. Includes 2026 IRS contribution limits.">
+    <meta name="keywords" content="retirement calculator, 401k calculator, social security estimator, retirement savings, nest egg projection, 2026 retirement planning">
+    <link rel="canonical" href="https://retirecalc.io/">
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Retirement Savings Calculator 2026">
+    <meta property="og:description" content="Project your retirement nest egg, Social Security, and withdrawal strategy with our free 2026 calculator.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://retirecalc.io/">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Retirement Savings Calculator 2026",
+        "description": "Free retirement savings calculator projecting 401(k), IRA, Social Security benefits and withdrawal strategies for 2026.",
+        "url": "https://retirecalc.io/",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Any",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "What is the 401(k) contribution limit for 2026?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "The 2026 401(k) contribution limit is $24,500 for individuals under 50. Those aged 50 and over can contribute an additional $8,000 catch-up, for a total of $32,500."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "How much Social Security will I get at full retirement age?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Your Social Security benefit at full retirement age (67 for those born 1960+) is based on your highest 35 years of earnings, adjusted for inflation. Use our calculator to estimate your specific benefit."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "What is the 4% rule for retirement withdrawals?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "The 4% rule suggests withdrawing 4% of your retirement portfolio in the first year, then adjusting for inflation annually. This strategy historically provided 30 years of income in most market scenarios."
+                }
+            }
+        ]
+    }
+    </script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <a href="/" class="logo">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                    <circle cx="16" cy="16" r="14" stroke="#2563eb" stroke-width="2.5"/>
+                    <path d="M10 20c2-4 4-6 6-6s4 2 6 6" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round"/>
+                    <circle cx="16" cy="12" r="2" fill="#2563eb"/>
+                </svg>
+                <span>RetireCalc</span>
+            </a>
+            <nav class="main-nav">
+                <a href="/">Calculator</a>
+                <a href="articles/2026-401k-limits.html">2026 401(k) Limits</a>
+                <a href="articles/social-security-estimate.html">Social Security</a>
+                <a href="articles/withdrawal-strategies.html">Withdrawal Strategies</a>
+                <a href="articles/retirement-checklist.html">Checklist</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <h1>Retirement Savings Calculator 2026</h1>
+                <p class="hero-sub">Project your nest egg, estimate Social Security, and plan your withdrawal strategy. Updated with 2026 IRS limits and SSA formulas.</p>
+                <div class="trust-badges">
+                    <span class="badge">2026 IRS Limits</span>
+                    <span class="badge">SSA Formulas</span>
+                    <span class="badge">Free & Private</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Calculator Section -->
+        <section class="calculator-section">
+            <div class="container">
+                <div class="calc-layout">
+                    <!-- Inputs Panel -->
+                    <div class="inputs-panel">
+                        <h2>Your Retirement Plan</h2>
+
+                        <div class="input-group">
+                            <label for="currentAge">Current Age</label>
+                            <input type="number" id="currentAge" value="35" min="18" max="80">
+                        </div>
+
+                        <div class="input-group">
+                            <label for="retirementAge">Retirement Age</label>
+                            <input type="number" id="retirementAge" value="67" min="50" max="80">
+                        </div>
+
+                        <div class="input-group">
+                            <label for="currentSalary">Current Annual Salary ($)</label>
+                            <input type="number" id="currentSalary" value="75000" min="0" step="1000">
+                        </div>
+
+                        <div class="input-group">
+                            <label for="salaryGrowth">Expected Salary Growth (%/year)</label>
+                            <input type="number" id="salaryGrowth" value="3" min="0" max="15" step="0.1">
+                        </div>
+
+                        <div class="input-group">
+                            <label for="current401k">Current 401(k) Balance ($)</label>
+                            <input type="number" id="current401k" value="50000" min="0" step="1000">
+                        </div>
+
+                        <div class="input-group">
+                            <label for="currentIRA">Current IRA Balance ($)</label>
+                            <input type="number" id="currentIRA" value="25000" min="0" step="1000">
+                        </div>
+
+                        <div class="input-group">
+                            <label for="currentOther">Other Retirement Savings ($)</label>
+                            <input type="number" id="currentOther" value="10000" min="0" step="1000">
+                        </div>
+
+                        <div class="input-group">
+                            <label for="contribution401k">Annual 401(k) Contribution ($)</label>
+                            <input type="number" id="contribution401k" value="19500" min="0" step="500">
+                            <small class="hint">2026 limit: $24,500 ($32,500 age 50+)</small>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="contributionIRA">Annual IRA Contribution ($)</label>
+                            <input type="number" id="contributionIRA" value="7000" min="0" step="500">
+                            <small class="hint">2026 limit: $7,000 ($8,000 age 50+)</small>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="employerMatch">Employer 401(k) Match (%)</label>
+                            <input type="number" id="employerMatch" value="4" min="0" max="100" step="0.5">
+                        </div>
+
+                        <div class="input-group">
+                            <label for="returnRate">Expected Annual Return (%)</label>
+                            <input type="number" id="returnRate" value="7" min="0" max="15" step="0.1">
+                            <small class="hint">Historical S&P 500 average: ~10% (inflation-adjusted ~7%)</small>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="inflation">Expected Inflation (%)</label>
+                            <input type="number" id="inflation" value="2.5" min="0" max="10" step="0.1">
+                        </div>
+
+                        <div class="input-group">
+                            <label for="withdrawalRate">Withdrawal Rate (%)</label>
+                            <input type="number" id="withdrawalRate" value="4" min="1" max="10" step="0.1">
+                            <small class="hint">4% rule = 30 years of income historically</small>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="lifeExpectancy">Life Expectancy</label>
+                            <input type="number" id="lifeExpectancy" value="90" min="70" max="110">
+                        </div>
+
+                        <button id="calculateBtn" class="btn-primary">Calculate Retirement Projection</button>
+                        <button id="resetBtn" class="btn-secondary">Reset</button>
+                    </div>
+
+                    <!-- Results Panel -->
+                    <div class="results-panel" id="resultsPanel">
+                        <h2>Your Retirement Projection</h2>
+
+                        <div class="summary-cards">
+                            <div class="summary-card highlight">
+                                <div class="card-label">Projected Nest Egg at Retirement</div>
+                                <div class="card-value" id="totalAtRetirement">$0</div>
+                                <div class="card-detail">Combined 401(k), IRA & other savings</div>
+                            </div>
+                            <div class="summary-card">
+                                <div class="card-label">Est. Social Security (Monthly)</div>
+                                <div class="card-value" id="ssMonthly">$0</div>
+                                <div class="card-detail">At full retirement age (67)</div>
+                            </div>
+                            <div class="summary-card">
+                                <div class="card-label">Annual Retirement Income</div>
+                                <div class="card-value" id="annualIncome">$0</div>
+                                <div class="card-detail">Portfolio + Social Security</div>
+                            </div>
+                            <div class="summary-card">
+                                <div class="card-label">Monthly Retirement Income</div>
+                                <div class="card-value" id="monthlyIncome">$0</div>
+                                <div class="card-detail">In today's dollars</div>
+                            </div>
+                            <div class="summary-card">
+                                <div class="card-label">Years of Retirement</div>
+                                <div class="card-value" id="retirementYears">0</div>
+                                <div class="card-detail">From retirement to life expectancy</div>
+                            </div>
+                            <div class="summary-card">
+                                <div class="card-label">Total Contributions</div>
+                                <div class="card-value" id="totalContributions">$0</div>
+                                <div class="card-detail">Your deposits + employer match</div>
+                            </div>
+                        </div>
+
+                        <div class="chart-container">
+                            <h3>Portfolio Growth Over Time</h3>
+                            <canvas id="growthChart" width="600" height="300"></canvas>
+                        </div>
+
+                        <div class="breakdown-section">
+                            <h3>Year-by-Year Breakdown</h3>
+                            <div class="table-wrapper">
+                                <table id="breakdownTable">
+                                    <thead>
+                                        <tr>
+                                            <th>Age</th>
+                                            <th>Salary</th>
+                                            <th>401(k) Contrib</th>
+                                            <th>Employer Match</th>
+                                            <th>IRA Contrib</th>
+                                            <th>Total Balance</th>
+                                            <th>SS Estimate</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="breakdownBody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="strategy-box">
+                            <h3>Withdrawal Strategy</h3>
+                            <p id="strategyText">Enter your details and click Calculate to see your personalized withdrawal strategy.</p>
+                        </div>
+
+                        <div class="action-box">
+                            <h3>Next Steps</h3>
+                            <ul id="actionItems">
+                                <li>Adjust your inputs to explore different scenarios</li>
+                                <li>Read our <a href="articles/2026-401k-limits.html">2026 401(k) contribution limits guide</a></li>
+                                <li>Learn about <a href="articles/withdrawal-strategies.html">withdrawal strategies</a> to maximize income</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Info Cards Section -->
+        <section class="info-cards">
+            <div class="container">
+                <h2>2026 Retirement Planning Essentials</h2>
+                <div class="cards-grid">
+                    <article class="info-card">
+                        <div class="card-icon">🏦</div>
+                        <h3>2026 401(k) Limits</h3>
+                        <p>Contribution limit: <strong>$24,500</strong> (under 50). Catch-up: <strong>$8,000</strong> (age 50+), total $32,500. Employer match not counted toward limit.</p>
+                        <a href="articles/2026-401k-limits.html" class="read-more">Read full guide →</a>
+                    </article>
+                    <article class="info-card">
+                        <div class="card-icon">📊</div>
+                        <h3>Social Security Estimates</h3>
+                        <p>Full retirement age is 67 for those born 1960+. Benefits based on highest 35 years of indexed earnings. Delay to 70 for +24% monthly.</p>
+                        <a href="articles/social-security-estimate.html" class="read-more">Estimate your benefit →</a>
+                    </article>
+                    <article class="info-card">
+                        <div class="card-icon">💰</div>
+                        <h3>Withdrawal Strategies</h3>
+                        <p>4% rule, dynamic spending, Roth ladder conversions, and tax-efficient sequencing. Choose the right strategy for your tax bracket.</p>
+                        <a href="articles/withdrawal-strategies.html" class="read-more">Compare strategies →</a>
+                    </article>
+                    <article class="info-card">
+                        <div class="card-icon">✅</div>
+                        <h3>Retirement Checklist</h3>
+                        <p>50-item checklist covering savings rate, debt payoff, healthcare (Medicare at 65), estate planning, and tax optimization.</p>
+                        <a href="articles/retirement-checklist.html" class="read-more">Download checklist →</a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="faq-section">
+            <div class="container">
+                <h2>Frequently Asked Questions</h2>
+                <div class="faq-list">
+                    <details class="faq-item">
+                        <summary>What is the 401(k) contribution limit for 2026?</summary>
+                        <p>The 2026 401(k) contribution limit is <strong>$24,500</strong> for individuals under age 50. If you are 50 or older, you can contribute an additional $8,000 catch-up contribution, for a total of $32,500. Employer matching contributions do not count toward your individual limit.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>How does Social Security calculate my benefit?</summary>
+                        <p>Social Security calculates your Primary Insurance Amount (PIA) using your highest 35 years of earnings, adjusted for wage inflation (AWI). The formula applies three bend points: 90% of the first $1,174 (2026 estimate), 32% of earnings between $1,174 and $7,078, and 15% above $7,078. Your benefit at full retirement age (67) is your PIA.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>What is the 4% withdrawal rule?</summary>
+                        <p>The 4% rule, developed by William Bengen in 1994, suggests withdrawing 4% of your retirement portfolio in the first year, then adjusting for inflation annually. Historical backtesting shows this strategy succeeded in providing 30 years of income in most market scenarios. Some experts now recommend 3.5-3.8% for longer retirements or lower expected returns.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>Should I max out my 401(k) or IRA first?</summary>
+                        <p>Generally, contribute enough to your 401(k) to capture the full employer match first (free money), then max out your IRA ($7,000 in 2026) for investment flexibility, then return to max out your 401(k) ($24,500). Roth vs. traditional depends on your current vs. expected retirement tax bracket.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>When should I start taking Social Security?</summary>
+                        <p>You can start at 62, but benefits are reduced by up to 30%. Full retirement age is 67 for those born 1960+. Delaying to 70 increases benefits by 8% per year after FRA, up to 124% of PIA. The breakeven age is typically around 80-82. Consider health, life expectancy, and other income sources.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>How much should I save for retirement?</summary>
+                        <p>Financial planners recommend saving 15-20% of your income starting in your 20s. By 30, aim for 1x your salary saved; by 40, 3x; by 50, 6x; by 60, 8x. These are Fidelity benchmarks. Use our calculator to project your specific situation based on your age, income, and savings rate.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta-section">
+            <div class="container">
+                <h2>Start Planning Your Retirement Today</h2>
+                <p>Our calculator uses 2026 IRS limits, SSA benefit formulas, and industry-standard projections to give you a realistic retirement outlook.</p>
+                <a href="#" class="btn-primary" onclick="document.querySelector('.calculator-section').scrollIntoView({behavior:'smooth'}); return false;">Use the Calculator</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="/" class="logo">
+                        <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+                            <circle cx="16" cy="16" r="14" stroke="#2563eb" stroke-width="2.5"/>
+                            <path d="M10 20c2-4 4-6 6-6s4 2 6 6" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round"/>
+                            <circle cx="16" cy="12" r="2" fill="#2563eb"/>
+                        </svg>
+                        <span>RetireCalc</span>
+                    </a>
+                    <p>Free retirement planning tools updated with 2026 data. No account required. No data stored.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Calculators</h4>
+                    <a href="/">Retirement Calculator</a>
+                    <a href="articles/social-security-estimate.html">Social Security Estimator</a>
+                    <a href="articles/withdrawal-strategies.html">Withdrawal Calculator</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Guides</h4>
+                    <a href="articles/2026-401k-limits.html">2026 401(k) Limits</a>
+                    <a href="articles/retirement-checklist.html">Retirement Checklist</a>
+                    <a href="articles/withdrawal-strategies.html">Withdrawal Strategies</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Legal</h4>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Use</a>
+                    <a href="#">Disclaimer</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>RetireCalc.io — Retirement planning tools for 2026. Data sourced from IRS.gov, SSA.gov, and Federal Reserve. Not financial advice.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/calculator.js"></script>
+</body>
+</html>

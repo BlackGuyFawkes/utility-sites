@@ -1,0 +1,3 @@
+import { Link } from 'react-router-dom';
+import Seo from '../components/Seo';
+export default function NotFoundPage() { return <><Seo title="Page not found" description="The requested BankScope page could not be found." path="/404" noindex/><div className="container empty-state"><p className="eyebrow">404 error</p><h1>That page is not in the directory</h1><p>The URL may be outdated, or the requested bank route may use a different certificate number.</p><div className="profile-actions"><Link className="button" to="/search">Search banks</Link><Link className="button secondary" to="/">Return home</Link></div></div></>; }

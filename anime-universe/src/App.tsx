@@ -1,0 +1,16 @@
+import { Route, Routes } from 'react-router'
+import Layout from '@/components/layout/Layout'
+import AnimeBrowse from '@/pages/AnimeBrowse'
+import AnimeDetailPage from '@/pages/AnimeDetailPage'
+import CharacterDetailPage from '@/pages/CharacterDetailPage'
+import CharactersPage from '@/pages/CharactersPage'
+import GenrePage from '@/pages/GenrePage'
+import Home from '@/pages/Home'
+import LegalPage from '@/pages/LegalPage'
+import NotFound from '@/pages/NotFound'
+import PersonPage from '@/pages/PersonPage'
+import SearchPage from '@/pages/SearchPage'
+import SeasonPage from '@/pages/SeasonPage'
+import StudioPage from '@/pages/StudioPage'
+
+export default function App(){ return <Routes><Route element={<Layout />}><Route path="/" element={<Home />} /><Route path="/anime" element={<AnimeBrowse />} /><Route path="/anime/:id" element={<AnimeDetailPage />} /><Route path="/characters" element={<CharactersPage />} /><Route path="/characters/:id" element={<CharacterDetailPage />} /><Route path="/people/:id" element={<PersonPage />} /><Route path="/studios/:id" element={<StudioPage />} /><Route path="/season/:year/:season" element={<SeasonPage />} /><Route path="/genres/:genre" element={<GenrePage />} /><Route path="/search" element={<SearchPage />} /><Route path="/about" element={<LegalPage kind="about" />} /><Route path="/contact" element={<LegalPage kind="contact" />} /><Route path="/privacy-policy" element={<LegalPage kind="privacy-policy" />} /><Route path="/terms" element={<LegalPage kind="terms" />} /><Route path="/cookie-policy" element={<LegalPage kind="cookie-policy" />} /><Route path="/disclaimer" element={<LegalPage kind="disclaimer" />} /><Route path="*" element={<NotFound />} /></Route></Routes> }

@@ -1,0 +1,2 @@
+import { AlertTriangle, Info } from './icons';
+export default function DataNotice({snapshot=false,warning=false,children}){const warn=snapshot||warning;return <div className={`notice ${warn?'notice-warning':''}`} role={warn?'alert':'note'}>{warn?<AlertTriangle/>:<Info/>}<div><strong>{snapshot?'Cached source snapshot':warning?'Important limitation':'Data note'}</strong><p>{children}</p></div></div>}

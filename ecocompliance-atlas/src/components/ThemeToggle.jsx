@@ -1,0 +1,2 @@
+import { useEffect,useState } from 'react';import { Moon,Sun } from './icons';
+export default function ThemeToggle(){const [theme,setTheme]=useState(()=>localStorage.getItem('theme')||'light');useEffect(()=>{document.documentElement.dataset.theme=theme;localStorage.setItem('theme',theme)},[theme]);return <button className="icon-button" onClick={()=>setTheme(theme==='dark'?'light':'dark')} aria-label={`Switch to ${theme==='dark'?'light':'dark'} mode`}>{theme==='dark'?<Sun size={19}/>:<Moon size={19}/>}</button>}

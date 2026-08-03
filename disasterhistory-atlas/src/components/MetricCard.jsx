@@ -1,0 +1,1 @@
+export default function MetricCard({ label, value, note, icon }) { return <article className="metric-card">{icon && <div className="metric-icon">{icon}</div>}<p>{label}</p><strong>{value ?? 'Not reported'}</strong>{note && <small>{note}</small>}</article>; }

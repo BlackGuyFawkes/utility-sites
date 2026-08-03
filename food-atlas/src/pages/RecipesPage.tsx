@@ -1,0 +1,10 @@
+import { useEffect,useState,type FormEvent } from 'react'
+import { useNavigate } from 'react-router'
+import { Breadcrumbs } from '@/components/content/Breadcrumbs'
+import { RecipeCard } from '@/components/content/RecipeCard'
+import { Seo } from '@/components/seo/Seo'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { searchMeals } from '@/lib/api'
+import type { Meal } from '@/lib/types'
+export default function RecipesPage(){const [query,setQuery]=useState('');const [meals,setMeals]=useState<Meal[]>([]);const [loading,setLoading]=useState(true);const navigate=useNavigate();useEffect(()=>{searchMeals('a').then((res)=>setMeals(res.meals||[])).catch(()=>setMeals([])).finally(()=>setLoading(false))},[]);function submit(e:FormEvent){e.preventDefault();if(query.trim())navigate(`/search?q=${encodeURIComponent(query.trim())}`)}return <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6"><Seo title="Browse Recipes | FoodAtlas" description="Browse recipes from TheMealDB by cuisine, category, ingredient, and preparation style. Find meals and follow related food paths." canonical="/recipes" structuredData={{'@context':'https://schema.org','@type':'CollectionPage',name:'Recipe browse'}}/><Breadcrumbs items={[{label:'Recipes'}]}/><h1 className="text-5xl font-black tracking-tight">Browse recipes</h1><p className="mt-5 max-w-3xl text-lg leading-8 text-stone-600 dark:text-stone-300">Start with a broad recipe shelf, then open a dish for ingredients, measurements, instructions, cuisine context, and related meal pathways.</p><form onSubmit={submit} className="mt-8 flex max-w-2xl gap-3"><Input value={query} onChange={(e)=>setQuery(e.target.value)} className="h-12" placeholder="Search recipes…"/><Button className="h-12">Search</Button></form><div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">{loading?Array.from({length:12}).map((_,i)=><div key={i} className="h-80 animate-pulse rounded-2xl bg-stone-200 dark:bg-stone-800"/>):meals.slice(0,24).map((meal)=><RecipeCard key={meal.idMeal} meal={meal}/>)}</div></div>}

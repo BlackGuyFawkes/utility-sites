@@ -1,0 +1,1 @@
+export default function Faq({ items, title = 'Frequently asked questions' }) { return <section className="section"><div className="section-heading"><p className="eyebrow">Questions answered</p><h2>{title}</h2></div><div className="faq-list">{items.map((item) => <details key={item.q}><summary>{item.q}</summary><div><p>{item.a}</p></div></details>)}</div></section>; }

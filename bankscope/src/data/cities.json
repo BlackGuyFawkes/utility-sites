@@ -1,0 +1,252 @@
+[
+  {
+    "name": "New York",
+    "stateCode": "NY",
+    "slug": "new-york"
+  },
+  {
+    "name": "Los Angeles",
+    "stateCode": "CA",
+    "slug": "los-angeles"
+  },
+  {
+    "name": "Chicago",
+    "stateCode": "IL",
+    "slug": "chicago"
+  },
+  {
+    "name": "Houston",
+    "stateCode": "TX",
+    "slug": "houston"
+  },
+  {
+    "name": "Phoenix",
+    "stateCode": "AZ",
+    "slug": "phoenix"
+  },
+  {
+    "name": "Philadelphia",
+    "stateCode": "PA",
+    "slug": "philadelphia"
+  },
+  {
+    "name": "San Antonio",
+    "stateCode": "TX",
+    "slug": "san-antonio"
+  },
+  {
+    "name": "San Diego",
+    "stateCode": "CA",
+    "slug": "san-diego"
+  },
+  {
+    "name": "Dallas",
+    "stateCode": "TX",
+    "slug": "dallas"
+  },
+  {
+    "name": "Austin",
+    "stateCode": "TX",
+    "slug": "austin"
+  },
+  {
+    "name": "Jacksonville",
+    "stateCode": "FL",
+    "slug": "jacksonville"
+  },
+  {
+    "name": "Fort Worth",
+    "stateCode": "TX",
+    "slug": "fort-worth"
+  },
+  {
+    "name": "San Jose",
+    "stateCode": "CA",
+    "slug": "san-jose"
+  },
+  {
+    "name": "Columbus",
+    "stateCode": "OH",
+    "slug": "columbus"
+  },
+  {
+    "name": "Charlotte",
+    "stateCode": "NC",
+    "slug": "charlotte"
+  },
+  {
+    "name": "Indianapolis",
+    "stateCode": "IN",
+    "slug": "indianapolis"
+  },
+  {
+    "name": "San Francisco",
+    "stateCode": "CA",
+    "slug": "san-francisco"
+  },
+  {
+    "name": "Seattle",
+    "stateCode": "WA",
+    "slug": "seattle"
+  },
+  {
+    "name": "Denver",
+    "stateCode": "CO",
+    "slug": "denver"
+  },
+  {
+    "name": "Washington",
+    "stateCode": "DC",
+    "slug": "washington"
+  },
+  {
+    "name": "Nashville",
+    "stateCode": "TN",
+    "slug": "nashville"
+  },
+  {
+    "name": "Oklahoma City",
+    "stateCode": "OK",
+    "slug": "oklahoma-city"
+  },
+  {
+    "name": "El Paso",
+    "stateCode": "TX",
+    "slug": "el-paso"
+  },
+  {
+    "name": "Boston",
+    "stateCode": "MA",
+    "slug": "boston"
+  },
+  {
+    "name": "Portland",
+    "stateCode": "OR",
+    "slug": "portland"
+  },
+  {
+    "name": "Las Vegas",
+    "stateCode": "NV",
+    "slug": "las-vegas"
+  },
+  {
+    "name": "Detroit",
+    "stateCode": "MI",
+    "slug": "detroit"
+  },
+  {
+    "name": "Memphis",
+    "stateCode": "TN",
+    "slug": "memphis"
+  },
+  {
+    "name": "Louisville",
+    "stateCode": "KY",
+    "slug": "louisville"
+  },
+  {
+    "name": "Baltimore",
+    "stateCode": "MD",
+    "slug": "baltimore"
+  },
+  {
+    "name": "Milwaukee",
+    "stateCode": "WI",
+    "slug": "milwaukee"
+  },
+  {
+    "name": "Albuquerque",
+    "stateCode": "NM",
+    "slug": "albuquerque"
+  },
+  {
+    "name": "Tucson",
+    "stateCode": "AZ",
+    "slug": "tucson"
+  },
+  {
+    "name": "Fresno",
+    "stateCode": "CA",
+    "slug": "fresno"
+  },
+  {
+    "name": "Sacramento",
+    "stateCode": "CA",
+    "slug": "sacramento"
+  },
+  {
+    "name": "Atlanta",
+    "stateCode": "GA",
+    "slug": "atlanta"
+  },
+  {
+    "name": "Miami",
+    "stateCode": "FL",
+    "slug": "miami"
+  },
+  {
+    "name": "Tampa",
+    "stateCode": "FL",
+    "slug": "tampa"
+  },
+  {
+    "name": "Orlando",
+    "stateCode": "FL",
+    "slug": "orlando"
+  },
+  {
+    "name": "Cleveland",
+    "stateCode": "OH",
+    "slug": "cleveland"
+  },
+  {
+    "name": "Pittsburgh",
+    "stateCode": "PA",
+    "slug": "pittsburgh"
+  },
+  {
+    "name": "Minneapolis",
+    "stateCode": "MN",
+    "slug": "minneapolis"
+  },
+  {
+    "name": "St. Louis",
+    "stateCode": "MO",
+    "slug": "st-louis"
+  },
+  {
+    "name": "Kansas City",
+    "stateCode": "MO",
+    "slug": "kansas-city"
+  },
+  {
+    "name": "Raleigh",
+    "stateCode": "NC",
+    "slug": "raleigh"
+  },
+  {
+    "name": "Richmond",
+    "stateCode": "VA",
+    "slug": "richmond"
+  },
+  {
+    "name": "Salt Lake City",
+    "stateCode": "UT",
+    "slug": "salt-lake-city"
+  },
+  {
+    "name": "New Orleans",
+    "stateCode": "LA",
+    "slug": "new-orleans"
+  },
+  {
+    "name": "Honolulu",
+    "stateCode": "HI",
+    "slug": "honolulu"
+  },
+  {
+    "name": "Anchorage",
+    "stateCode": "AK",
+    "slug": "anchorage"
+  }
+]

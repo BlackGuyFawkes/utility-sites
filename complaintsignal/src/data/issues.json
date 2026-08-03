@@ -1,0 +1,12 @@
+[
+  {"slug":"incorrect-report-information","name":"Incorrect information on your report","description":"Complaints where consumers say information on a credit or consumer report is inaccurate, incomplete or belongs to someone else."},
+  {"slug":"investigation-problem","name":"Problem with a credit reporting company's investigation into an existing problem","description":"Complaints involving how a consumer reporting company investigated or communicated about a dispute."},
+  {"slug":"debt-not-owed","name":"Attempts to collect debt not owed","description":"Complaints where consumers say a collector is seeking payment for a debt they do not owe or do not recognize."},
+  {"slug":"debt-notification","name":"Written notification about debt","description":"Complaints involving validation notices, documentation and information supplied about a debt."},
+  {"slug":"payment-trouble","name":"Trouble during payment process","description":"Complaints involving payment processing, posting, allocation, reversals or difficulty making a payment."},
+  {"slug":"managing-account","name":"Managing an account","description":"Complaints involving access, transactions, statements, closures and other ongoing account-management problems."},
+  {"slug":"fees-interest","name":"Fees or interest","description":"Complaints involving charges, interest calculations, penalties, promotional rates and fee disclosures."},
+  {"slug":"mortgage-application","name":"Applying for a mortgage or refinancing an existing mortgage","description":"Complaints involving applications, underwriting, appraisals, disclosures, delays and refinancing."},
+  {"slug":"unauthorized-transaction","name":"Unauthorized transactions or other transaction problem","description":"Complaints involving transactions a consumer says were unauthorized, duplicated, reversed or otherwise incorrect."},
+  {"slug":"credit-report-access","name":"Improper use of your report","description":"Complaints involving access to or use of a consumer report that the consumer believes was not permitted."}
+]

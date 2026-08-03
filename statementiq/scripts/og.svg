@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#0B3D3A"/>
+  <rect x="0" y="0" width="1200" height="8" fill="#E4A93C"/>
+  <g transform="translate(90,150)">
+    <rect x="0" y="0" width="150" height="210" rx="10" fill="#F5F1E8"/>
+    <rect x="24" y="34" width="102" height="10" rx="5" fill="#0B3D3A"/>
+    <rect x="24" y="60" width="102" height="10" rx="5" fill="#0B3D3A"/>
+    <rect x="24" y="86" width="70" height="10" rx="5" fill="#0B3D3A"/>
+    <circle x="0" cx="120" cy="160" r="40" fill="#E4A93C"/>
+    <path d="M120 140v40M100 160h40" stroke="#0B3D3A" stroke-width="10" stroke-linecap="round"/>
+  </g>
+  <text x="320" y="270" font-family="Georgia, serif" font-size="76" font-weight="700" fill="#F5F1E8">StatementIQ</text>
+  <text x="322" y="330" font-family="Helvetica, Arial, sans-serif" font-size="34" fill="#B8C7C4">Bank statements &amp; paystubs, decoded.</text>
+  <text x="322" y="378" font-family="Helvetica, Arial, sans-serif" font-size="28" fill="#E4A93C">Private · In-browser · No uploads</text>
+</svg>

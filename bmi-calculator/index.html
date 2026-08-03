@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI Calculator 2026 — Body Mass Index, Body Fat %, BMR & TDEE Calculator</title>
+    <meta name="description" content="Free BMI calculator with body fat percentage, BMR, and TDEE. Uses CDC/WHO formulas and 2026 classification standards. Includes healthy weight ranges, ideal weight, and calorie targets for weight loss or gain.">
+    <meta name="keywords" content="BMI calculator, body fat calculator, BMR calculator, TDEE calculator, body mass index, healthy weight calculator, ideal weight calculator, calorie calculator, body fat percentage calculator 2026">
+    <link rel="canonical" href="https://bmicalc.io/">
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="BMI Calculator 2026 — BMI, Body Fat, BMR & TDEE">
+    <meta property="og:description" content="Free BMI calculator with body fat percentage, BMR, and TDEE. Uses CDC/WHO formulas and 2026 standards.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://bmicalc.io/">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "BMI Calculator 2026",
+        "description": "Free BMI calculator with body fat percentage, BMR, and TDEE using CDC/WHO formulas.",
+        "url": "https://bmicalc.io/",
+        "applicationCategory": "HealthApplication",
+        "operatingSystem": "Any",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "What is a healthy BMI range?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "According to the CDC and WHO, a healthy BMI range is 18.5 to 24.9. Below 18.5 is underweight, 25.0 to 29.9 is overweight, and 30.0 or above is obese. These ranges apply to adults 20 years and older."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "How accurate is BMI?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "BMI is a useful screening tool for population health but has limitations for individuals. It does not distinguish between muscle and fat, does not account for body composition, and may misclassify athletes (overestimates) and older adults (underestimates). For a more complete picture, combine BMI with waist circumference, body fat percentage, and other health markers."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "What is BMR and TDEE?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "BMR (Basal Metabolic Rate) is the number of calories your body burns at complete rest to maintain basic functions like breathing and circulation. TDEE (Total Daily Energy Expenditure) is your total calorie burn including BMR plus activity: physical movement, exercise, digestion, and daily tasks. TDEE = BMR × activity multiplier. To lose weight, eat 300-500 calories below TDEE. To gain weight, eat 300-500 calories above TDEE."
+                }
+            }
+        ]
+    }
+    </script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <a href="/" class="logo">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                    <circle cx="16" cy="16" r="14" stroke="#059669" stroke-width="2.5" fill="none"/>
+                    <path d="M10 22c2-5 3-8 6-8s4 3 6 8" stroke="#059669" stroke-width="2.5" stroke-linecap="round"/>
+                    <circle cx="16" cy="12" r="2.5" fill="#059669"/>
+                </svg>
+                <span>BMICalc</span>
+            </a>
+            <nav class="main-nav">
+                <a href="/">Calculator</a>
+                <a href="articles/bmi-explained.html">BMI Explained</a>
+                <a href="articles/body-fat-guide.html">Body Fat %</a>
+                <a href="articles/bmr-tdee-guide.html">BMR & TDEE</a>
+                <a href="articles/healthy-weight-ranges.html">Healthy Weight</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <h1>BMI Calculator 2026</h1>
+                <p class="hero-sub">Calculate your Body Mass Index, body fat percentage, BMR, and TDEE. Get personalized calorie targets for weight loss, maintenance, or muscle gain. Based on CDC/WHO formulas.</p>
+                <div class="trust-badges">
+                    <span class="badge">CDC/WHO Formulas</span>
+                    <span class="badge">Free & Private</span>
+                    <span class="badge">No Sign-Up</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Calculator Section -->
+        <section class="calculator-section">
+            <div class="container">
+                <div class="calc-layout">
+                    <!-- Inputs Panel -->
+                    <div class="inputs-panel">
+                        <h2>Your Body Metrics</h2>
+
+                        <div class="unit-toggle">
+                            <button id="unitImperial" class="unit-btn active">Imperial (lbs, ft/in)</button>
+                            <button id="unitMetric" class="unit-btn">Metric (kg, cm)</button>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="gender">Gender</label>
+                            <select id="gender">
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="age">Age (years)</label>
+                            <input type="number" id="age" value="30" min="2" max="120">
+                        </div>
+
+                        <div class="input-row" id="imperialWeight">
+                            <div class="input-group">
+                                <label for="weightLbs">Weight (lbs)</label>
+                                <input type="number" id="weightLbs" value="180" min="20" max="1000">
+                            </div>
+                        </div>
+
+                        <div class="input-row" id="metricWeight" style="display:none;">
+                            <div class="input-group">
+                                <label for="weightKg">Weight (kg)</label>
+                                <input type="number" id="weightKg" value="82" min="10" max="450" step="0.1">
+                            </div>
+                        </div>
+
+                        <div class="input-row" id="imperialHeight">
+                            <div class="input-group">
+                                <label for="heightFt">Height (ft)</label>
+                                <input type="number" id="heightFt" value="5" min="1" max="9">
+                            </div>
+                            <div class="input-group">
+                                <label for="heightIn">Height (in)</label>
+                                <input type="number" id="heightIn" value="10" min="0" max="11">
+                            </div>
+                        </div>
+
+                        <div class="input-row" id="metricHeight" style="display:none;">
+                            <div class="input-group">
+                                <label for="heightCm">Height (cm)</label>
+                                <input type="number" id="heightCm" value="178" min="50" max="300">
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="waist">Waist Circumference (optional, inches)</label>
+                            <input type="number" id="waist" value="34" min="10" max="80" step="0.5">
+                            <small class="hint">For body fat % estimation (Navy method)</small>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="neck">Neck Circumference (optional, inches)</label>
+                            <input type="number" id="neck" value="16" min="8" max="30" step="0.5">
+                            <small class="hint">For body fat % estimation</small>
+                        </div>
+
+                        <div class="input-group" id="hipGroup" style="display:none;">
+                            <label for="hip">Hip Circumference (inches)</label>
+                            <input type="number" id="hip" value="40" min="20" max="80" step="0.5">
+                            <small class="hint">Required for females (Navy method)</small>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="activity">Activity Level</label>
+                            <select id="activity">
+                                <option value="1.2">Sedentary (little/no exercise)</option>
+                                <option value="1.375" selected>Lightly Active (1-3 days/week)</option>
+                                <option value="1.55">Moderately Active (3-5 days/week)</option>
+                                <option value="1.725">Very Active (6-7 days/week)</option>
+                                <option value="1.9">Extra Active (physical job + training)</option>
+                            </select>
+                        </div>
+
+                        <button id="calculateBtn" class="btn-primary">Calculate My Health Metrics</button>
+                        <button id="resetBtn" class="btn-secondary">Reset</button>
+                    </div>
+
+                    <!-- Results Panel -->
+                    <div class="results-panel" id="resultsPanel">
+                        <h2>Your Health Profile</h2>
+
+                        <div class="bmi-gauge-section">
+                            <div class="bmi-gauge">
+                                <div class="gauge-labels">
+                                    <span>Underweight</span>
+                                    <span>Normal</span>
+                                    <span>Overweight</span>
+                                    <span>Obese</span>
+                                </div>
+                                <div class="gauge-bar">
+                                    <div class="gauge-segment underweight" style="width:18.5%"></div>
+                                    <div class="gauge-segment normal" style="width:24.4%"></div>
+                                    <div class="gauge-segment overweight" style="width:16.7%"></div>
+                                    <div class="gauge-segment obese" style="width:40.4%"></div>
+                                </div>
+                                <div class="gauge-marker" id="bmiMarker" style="left:50%">
+                                    <div class="marker-value" id="bmiMarkerValue">24.5</div>
+                                    <div class="marker-arrow"></div>
+                                </div>
+                                <div class="gauge-scale">
+                                    <span>15</span>
+                                    <span>18.5</span>
+                                    <span>25</span>
+                                    <span>30</span>
+                                    <span>40+</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="summary-cards">
+                            <div class="summary-card highlight">
+                                <div class="card-label">BMI</div>
+                                <div class="card-value" id="bmiValue">24.5</div>
+                                <div class="card-detail" id="bmiCategory">Normal Weight</div>
+                            </div>
+                            <div class="summary-card">
+                                <div class="card-label">Body Fat %</div>
+                                <div class="card-value" id="bodyFatValue">18.5%</div>
+                                <div class="card-detail" id="bodyFatCategory">Fitness</div>
+                            </div>
+                            <div class="summary-card">
+                                <div class="card-label">BMR</div>
+                                <div class="card-value" id="bmrValue">1,750</div>
+                                <div class="card-detail">Calories at rest</div>
+                            </div>
+                            <div class="summary-card">
+                                <div class="card-label">TDEE</div>
+                                <div class="card-value" id="tdeeValue">2,406</div>
+                                <div class="card-detail">Daily calorie burn</div>
+                            </div>
+                            <div class="summary-card">
+                                <div class="card-label">Ideal Weight</div>
+                                <div class="card-value" id="idealWeightValue">128-173</div>
+                                <div class="card-detail">lbs (BMI 18.5-25)</div>
+                            </div>
+                            <div class="summary-card">
+                                <div class="card-label">Healthy Weight</div>
+                                <div class="card-value" id="healthyWeightValue">128-173</div>
+                                <div class="card-detail">lbs (BMI 18.5-25)</div>
+                            </div>
+                        </div>
+
+                        <div class="calorie-targets">
+                            <h3>Calorie Targets</h3>
+                            <div class="target-cards">
+                                <div class="target-card loss">
+                                    <div class="target-label">Weight Loss</div>
+                                    <div class="target-calories" id="lossCalories">1,906</div>
+                                    <div class="target-detail">-500 cal/day = 1 lb/week</div>
+                                </div>
+                                <div class="target-card maintain">
+                                    <div class="target-label">Maintain</div>
+                                    <div class="target-calories" id="maintainCalories">2,406</div>
+                                    <div class="target-detail">Current weight</div>
+                                </div>
+                                <div class="target-card gain">
+                                    <div class="target-label">Muscle Gain</div>
+                                    <div class="target-calories" id="gainCalories">2,906</div>
+                                    <div class="target-detail">+500 cal/day = 1 lb/week</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="classification-section">
+                            <h3>BMI Classification (CDC/WHO)</h3>
+                            <div class="classification-table-wrapper">
+                                <table class="classification-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Category</th>
+                                            <th>BMI Range</th>
+                                            <th>Your Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr id="rowUnderweight"><td>Underweight</td><td>Below 18.5</td><td id="statusUnderweight">—</td></tr>
+                                        <tr id="rowNormal" class="highlight-row"><td>Normal Weight</td><td>18.5 – 24.9</td><td id="statusNormal">✓ Current</td></tr>
+                                        <tr id="rowOverweight"><td>Overweight</td><td>25.0 – 29.9</td><td id="statusOverweight">—</td></tr>
+                                        <tr id="rowObese1"><td>Obese Class I</td><td>30.0 – 34.9</td><td id="statusObese1">—</td></tr>
+                                        <tr id="rowObese2"><td>Obese Class II</td><td>35.0 – 39.9</td><td id="statusObese2">—</td></tr>
+                                        <tr id="rowObese3"><td>Obese Class III</td><td>40.0+</td><td id="statusObese3">—</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="body-fat-classification">
+                            <h3>Body Fat % Classification (ACE Guidelines)</h3>
+                            <div class="bf-table-wrapper">
+                                <table class="classification-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Category</th>
+                                            <th>Women</th>
+                                            <th>Men</th>
+                                            <th>Your Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr id="bfRowEssential"><td>Essential Fat</td><td>10-13%</td><td>2-5%</td><td id="bfStatusEssential">—</td></tr>
+                                        <tr id="bfRowAthlete"><td>Athletes</td><td>14-20%</td><td>6-13%</td><td id="bfStatusAthlete">—</td></tr>
+                                        <tr id="bfRowFitness"><td>Fitness</td><td>21-24%</td><td>14-17%</td><td id="bfStatusFitness">✓ Current</td></tr>
+                                        <tr id="bfRowAverage"><td>Average</td><td>25-31%</td><td>18-24%</td><td id="bfStatusAverage">—</td></tr>
+                                        <tr id="bfRowObese"><td>Obese</td><td>32%+</td><td>25%+</td><td id="bfStatusObese">—</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="recommendations">
+                            <h3>Personalized Recommendations</h3>
+                            <ul id="recommendationList">
+                                <li>Enter your details and click Calculate to see personalized health recommendations</li>
+                                <li>Your BMI, body fat, BMR, and TDEE will be calculated using CDC/WHO formulas</li>
+                                <li>Calorie targets will be provided for weight loss, maintenance, and muscle gain</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Info Cards Section -->
+        <section class="info-cards">
+            <div class="container">
+                <h2>Health & Fitness Essentials</h2>
+                <div class="cards-grid">
+                    <article class="info-card">
+                        <div class="card-icon">📊</div>
+                        <h3>BMI Explained</h3>
+                        <p>What BMI measures, its limitations, when it works, and when body fat % or waist circumference give a better picture of health.</p>
+                        <a href="articles/bmi-explained.html" class="read-more">Learn about BMI →</a>
+                    </article>
+                    <article class="info-card">
+                        <div class="card-icon">🔬</div>
+                        <h3>Body Fat % Guide</h3>
+                        <p>How to measure body fat accurately, Navy method vs. DEXA vs. calipers, and what healthy body fat ranges look like for men and women.</p>
+                        <a href="articles/body-fat-guide.html" class="read-more">Measure body fat →</a>
+                    </article>
+                    <article class="info-card">
+                        <div class="card-icon">🔥</div>
+                        <h3>BMR & TDEE Explained</h3>
+                        <p>How many calories you burn at rest vs. daily total. Mifflin-St Jeor formula, activity multipliers, and how to use them for weight goals.</p>
+                        <a href="articles/bmr-tdee-guide.html" class="read-more">Calculate calories →</a>
+                    </article>
+                    <article class="info-card">
+                        <div class="card-icon">⚖️</div>
+                        <h3>Healthy Weight Ranges</h3>
+                        <p>BMI-based healthy weight ranges by height, ideal body weight formulas (Robinson, Miller, Devine, Hamwi), and how to set realistic weight goals.</p>
+                        <a href="articles/healthy-weight-ranges.html" class="read-more">Find your range →</a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="faq-section">
+            <div class="container">
+                <h2>Frequently Asked Questions</h2>
+                <div class="faq-list">
+                    <details class="faq-item">
+                        <summary>What is a healthy BMI range?</summary>
+                        <p>According to the <strong>CDC and WHO</strong>, a healthy BMI range for adults 20 years and older is <strong>18.5 to 24.9</strong>. Below 18.5 is classified as underweight, 25.0 to 29.9 is overweight, and 30.0 or above is obese. These ranges are based on large population studies linking BMI to health outcomes. For children and teens (2-19 years), BMI is interpreted using age- and sex-specific percentile charts rather than fixed ranges.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>How accurate is BMI?</summary>
+                        <p>BMI is a useful <strong>screening tool</strong> for population health but has significant limitations for individuals. It does not distinguish between muscle mass and fat mass, does not account for body composition, and may misclassify certain groups. Athletes with high muscle mass may be classified as overweight or obese despite low body fat. Older adults may have "normal" BMI but high body fat and low muscle mass (sarcopenia). BMI also does not account for fat distribution—abdominal fat is more harmful than subcutaneous fat. For a more complete health assessment, combine BMI with <strong>waist circumference</strong>, <strong>body fat percentage</strong>, and other health markers like blood pressure, cholesterol, and blood sugar.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>What is BMR and how is it calculated?</summary>
+                        <p><strong>BMR (Basal Metabolic Rate)</strong> is the number of calories your body burns at complete rest to maintain basic physiological functions: breathing, circulation, cell production, nutrient processing, and temperature regulation. It accounts for 60-75% of your total daily calorie burn. Our calculator uses the <strong>Mifflin-St Jeor equation</strong> (1990), which is considered the most accurate BMR formula for the general population: For men: BMR = (10 × weight in kg) + (6.25 × height in cm) - (5 × age in years) + 5. For women: BMR = (10 × weight in kg) + (6.25 × height in cm) - (5 × age in years) - 161. This formula is more accurate than the older Harris-Benedict equation, especially for overweight and obese individuals.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>What is TDEE and how do I use it?</summary>
+                        <p><strong>TDEE (Total Daily Energy Expenditure)</strong> is your total calorie burn in a day, including BMR plus all activity: physical movement, exercise, digestion (thermic effect of food), and daily tasks. TDEE = BMR × activity multiplier. The standard multipliers are: Sedentary (1.2), Lightly Active (1.375), Moderately Active (1.55), Very Active (1.725), Extra Active (1.9). To <strong>lose weight</strong>, eat 300-500 calories below TDEE (≈0.5-1 lb/week loss). To <strong>gain muscle</strong>, eat 300-500 calories above TDEE (≈0.5-1 lb/week gain). To <strong>maintain</strong>, eat at TDEE. These are starting points—adjust based on actual results over 2-4 weeks.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>How is body fat percentage calculated?</summary>
+                        <p>Our calculator uses the <strong>US Navy body fat formula</strong>, which estimates body fat percentage from circumference measurements. For men: Body Fat % = 86.010 × log10(waist - neck) - 70.041 × log10(height) + 36.76. For women: Body Fat % = 163.205 × log10(waist + hip - neck) - 97.684 × log10(height) - 78.387. This method is reasonably accurate (±3-4% vs. DEXA scan) when measurements are taken correctly. For best results, measure waist at the navel level, neck at the narrowest point, and hip at the widest point. The Navy method is used by the US military for fitness assessments. For higher accuracy, DEXA scans (±1-2%) or hydrostatic weighing are considered gold standards but require specialized equipment.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>What is a healthy body fat percentage?</summary>
+                        <p>According to the <strong>American Council on Exercise (ACE)</strong>, healthy body fat ranges are: For women: Essential fat 10-13%, Athletes 14-20%, Fitness 21-24%, Average 25-31%, Obese 32%+. For men: Essential fat 2-5%, Athletes 6-13%, Fitness 14-17%, Average 18-24%, Obese 25%+. These ranges are higher than BMI classifications because some body fat is essential for health—hormone production, vitamin absorption, organ protection, and temperature regulation. Women naturally carry more essential fat than men due to reproductive biology. Body fat percentages below essential levels can cause health problems including hormone disruption, weakened immunity, and organ damage.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta-section">
+            <div class="container">
+                <h2>Track Your Health Metrics</h2>
+                <p>Bookmark this page to recalculate your BMI, body fat, and calorie targets as your weight and fitness level change over time.</p>
+                <a href="#" class="btn-primary" onclick="document.querySelector('.calculator-section').scrollIntoView({behavior:'smooth'}); return false;">Use the Calculator</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="/" class="logo">
+                        <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+                            <circle cx="16" cy="16" r="14" stroke="#059669" stroke-width="2.5" fill="none"/>
+                            <path d="M10 22c2-5 3-8 6-8s4 3 6 8" stroke="#059669" stroke-width="2.5" stroke-linecap="round"/>
+                            <circle cx="16" cy="12" r="2.5" fill="#059669"/>
+                        </svg>
+                        <span>BMICalc</span>
+                    </a>
+                    <p>Free health calculators using CDC/WHO formulas. No account required. No data stored. Not medical advice.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Calculators</h4>
+                    <a href="/">BMI Calculator</a>
+                    <a href="articles/body-fat-guide.html">Body Fat Calculator</a>
+                    <a href="articles/bmr-tdee-guide.html">BMR & TDEE Calculator</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Guides</h4>
+                    <a href="articles/bmi-explained.html">BMI Explained</a>
+                    <a href="articles/body-fat-guide.html">Body Fat % Guide</a>
+                    <a href="articles/healthy-weight-ranges.html">Healthy Weight</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Legal</h4>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Use</a>
+                    <a href="#">Disclaimer</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>BMICalc.io — Free health calculators for 2026. Formulas based on CDC, WHO, and ACE guidelines. Not medical advice. Consult a healthcare provider for personalized recommendations.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/calculator.js"></script>
+</body>
+</html>

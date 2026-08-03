@@ -1,0 +1,1 @@
+export default function DataNotice({children,warning=false,preview=false}){return <div className={`notice ${warning?'warning':''} ${preview?'preview':''}`} role={warning?'alert':undefined}>{children}</div>}

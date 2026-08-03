@@ -1,0 +1,4 @@
+import { Link } from 'react-router-dom';
+import { bankPath } from '../lib/catalog';
+import { formatCompactMoney, formatPercent } from '../lib/format';
+export default function BankCard({ bank }) { return <article className="bank-card"><div className="bank-card-top"><div className="bank-monogram" aria-hidden="true">{bank.name?.slice(0, 1) || 'B'}</div><div><h3><Link to={bankPath(bank)}>{bank.name}</Link></h3><p>{[bank.city, bank.stateCode].filter(Boolean).join(', ')} · FDIC #{bank.cert}</p></div></div><dl><div><dt>Assets</dt><dd>{formatCompactMoney(bank.assets)}</dd></div><div><dt>Deposits</dt><dd>{formatCompactMoney(bank.deposits)}</dd></div><div><dt>ROA</dt><dd>{formatPercent(bank.roa)}</dd></div><div><dt>Branches</dt><dd>{bank.offices ?? '—'}</dd></div></dl><Link className="text-link" to={bankPath(bank)}>View bank profile →</Link></article>; }

@@ -1,0 +1,11 @@
+import { Route,Routes } from 'react-router'
+import Layout from '@/components/layout/Layout'
+import CollectionPage from '@/pages/CollectionPage'
+import Home from '@/pages/Home'
+import IngredientPage from '@/pages/IngredientPage'
+import LegalPage from '@/pages/LegalPage'
+import NotFound from '@/pages/NotFound'
+import RecipeDetailPage from '@/pages/RecipeDetailPage'
+import RecipesPage from '@/pages/RecipesPage'
+import SearchPage from '@/pages/SearchPage'
+export default function App(){return <Routes><Route element={<Layout/>}><Route path="/" element={<Home/>}/><Route path="/recipes" element={<RecipesPage/>}/><Route path="/recipes/:id" element={<RecipeDetailPage/>}/><Route path="/ingredients/:slug" element={<IngredientPage/>}/><Route path="/cuisines/:slug" element={<CollectionPage kind="cuisines"/>}/><Route path="/diets/:slug" element={<CollectionPage kind="diets"/>}/><Route path="/meal-types/:slug" element={<CollectionPage kind="meal-types"/>}/><Route path="/search" element={<SearchPage/>}/><Route path="/about" element={<LegalPage kind="about"/>}/><Route path="/contact" element={<LegalPage kind="contact"/>}/><Route path="/privacy-policy" element={<LegalPage kind="privacy-policy"/>}/><Route path="/terms" element={<LegalPage kind="terms"/>}/><Route path="/cookie-policy" element={<LegalPage kind="cookie-policy"/>}/><Route path="/disclaimer" element={<LegalPage kind="disclaimer"/>}/><Route path="*" element={<NotFound/>}/></Route></Routes>}

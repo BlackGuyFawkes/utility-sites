@@ -1,0 +1,29 @@
+{
+  "name": "device-recall-guide",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "prebuild": "node scripts/generate-sitemap.mjs",
+    "build": "vite build && node scripts/postbuild.mjs",
+    "preview": "vite preview",
+    "check:structure": "node scripts/check-project.mjs",
+    "check:syntax": "node scripts/check-syntax.mjs",
+    "check": "npm run check:structure && npm run check:syntax && npm run check:api && npm run build",
+    "generate:catalog": "node scripts/generate-catalog.mjs",
+    "check:api": "node scripts/test-api.mjs"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.28.1"
+  },
+  "devDependencies": {
+    "vite": "^5.4.11",
+    "typescript": "^5.7.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

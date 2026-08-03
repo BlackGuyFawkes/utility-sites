@@ -1,0 +1,4 @@
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { SearchIcon } from './Icons';
+export default function SearchBox({ compact=false, initial='' }){const [value,setValue]=useState(initial);const navigate=useNavigate();const submit=(e)=>{e.preventDefault();const q=value.trim();navigate(q?`/search?company=${encodeURIComponent(q)}`:'/search')};return <form className={compact?'search-box compact':'search-box'} onSubmit={submit} role="search"><label className="sr-only" htmlFor={compact?'site-search-small':'site-search'}>Search company or complaint data</label><SearchIcon/><input id={compact?'site-search-small':'site-search'} value={value} onChange={(e)=>setValue(e.target.value)} placeholder="Search a bank, lender, card issuer or servicer" maxLength={120}/><button type="submit">Search</button></form>}

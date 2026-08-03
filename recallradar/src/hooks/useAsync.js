@@ -1,0 +1,2 @@
+import { useEffect, useState } from 'react';
+export default function useAsync(factory,deps){const [state,setState]=useState({loading:true,data:null,error:null});useEffect(()=>{let active=true;setState({loading:true,data:null,error:null});Promise.resolve().then(factory).then(data=>{if(active)setState({loading:false,data,error:null})}).catch(error=>{if(active)setState({loading:false,data:null,error})});return()=>{active=false}},deps);return state}

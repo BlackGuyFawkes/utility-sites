@@ -1,0 +1,6 @@
+name = "ecocompliance-atlas"
+compatibility_date = "2026-07-01"
+pages_build_output_dir = "dist"
+
+[vars]
+ECHO_API_BASE = "https://echodata.epa.gov/echo/echo_rest_services"

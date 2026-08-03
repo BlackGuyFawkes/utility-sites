@@ -1,0 +1,308 @@
+[
+  {
+    "fips": "01",
+    "abbr": "AL",
+    "name": "Alabama",
+    "slug": "alabama"
+  },
+  {
+    "fips": "02",
+    "abbr": "AK",
+    "name": "Alaska",
+    "slug": "alaska"
+  },
+  {
+    "fips": "04",
+    "abbr": "AZ",
+    "name": "Arizona",
+    "slug": "arizona"
+  },
+  {
+    "fips": "05",
+    "abbr": "AR",
+    "name": "Arkansas",
+    "slug": "arkansas"
+  },
+  {
+    "fips": "06",
+    "abbr": "CA",
+    "name": "California",
+    "slug": "california"
+  },
+  {
+    "fips": "08",
+    "abbr": "CO",
+    "name": "Colorado",
+    "slug": "colorado"
+  },
+  {
+    "fips": "09",
+    "abbr": "CT",
+    "name": "Connecticut",
+    "slug": "connecticut"
+  },
+  {
+    "fips": "10",
+    "abbr": "DE",
+    "name": "Delaware",
+    "slug": "delaware"
+  },
+  {
+    "fips": "11",
+    "abbr": "DC",
+    "name": "District of Columbia",
+    "slug": "district-of-columbia"
+  },
+  {
+    "fips": "12",
+    "abbr": "FL",
+    "name": "Florida",
+    "slug": "florida"
+  },
+  {
+    "fips": "13",
+    "abbr": "GA",
+    "name": "Georgia",
+    "slug": "georgia"
+  },
+  {
+    "fips": "15",
+    "abbr": "HI",
+    "name": "Hawaii",
+    "slug": "hawaii"
+  },
+  {
+    "fips": "16",
+    "abbr": "ID",
+    "name": "Idaho",
+    "slug": "idaho"
+  },
+  {
+    "fips": "17",
+    "abbr": "IL",
+    "name": "Illinois",
+    "slug": "illinois"
+  },
+  {
+    "fips": "18",
+    "abbr": "IN",
+    "name": "Indiana",
+    "slug": "indiana"
+  },
+  {
+    "fips": "19",
+    "abbr": "IA",
+    "name": "Iowa",
+    "slug": "iowa"
+  },
+  {
+    "fips": "20",
+    "abbr": "KS",
+    "name": "Kansas",
+    "slug": "kansas"
+  },
+  {
+    "fips": "21",
+    "abbr": "KY",
+    "name": "Kentucky",
+    "slug": "kentucky"
+  },
+  {
+    "fips": "22",
+    "abbr": "LA",
+    "name": "Louisiana",
+    "slug": "louisiana"
+  },
+  {
+    "fips": "23",
+    "abbr": "ME",
+    "name": "Maine",
+    "slug": "maine"
+  },
+  {
+    "fips": "24",
+    "abbr": "MD",
+    "name": "Maryland",
+    "slug": "maryland"
+  },
+  {
+    "fips": "25",
+    "abbr": "MA",
+    "name": "Massachusetts",
+    "slug": "massachusetts"
+  },
+  {
+    "fips": "26",
+    "abbr": "MI",
+    "name": "Michigan",
+    "slug": "michigan"
+  },
+  {
+    "fips": "27",
+    "abbr": "MN",
+    "name": "Minnesota",
+    "slug": "minnesota"
+  },
+  {
+    "fips": "28",
+    "abbr": "MS",
+    "name": "Mississippi",
+    "slug": "mississippi"
+  },
+  {
+    "fips": "29",
+    "abbr": "MO",
+    "name": "Missouri",
+    "slug": "missouri"
+  },
+  {
+    "fips": "30",
+    "abbr": "MT",
+    "name": "Montana",
+    "slug": "montana"
+  },
+  {
+    "fips": "31",
+    "abbr": "NE",
+    "name": "Nebraska",
+    "slug": "nebraska"
+  },
+  {
+    "fips": "32",
+    "abbr": "NV",
+    "name": "Nevada",
+    "slug": "nevada"
+  },
+  {
+    "fips": "33",
+    "abbr": "NH",
+    "name": "New Hampshire",
+    "slug": "new-hampshire"
+  },
+  {
+    "fips": "34",
+    "abbr": "NJ",
+    "name": "New Jersey",
+    "slug": "new-jersey"
+  },
+  {
+    "fips": "35",
+    "abbr": "NM",
+    "name": "New Mexico",
+    "slug": "new-mexico"
+  },
+  {
+    "fips": "36",
+    "abbr": "NY",
+    "name": "New York",
+    "slug": "new-york"
+  },
+  {
+    "fips": "37",
+    "abbr": "NC",
+    "name": "North Carolina",
+    "slug": "north-carolina"
+  },
+  {
+    "fips": "38",
+    "abbr": "ND",
+    "name": "North Dakota",
+    "slug": "north-dakota"
+  },
+  {
+    "fips": "39",
+    "abbr": "OH",
+    "name": "Ohio",
+    "slug": "ohio"
+  },
+  {
+    "fips": "40",
+    "abbr": "OK",
+    "name": "Oklahoma",
+    "slug": "oklahoma"
+  },
+  {
+    "fips": "41",
+    "abbr": "OR",
+    "name": "Oregon",
+    "slug": "oregon"
+  },
+  {
+    "fips": "42",
+    "abbr": "PA",
+    "name": "Pennsylvania",
+    "slug": "pennsylvania"
+  },
+  {
+    "fips": "44",
+    "abbr": "RI",
+    "name": "Rhode Island",
+    "slug": "rhode-island"
+  },
+  {
+    "fips": "45",
+    "abbr": "SC",
+    "name": "South Carolina",
+    "slug": "south-carolina"
+  },
+  {
+    "fips": "46",
+    "abbr": "SD",
+    "name": "South Dakota",
+    "slug": "south-dakota"
+  },
+  {
+    "fips": "47",
+    "abbr": "TN",
+    "name": "Tennessee",
+    "slug": "tennessee"
+  },
+  {
+    "fips": "48",
+    "abbr": "TX",
+    "name": "Texas",
+    "slug": "texas"
+  },
+  {
+    "fips": "49",
+    "abbr": "UT",
+    "name": "Utah",
+    "slug": "utah"
+  },
+  {
+    "fips": "50",
+    "abbr": "VT",
+    "name": "Vermont",
+    "slug": "vermont"
+  },
+  {
+    "fips": "51",
+    "abbr": "VA",
+    "name": "Virginia",
+    "slug": "virginia"
+  },
+  {
+    "fips": "53",
+    "abbr": "WA",
+    "name": "Washington",
+    "slug": "washington"
+  },
+  {
+    "fips": "54",
+    "abbr": "WV",
+    "name": "West Virginia",
+    "slug": "west-virginia"
+  },
+  {
+    "fips": "55",
+    "abbr": "WI",
+    "name": "Wisconsin",
+    "slug": "wisconsin"
+  },
+  {
+    "fips": "56",
+    "abbr": "WY",
+    "name": "Wyoming",
+    "slug": "wyoming"
+  }
+]

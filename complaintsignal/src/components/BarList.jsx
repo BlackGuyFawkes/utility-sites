@@ -1,0 +1,2 @@
+import { number } from '../lib/format';
+export default function BarList({ items=[], empty='No breakdown is available.' }){if(!items.length)return <p className="muted">{empty}</p>;const max=Math.max(...items.map(([,value])=>value),1);return <div className="bar-list">{items.map(([label,value])=><div className="bar-row" key={label}><div><span>{label}</span><strong>{number(value)}</strong></div><div className="bar-track" aria-hidden="true"><span style={{width:`${Math.max(3,(value/max)*100)}%`}}/></div></div>)}</div>}

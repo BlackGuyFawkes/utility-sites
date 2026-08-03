@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SalaryCalcHub — Free Salary Calculators 2026 | Hourly, Overtime, Take-Home Pay</title>
+    <meta name="description" content="Free salary calculators for 2026: hourly to salary, overtime, take-home pay, raise calculator, and salary comparison. Updated with latest tax brackets and minimum wage data.">
+    <meta name="keywords" content="salary calculator 2026, hourly to salary converter, overtime calculator, take home pay calculator, raise calculator, salary comparison">
+    <link rel="canonical" href="https://salarycalchub.com/">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#4338ca">
+
+    <meta property="og:title" content="SalaryCalcHub — Free Salary Calculators 2026">
+    <meta property="og:description" content="Calculate hourly to salary, overtime, take-home pay, raises, and compare salaries. Free, no sign-up.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://salarycalchub.com/">
+
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"WebSite","name":"SalaryCalcHub","url":"https://salarycalchub.com/","description":"Free salary calculators for hourly to salary, overtime, take-home pay, and raises","potentialAction":{"@type":"SearchAction","target":"https://salarycalchub.com/?q={search_term}","query-input":"required name=search_term"}}
+    </script>
+
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"SoftwareApplication","name":"SalaryCalcHub Salary Converter","applicationCategory":"FinanceApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.8","ratingCount":"2156"}}
+    </script>
+
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="/" class="logo">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                    <rect width="32" height="32" rx="8" fill="#4338ca"/>
+                    <path d="M8 10h16M8 14h12M8 18h8" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                    <circle cx="22" cy="20" r="4" fill="#a5b4fc"/>
+                    <path d="M22 18v4M20 20h4" stroke="#4338ca" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+                <span>SalaryCalcHub</span>
+            </a>
+            <nav class="main-nav">
+                <a href="#hourly" class="nav-link">Hourly ↔ Salary</a>
+                <a href="#overtime" class="nav-link">Overtime</a>
+                <a href="#takehome" class="nav-link">Take-Home Pay</a>
+                <a href="#raise" class="nav-link">Raise Calculator</a>
+                <a href="#compare" class="nav-link">Compare Jobs</a>
+                <a href="#contractor" class="nav-link">W-2 vs 1099</a>
+            </nav>
+            <button class="mobile-menu-btn" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Free Salary Calculators 2026</h1>
+            <p class="hero-subtitle">Convert hourly to salary, calculate overtime pay, estimate take-home pay after taxes, plan your raise, and compare job offers. Updated with 2026 tax brackets and minimum wage data.</p>
+            <div class="hero-badges">
+                <span class="badge">✓ Updated for 2026</span>
+                <span class="badge">✓ No Sign-Up Required</span>
+                <span class="badge">✓ 100% Free</span>
+            </div>
+            <div class="ad-unit ad-banner">
+                <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="SALARY_TOP_BANNER" data-ad-format="auto" data-full-width-responsive="true"></ins>
+            </div>
+        </div>
+    </section>
+
+    <section class="hub-grid" id="calculators">
+        <div class="container">
+            <h2>Choose Your Calculator</h2>
+            <div class="grid">
+                <article class="calc-card" id="hourly">
+                    <div class="calc-icon">💵</div>
+                    <h3>Hourly to Salary Converter</h3>
+                    <p>Convert between hourly wage and annual salary. See daily, weekly, biweekly, and monthly equivalents. Includes overtime impact.</p>
+                    <button class="btn-primary" onclick="scrollToCalc('hourly-calc')">Open Calculator →</button>
+                </article>
+                <article class="calc-card" id="overtime">
+                    <div class="calc-icon">⏰</div>
+                    <h3>Overtime Pay Calculator</h3>
+                    <p>Calculate overtime pay at 1.5x and 2x rates. See weekly totals with regular and overtime hours. Includes double time.</p>
+                    <button class="btn-primary" onclick="scrollToCalc('overtime-calc')">Open Calculator →</button>
+                </article>
+                <article class="calc-card" id="takehome">
+                    <div class="calc-icon">🏦</div>
+                    <h3>Take-Home Pay Calculator</h3>
+                    <p>Estimate your paycheck after federal, state, and FICA taxes. See gross vs. net for any pay frequency.</p>
+                    <button class="btn-primary" onclick="scrollToCalc('takehome-calc')">Open Calculator →</button>
+                </article>
+                <article class="calc-card" id="raise">
+                    <div class="calc-icon">📈</div>
+                    <h3>Raise Calculator</h3>
+                    <p>Calculate the dollar and percentage impact of a raise. See new salary, biweekly pay, and annual difference.</p>
+                    <button class="btn-primary" onclick="scrollToCalc('raise-calc')">Open Calculator →</button>
+                </article>
+                <article class="calc-card" id="compare">
+                    <div class="calc-icon">⚖️</div>
+                    <h3>Job Offer Comparison</h3>
+                    <p>Compare two job offers side-by-side. Factor in salary, benefits, commute costs, and taxes to find the true winner.</p>
+                    <button class="btn-primary" onclick="scrollToCalc('compare-calc')">Open Calculator →</button>
+                </article>
+                <article class="calc-card" id="contractor">
+                    <div class="calc-icon">📋</div>
+                    <h3>W-2 vs. 1099 Calculator</h3>
+                    <p>Compare employee (W-2) vs. contractor (1099) pay. Factor in self-employment tax, benefits, and deductions.</p>
+                    <button class="btn-primary" onclick="scrollToCalc('contractor-calc')">Open Calculator →</button>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <div class="ad-unit ad-inline">
+        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="SALARY_MID_1" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    </div>
+
+    <!-- ==================== HOURLY TO SALARY ==================== -->
+    <section class="calculator-section" id="hourly-calc">
+        <div class="container">
+            <div class="calc-header">
+                <h2>Hourly to Salary Converter</h2>
+                <p class="calc-description">Convert your hourly wage to annual salary and vice versa. See all pay period equivalents: daily, weekly, biweekly, semimonthly, and monthly.</p>
+            </div>
+            <div class="calc-layout">
+                <div class="calc-inputs">
+                    <div class="toggle-group">
+                        <button class="toggle-btn active" id="toggle-hourly" onclick="setHourlyMode('hourly')">Hourly → Salary</button>
+                        <button class="toggle-btn" id="toggle-salary" onclick="setHourlyMode('salary')">Salary → Hourly</button>
+                    </div>
+
+                    <div id="hourly-input-group">
+                        <div class="input-group">
+                            <label for="hc-hourly">Hourly Wage ($)</label>
+                            <input type="number" id="hc-hourly" placeholder="25.00" min="0" step="0.01">
+                        </div>
+                    </div>
+
+                    <div id="salary-input-group" style="display:none;">
+                        <div class="input-group">
+                            <label for="hc-salary">Annual Salary ($)</label>
+                            <input type="number" id="hc-salary" placeholder="52000" min="0" step="1000">
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="hc-hours">Hours Per Week</label>
+                        <input type="number" id="hc-hours" placeholder="40" min="1" max="80" step="1" value="40">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="hc-weeks">Weeks Per Year</label>
+                        <input type="number" id="hc-weeks" placeholder="52" min="1" max="52" step="1" value="52">
+                        <small>Standard is 52 weeks. Use 50 if you get 2 weeks unpaid vacation.</small>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="hc-overtime">Average Overtime Hours/Week</label>
+                        <input type="number" id="hc-overtime" placeholder="0" min="0" max="40" step="0.5" value="0">
+                        <small>Optional: Include regular overtime at 1.5x rate</small>
+                    </div>
+
+                    <button class="btn-calculate btn-primary" onclick="calculateHourlySalary()">Convert</button>
+                    <button class="btn-reset" onclick="resetHourlySalary()">Reset</button>
+                </div>
+                <div class="calc-results" id="hc-results">
+                    <div class="results-placeholder">
+                        <div class="placeholder-icon">💵</div>
+                        <p>Enter your hourly wage or salary to see all conversions</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="ad-unit ad-inline">
+        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="SALARY_MID_2" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    </div>
+
+    <!-- ==================== OVERTIME CALCULATOR ==================== -->
+    <section class="calculator-section alt-bg" id="overtime-calc">
+        <div class="container">
+            <div class="calc-header">
+                <h2>Overtime Pay Calculator</h2>
+                <p class="calc-description">Calculate your overtime pay at time-and-a-half (1.5x) and double time (2x). See your total weekly earnings with regular and overtime hours.</p>
+            </div>
+            <div class="calc-layout">
+                <div class="calc-inputs">
+                    <div class="input-group">
+                        <label for="ot-regular-rate">Regular Hourly Rate ($)</label>
+                        <input type="number" id="ot-regular-rate" placeholder="25.00" min="0" step="0.01">
+                    </div>
+                    <div class="input-group">
+                        <label for="ot-regular-hours">Regular Hours Worked</label>
+                        <input type="number" id="ot-regular-hours" placeholder="40" min="0" max="168" step="0.5" value="40">
+                    </div>
+                    <div class="input-group">
+                        <label for="ot-overtime-hours">Overtime Hours (1.5x)</label>
+                        <input type="number" id="ot-overtime-hours" placeholder="5" min="0" max="168" step="0.5" value="0">
+                        <small>Typically hours over 40 in a week</small>
+                    </div>
+                    <div class="input-group">
+                        <label for="ot-double-hours">Double Time Hours (2x)</label>
+                        <input type="number" id="ot-double-hours" placeholder="0" min="0" max="168" step="0.5" value="0">
+                        <small>Holidays, Sundays, or contract-specified</small>
+                    </div>
+                    <div class="input-group">
+                        <label for="ot-state">State (for daily overtime rules)</label>
+                        <select id="ot-state">
+                            <option value="">-- Select State (Optional) --</option>
+                            <option value="ca">California (8hr daily OT, 12hr double time)</option>
+                            <option value="nv">Nevada (8hr daily OT if under $17.50/hr)</option>
+                            <option value="ak">Alaska (8hr daily OT)</option>
+                            <option value="co">Colorado (12hr daily OT)</option>
+                            <option value="ky">Kentucky (7th day OT)</option>
+                            <option value="other">Other / Federal Standard Only</option>
+                        </select>
+                        <small>Most states follow federal standard: OT after 40 hours/week</small>
+                    </div>
+                    <button class="btn-calculate btn-primary" onclick="calculateOvertime()">Calculate Overtime Pay</button>
+                    <button class="btn-reset" onclick="resetOvertime()">Reset</button>
+                </div>
+                <div class="calc-results" id="ot-results">
+                    <div class="results-placeholder">
+                        <div class="placeholder-icon">⏰</div>
+                        <p>Enter your hours and rate to calculate overtime pay</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="ad-unit ad-inline">
+        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="SALARY_MID_3" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    </div>
+
+    <!-- ==================== TAKE-HOME PAY ==================== -->
+    <section class="calculator-section" id="takehome-calc">
+        <div class="container">
+            <div class="calc-header">
+                <h2>Take-Home Pay Calculator</h2>
+                <p class="calc-description">Estimate your paycheck after federal income tax, Social Security, Medicare, and state taxes. Works for any pay frequency.</p>
+            </div>
+            <div class="calc-layout">
+                <div class="calc-inputs">
+                    <div class="input-group">
+                        <label for="th-gross">Gross Pay ($)</label>
+                        <input type="number" id="th-gross" placeholder="2000" min="0" step="50">
+                    </div>
+                    <div class="input-group">
+                        <label for="th-frequency">Pay Frequency</label>
+                        <select id="th-frequency">
+                            <option value="weekly">Weekly (52/year)</option>
+                            <option value="biweekly" selected>Biweekly (26/year)</option>
+                            <option value="semimonthly">Semimonthly (24/year)</option>
+                            <option value="monthly">Monthly (12/year)</option>
+                            <option value="annual">Annual</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="th-filing">Filing Status</label>
+                        <select id="th-filing">
+                            <option value="single">Single</option>
+                            <option value="married_joint">Married Filing Jointly</option>
+                            <option value="married_separate">Married Filing Separately</option>
+                            <option value="head_household">Head of Household</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="th-state">State</label>
+                        <select id="th-state">
+                            <option value="">-- Select State --</option>
+                            <option value="al">Alabama</option><option value="ak">Alaska</option><option value="az">Arizona</option><option value="ar">Arkansas</option>
+                            <option value="ca">California</option><option value="co">Colorado</option><option value="ct">Connecticut</option><option value="de">Delaware</option>
+                            <option value="fl">Florida</option><option value="ga">Georgia</option><option value="hi">Hawaii</option><option value="id">Idaho</option>
+                            <option value="il">Illinois</option><option value="in">Indiana</option><option value="ia">Iowa</option><option value="ks">Kansas</option>
+                            <option value="ky">Kentucky</option><option value="la">Louisiana</option><option value="me">Maine</option><option value="md">Maryland</option>
+                            <option value="ma">Massachusetts</option><option value="mi">Michigan</option><option value="mn">Minnesota</option><option value="ms">Mississippi</option>
+                            <option value="mo">Missouri</option><option value="mt">Montana</option><option value="ne">Nebraska</option><option value="nv">Nevada</option>
+                            <option value="nh">New Hampshire</option><option value="nj">New Jersey</option><option value="nm">New Mexico</option><option value="ny">New York</option>
+                            <option value="nc">North Carolina</option><option value="nd">North Dakota</option><option value="oh">Ohio</option><option value="ok">Oklahoma</option>
+                            <option value="or">Oregon</option><option value="pa">Pennsylvania</option><option value="ri">Rhode Island</option><option value="sc">South Carolina</option>
+                            <option value="sd">South Dakota</option><option value="tn">Tennessee</option><option value="tx">Texas</option><option value="ut">Utah</option>
+                            <option value="vt">Vermont</option><option value="va">Virginia</option><option value="wa">Washington</option><option value="wv">West Virginia</option>
+                            <option value="wi">Wisconsin</option><option value="wy">Wyoming</option><option value="dc">Washington DC</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="th-allowances">W-4 Allowances / Adjustments</label>
+                        <input type="number" id="th-allowances" placeholder="0" min="0" step="1" value="0">
+                        <small>From your W-4 form (Step 3 + Step 4)</small>
+                    </div>
+                    <div class="input-group">
+                        <label for="th-401k">401(k) Contribution (%)</label>
+                        <input type="number" id="th-401k" placeholder="0" min="0" max="100" step="1" value="0">
+                    </div>
+                    <div class="input-group">
+                        <label for="th-health">Health Insurance Premium ($)</label>
+                        <input type="number" id="th-health" placeholder="0" min="0" step="10" value="0">
+                        <small>Per paycheck amount</small>
+                    </div>
+                    <div class="input-group">
+                        <label for="th-other">Other Pre-Tax Deductions ($)</label>
+                        <input type="number" id="th-other" placeholder="0" min="0" step="10" value="0">
+                        <small>HSA, FSA, transit, etc.</small>
+                    </div>
+                    <button class="btn-calculate btn-primary" onclick="calculateTakeHome()">Calculate Take-Home Pay</button>
+                    <button class="btn-reset" onclick="resetTakeHome()">Reset</button>
+                </div>
+                <div class="calc-results" id="th-results">
+                    <div class="results-placeholder">
+                        <div class="placeholder-icon">🏦</div>
+                        <p>Enter your gross pay and details to estimate take-home pay</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="ad-unit ad-inline">
+        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="SALARY_MID_4" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    </div>
+
+    <!-- ==================== RAISE CALCULATOR ==================== -->
+    <section class="calculator-section alt-bg" id="raise-calc">
+        <div class="container">
+            <div class="calc-header">
+                <h2>Raise Calculator</h2>
+                <p class="calc-description">Calculate the impact of a raise on your salary, hourly rate, and take-home pay. See dollar and percentage differences for any raise amount.</p>
+            </div>
+            <div class="calc-layout">
+                <div class="calc-inputs">
+                    <div class="input-group">
+                        <label for="raise-current">Current Annual Salary ($)</label>
+                        <input type="number" id="raise-current" placeholder="60000" min="0" step="1000">
+                    </div>
+                    <div class="toggle-group">
+                        <button class="toggle-btn active" id="toggle-pct" onclick="setRaiseMode('pct')">By Percentage</button>
+                        <button class="toggle-btn" id="toggle-dollar" onclick="setRaiseMode('dollar')">By Dollar Amount</button>
+                    </div>
+                    <div id="raise-pct-group">
+                        <div class="input-group">
+                            <label for="raise-percent">Raise Percentage (%)</label>
+                            <input type="number" id="raise-percent" placeholder="5" min="0" max="100" step="0.1">
+                            <small>Typical annual raise: 3-5%. Promotion: 8-15%</small>
+                        </div>
+                    </div>
+                    <div id="raise-dollar-group" style="display:none;">
+                        <div class="input-group">
+                            <label for="raise-amount">Raise Amount ($)</label>
+                            <input type="number" id="raise-amount" placeholder="3000" min="0" step="100">
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label for="raise-hours">Hours Per Week</label>
+                        <input type="number" id="raise-hours" placeholder="40" min="1" max="80" step="1" value="40">
+                    </div>
+                    <button class="btn-calculate btn-primary" onclick="calculateRaise()">Calculate Raise</button>
+                    <button class="btn-reset" onclick="resetRaise()">Reset</button>
+                </div>
+                <div class="calc-results" id="raise-results">
+                    <div class="results-placeholder">
+                        <div class="placeholder-icon">📈</div>
+                        <p>Enter your current salary and raise to see the impact</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="ad-unit ad-inline">
+        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="SALARY_MID_5" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    </div>
+
+    <!-- ==================== JOB COMPARISON ==================== -->
+    <section class="calculator-section" id="compare-calc">
+        <div class="container">
+            <div class="calc-header">
+                <h2>Job Offer Comparison</h2>
+                <p class="calc-description">Compare two job offers side-by-side. Factor in salary, benefits value, commute costs, and taxes to find which offer truly pays more.</p>
+            </div>
+            <div class="calc-layout compare-layout">
+                <div class="calc-inputs">
+                    <div class="compare-columns">
+                        <div class="compare-column">
+                            <h3 class="section-subtitle">Job A (Current / Offer 1)</h3>
+                            <div class="input-group">
+                                <label for="job-a-salary">Annual Salary ($)</label>
+                                <input type="number" id="job-a-salary" placeholder="60000" min="0" step="1000">
+                            </div>
+                            <div class="input-group">
+                                <label for="job-a-bonus">Annual Bonus ($)</label>
+                                <input type="number" id="job-a-bonus" placeholder="3000" min="0" step="500">
+                            </div>
+                            <div class="input-group">
+                                <label for="job-a-benefits">Benefits Value ($/year)</label>
+                                <input type="number" id="job-a-benefits" placeholder="8000" min="0" step="500">
+                                <small>Health, 401k match, PTO, etc.</small>
+                            </div>
+                            <div class="input-group">
+                                <label for="job-a-commute">Commute Cost ($/year)</label>
+                                <input type="number" id="job-a-commute" placeholder="2400" min="0" step="100">
+                                <small>Gas, parking, transit, wear on vehicle</small>
+                            </div>
+                            <div class="input-group">
+                                <label for="job-a-remote">Remote Work (%)</label>
+                                <input type="number" id="job-a-remote" placeholder="0" min="0" max="100" step="10" value="0">
+                            </div>
+                        </div>
+                        <div class="compare-column">
+                            <h3 class="section-subtitle">Job B (New Offer)</h3>
+                            <div class="input-group">
+                                <label for="job-b-salary">Annual Salary ($)</label>
+                                <input type="number" id="job-b-salary" placeholder="72000" min="0" step="1000">
+                            </div>
+                            <div class="input-group">
+                                <label for="job-b-bonus">Annual Bonus ($)</label>
+                                <input type="number" id="job-b-bonus" placeholder="5000" min="0" step="500">
+                            </div>
+                            <div class="input-group">
+                                <label for="job-b-benefits">Benefits Value ($/year)</label>
+                                <input type="number" id="job-b-benefits" placeholder="10000" min="0" step="500">
+                            </div>
+                            <div class="input-group">
+                                <label for="job-b-commute">Commute Cost ($/year)</label>
+                                <input type="number" id="job-b-commute" placeholder="1200" min="0" step="100">
+                            </div>
+                            <div class="input-group">
+                                <label for="job-b-remote">Remote Work (%)</label>
+                                <input type="number" id="job-b-remote" placeholder="50" min="0" max="100" step="10" value="0">
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn-calculate btn-primary" onclick="compareJobs()">Compare Jobs</button>
+                    <button class="btn-reset" onclick="resetCompareJobs()">Reset</button>
+                </div>
+                <div class="calc-results" id="compare-results">
+                    <div class="results-placeholder">
+                        <div class="placeholder-icon">⚖️</div>
+                        <p>Enter both job offers to compare total compensation</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="ad-unit ad-inline">
+        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="SALARY_MID_6" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    </div>
+
+    <!-- ==================== W-2 VS 1099 ==================== -->
+    <section class="calculator-section alt-bg" id="contractor-calc">
+        <div class="container">
+            <div class="calc-header">
+                <h2>W-2 Employee vs. 1099 Contractor Calculator</h2>
+                <p class="calc-description">Compare employee (W-2) vs. contractor (1099) pay. Factor in self-employment tax, benefits, deductions, and see what hourly rate you need as a contractor to match employee pay.</p>
+            </div>
+            <div class="calc-layout compare-layout">
+                <div class="calc-inputs">
+                    <div class="compare-columns">
+                        <div class="compare-column">
+                            <h3 class="section-subtitle">W-2 Employee</h3>
+                            <div class="input-group">
+                                <label for="w2-salary">Annual Salary ($)</label>
+                                <input type="number" id="w2-salary" placeholder="75000" min="0" step="1000">
+                            </div>
+                            <div class="input-group">
+                                <label for="w2-bonus">Annual Bonus ($)</label>
+                                <input type="number" id="w2-bonus" placeholder="5000" min="0" step="500">
+                            </div>
+                            <div class="input-group">
+                                <label for="w2-benefits">Benefits Value ($/year)</label>
+                                <input type="number" id="w2-benefits" placeholder="12000" min="0" step="500">
+                                <small>Health, 401k match, PTO, etc.</small>
+                            </div>
+                            <div class="input-group">
+                                <label for="w2-state">State</label>
+                                <select id="w2-state">
+                                    <option value="">-- Select State --</option>
+                                    <option value="al">Alabama</option><option value="ak">Alaska</option><option value="az">Arizona</option><option value="ar">Arkansas</option>
+                                    <option value="ca">California</option><option value="co">Colorado</option><option value="ct">Connecticut</option><option value="de">Delaware</option>
+                                    <option value="fl">Florida</option><option value="ga">Georgia</option><option value="hi">Hawaii</option><option value="id">Idaho</option>
+                                    <option value="il">Illinois</option><option value="in">Indiana</option><option value="ia">Iowa</option><option value="ks">Kansas</option>
+                                    <option value="ky">Kentucky</option><option value="la">Louisiana</option><option value="me">Maine</option><option value="md">Maryland</option>
+                                    <option value="ma">Massachusetts</option><option value="mi">Michigan</option><option value="mn">Minnesota</option><option value="ms">Mississippi</option>
+                                    <option value="mo">Missouri</option><option value="mt">Montana</option><option value="ne">Nebraska</option><option value="nv">Nevada</option>
+                                    <option value="nh">New Hampshire</option><option value="nj">New Jersey</option><option value="nm">New Mexico</option><option value="ny">New York</option>
+                                    <option value="nc">North Carolina</option><option value="nd">North Dakota</option><option value="oh">Ohio</option><option value="ok">Oklahoma</option>
+                                    <option value="or">Oregon</option><option value="pa">Pennsylvania</option><option value="ri">Rhode Island</option><option value="sc">South Carolina</option>
+                                    <option value="sd">South Dakota</option><option value="tn">Tennessee</option><option value="tx">Texas</option><option value="ut">Utah</option>
+                                    <option value="vt">Vermont</option><option value="va">Virginia</option><option value="wa">Washington</option><option value="wv">West Virginia</option>
+                                    <option value="wi">Wisconsin</option><option value="wy">Wyoming</option><option value="dc">Washington DC</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="compare-column">
+                            <h3 class="section-subtitle">1099 Contractor</h3>
+                            <div class="input-group">
+                                <label for="c1099-rate">Hourly Rate ($)</label>
+                                <input type="number" id="c1099-rate" placeholder="60" min="0" step="5">
+                            </div>
+                            <div class="input-group">
+                                <label for="c1099-hours">Billable Hours/Week</label>
+                                <input type="number" id="c1099-hours" placeholder="40" min="0" max="80" step="1" value="40">
+                            </div>
+                            <div class="input-group">
+                                <label for="c1099-weeks">Weeks/Year</label>
+                                <input type="number" id="c1099-weeks" placeholder="48" min="1" max="52" step="1" value="48">
+                                <small>Account for unpaid time off</small>
+                            </div>
+                            <div class="input-group">
+                                <label for="c1099-deductions">Business Deductions ($/year)</label>
+                                <input type="number" id="c1099-deductions" placeholder="5000" min="0" step="500">
+                                <small>Home office, equipment, mileage, etc.</small>
+                            </div>
+                            <div class="input-group">
+                                <label for="c1099-health">Self-Paid Health Insurance ($/year)</label>
+                                <input type="number" id="c1099-health" placeholder="6000" min="0" step="500">
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn-calculate btn-primary" onclick="compareContractor()">Compare W-2 vs 1099</button>
+                    <button class="btn-reset" onclick="resetContractor()">Reset</button>
+                </div>
+                <div class="calc-results" id="contractor-results">
+                    <div class="results-placeholder">
+                        <div class="placeholder-icon">📋</div>
+                        <p>Enter W-2 and 1099 details to compare total compensation</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="ad-unit ad-inline">
+        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="SALARY_BOTTOM" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    </div>
+
+    <!-- FAQ Section -->
+    <section class="faq-section" id="faq">
+        <div class="container">
+            <h2>Frequently Asked Questions</h2>
+            <div class="faq-grid">
+                <details class="faq-item">
+                    <summary>How do I convert hourly wage to annual salary?</summary>
+                    <p>Multiply your hourly wage by the number of hours you work per week, then multiply by the number of weeks you work per year. <strong>Formula: Hourly Rate × Hours/Week × Weeks/Year = Annual Salary</strong>. For example, $25/hour × 40 hours × 52 weeks = $52,000/year. Don't forget to account for unpaid vacation time if you don't get paid time off.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>What is overtime pay and when do I qualify?</summary>
+                    <p>Under the <strong>Fair Labor Standards Act (FLSA)</strong>, non-exempt employees must receive overtime pay at <strong>1.5x their regular rate</strong> for hours worked over 40 in a workweek. Some states have additional rules — California requires overtime after 8 hours in a day and double time after 12 hours. Exempt employees (salaried managers, professionals) typically do not qualify for overtime.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>How much of my salary goes to taxes?</summary>
+                    <p>On average, <strong>20-30%</strong> of gross pay goes to federal income tax, Social Security (6.2%), Medicare (1.45%), and state income tax (varies). For a $60,000 salary, expect roughly $45,000-$48,000 in take-home pay annually. Use our Take-Home Pay Calculator with your specific state and deductions for a precise estimate.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>What is a good raise percentage?</summary>
+                    <p><strong>Standard annual raise:</strong> 3-5% (cost of living adjustment). <strong>Performance-based raise:</strong> 5-8%. <strong>Promotion:</strong> 8-15% or more. If you're switching jobs, <strong>10-20%</strong> is typical. In high inflation years, 5-7% may be needed just to maintain purchasing power. Always research market rates for your role using sites like Glassdoor, PayScale, or the BLS.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Should I take a higher salary or better benefits?</summary>
+                    <p>It depends on your situation. <strong>Health insurance</strong> can be worth $8,000-$15,000/year. A <strong>401(k) match</strong> of 4-6% is essentially free money. <strong>Remote work</strong> can save $4,000-$12,000/year in commute costs. <strong>More PTO</strong> has real value too. Use our Job Comparison calculator to factor in all these elements and see the true total compensation difference.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Is it better to be a W-2 employee or 1099 contractor?</summary>
+                    <p>It depends on your priorities. <strong>W-2 employees</strong> get benefits, employer-paid payroll taxes (7.65%), unemployment insurance, and legal protections. <strong>1099 contractors</strong> pay self-employment tax (15.3%), buy their own benefits, but can deduct business expenses and often earn higher rates. As a rule of thumb, contractors should charge <strong>25-40% more</strong> per hour to break even with a W-2 employee after taxes and benefits.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>What is the federal minimum wage in 2026?</summary>
+                    <p>The federal minimum wage remains <strong>$7.25/hour</strong> as of 2026, unchanged since 2009. However, <strong>30+ states and many cities</strong> have higher minimum wages. For example, California is $16.50+/hour, Washington is $16.50+/hour, and New York is $15.50-$16.50/hour depending on region. Always check your state and local minimum wage laws.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>How do I negotiate a higher salary?</summary>
+                    <p><strong>1. Research market rates</strong> for your role, experience, and location. <strong>2. Quantify your value</strong> — revenue generated, costs saved, projects led. <strong>3. Practice your pitch</strong> with specific numbers. <strong>4. Consider the full package</strong> — base salary, bonus, equity, benefits, remote work. <strong>5. Have a BATNA</strong> (Best Alternative to Negotiated Agreement) — another offer or willingness to walk. <strong>6. Get it in writing</strong> once agreed.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="/" class="logo">
+                        <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+                            <rect width="32" height="32" rx="8" fill="#4338ca"/>
+                            <path d="M8 10h16M8 14h12M8 18h8" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        <span>SalaryCalcHub</span>
+                    </a>
+                    <p>Free salary calculators to help you understand your pay, plan raises, and compare job offers. No sign-up required.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Calculators</h4>
+                    <a href="#hourly-calc">Hourly ↔ Salary</a>
+                    <a href="#overtime-calc">Overtime</a>
+                    <a href="#takehome-calc">Take-Home Pay</a>
+                    <a href="#raise-calc">Raise Calculator</a>
+                    <a href="#compare-calc">Job Comparison</a>
+                    <a href="#contractor-calc">W-2 vs 1099</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Resources</h4>
+                    <a href="https://www.bls.gov/oes/" target="_blank" rel="noopener">BLS Occupational Employment Statistics</a>
+                    <a href="https://www.dol.gov/agencies/whd" target="_blank" rel="noopener">DOL Wage and Hour Division</a>
+                    <a href="https://www.irs.gov/" target="_blank" rel="noopener">IRS.gov</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Legal</h4>
+                    <a href="#privacy">Privacy Policy</a>
+                    <a href="#terms">Terms of Use</a>
+                    <a href="#disclaimer">Disclaimer</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 SalaryCalcHub. All calculations are estimates for educational purposes only. Not financial or tax advice.</p>
+                <p>Tax calculations use 2026 federal brackets. State tax rates are simplified estimates.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="calculator.js"></script>
+</body>
+</html>

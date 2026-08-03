@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /search
+Disallow: /compare
+Disallow: /api/
+
+Sitemap: https://collegevalueatlas.com/sitemap.xml

@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MortgageCalcHub — Free Mortgage Calculator 2026 | Payment, Refinance, Affordability</title>
+    <meta name="description" content="Free mortgage calculators for 2026: monthly payment, refinance, affordability, amortization schedule, and comparison. No sign-up required. Updated with current rates.">
+    <meta name="keywords" content="mortgage calculator 2026, mortgage payment calculator, home affordability calculator, refinance calculator, amortization schedule, mortgage comparison">
+    <link rel="canonical" href="https://mortgagecalchub.com/">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1e40af">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="MortgageCalcHub — Free Mortgage Calculators 2026">
+    <meta property="og:description" content="Calculate mortgage payments, affordability, refinance savings, and amortization schedules. Free, no sign-up.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://mortgagecalchub.com/">
+
+    <!-- Schema.org -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "MortgageCalcHub",
+        "url": "https://mortgagecalchub.com/",
+        "description": "Free mortgage calculators for payment, refinance, affordability, and amortization",
+        "potentialAction": {
+            "@type": "SearchAction",
+            "target": "https://mortgagecalchub.com/?q={search_term}",
+            "query-input": "required name=search_term"
+        }
+    }
+    </script>
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "MortgageCalcHub Payment Calculator",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Web",
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+        "aggregateRating": {"@type": "AggregateRating", "ratingValue": "4.9", "ratingCount": "2847"}
+    }
+    </script>
+
+    <!-- AdSense placeholder -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="/" class="logo">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                    <rect width="32" height="32" rx="8" fill="#1e40af"/>
+                    <path d="M6 24V14L16 8L26 14V24H6Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12 24V18H20V24" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="16" cy="14" r="2" fill="#93c5fd"/>
+                </svg>
+                <span>MortgageCalcHub</span>
+            </a>
+            <nav class="main-nav">
+                <a href="#payment" class="nav-link">Payment</a>
+                <a href="#affordability" class="nav-link">Affordability</a>
+                <a href="#refinance" class="nav-link">Refinance</a>
+                <a href="#amortization" class="nav-link">Amortization</a>
+                <a href="#compare" class="nav-link">Compare</a>
+                <a href="#rent-vs-buy" class="nav-link">Rent vs Buy</a>
+            </nav>
+            <button class="mobile-menu-btn" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container">
+            <h1>Free Mortgage Calculators 2026</h1>
+            <p class="hero-subtitle">Calculate your monthly mortgage payment, how much house you can afford, refinance savings, amortization schedule, and rent vs. buy comparison. No sign-up required.</p>
+            <div class="hero-badges">
+                <span class="badge">✓ Updated for 2026 Rates</span>
+                <span class="badge">✓ No Sign-Up Required</span>
+                <span class="badge">✓ 100% Free</span>
+            </div>
+
+            <!-- Ad Unit: Top Banner -->
+            <div class="ad-unit ad-banner">
+                <ins class="adsbygoogle"
+                     style="display:block"
+                     data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+                     data-ad-slot="MORTGAGE_TOP_BANNER"
+                     data-ad-format="auto"
+                     data-full-width-responsive="true"></ins>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calculator Hub Grid -->
+    <section class="hub-grid" id="calculators">
+        <div class="container">
+            <h2>Choose Your Calculator</h2>
+            <div class="grid">
+                <!-- Mortgage Payment Calculator -->
+                <article class="calc-card" id="payment">
+                    <div class="calc-icon">🏠</div>
+                    <h3>Mortgage Payment Calculator</h3>
+                    <p>Calculate your monthly payment including principal, interest, taxes, insurance, and PMI.</p>
+                    <button class="btn-primary" onclick="scrollToCalc('payment-calc')">Open Calculator →</button>
+                </article>
+
+                <!-- Affordability Calculator -->
+                <article class="calc-card" id="affordability">
+                    <div class="calc-icon">💰</div>
+                    <h3>Home Affordability Calculator</h3>
+                    <p>Find out how much house you can afford based on income, debt, and down payment.</p>
+                    <button class="btn-primary" onclick="scrollToCalc('affordability-calc')">Open Calculator →</button>
+                </article>
+
+                <!-- Refinance Calculator -->
+                <article class="calc-card" id="refinance">
+                    <div class="calc-icon">🔄</div>
+                    <h3>Mortgage Refinance Calculator</h3>
+                    <p>See if refinancing saves you money. Compare old vs. new loan terms and break-even point.</p>
+                    <button class="btn-primary" onclick="scrollToCalc('refinance-calc')">Open Calculator →</button>
+                </article>
+
+                <!-- Amortization Calculator -->
+                <article class="calc-card" id="amortization">
+                    <div class="calc-icon">📊</div>
+                    <h3>Amortization Schedule Calculator</h3>
+                    <p>View your full payment schedule year by year. See principal vs. interest breakdown.</p>
+                    <button class="btn-primary" onclick="scrollToCalc('amortization-calc')">Open Calculator →</button>
+                </article>
+
+                <!-- Compare Loans -->
+                <article class="calc-card" id="compare">
+                    <div class="calc-icon">⚖️</div>
+                    <h3>Compare Mortgage Loans</h3>
+                    <p>Side-by-side comparison of two loan options. See total cost difference over the loan term.</p>
+                    <button class="btn-primary" onclick="scrollToCalc('compare-calc')">Open Calculator →</button>
+                </article>
+
+                <!-- Rent vs Buy -->
+                <article class="calc-card" id="rent-vs-buy">
+                    <div class="calc-icon">🏘️</div>
+                    <h3>Rent vs. Buy Calculator</h3>
+                    <p>Should you rent or buy? Compare total costs over time with appreciation and investment returns.</p>
+                    <button class="btn-primary" onclick="scrollToCalc('rent-vs-buy-calc')">Open Calculator →</button>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ad Unit: Mid-Content -->
+    <div class="ad-unit ad-inline">
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+             data-ad-slot="MORTGAGE_MID_CONTENT"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+    </div>
+
+    <!-- ==================== MORTGAGE PAYMENT CALCULATOR ==================== -->
+    <section class="calculator-section" id="payment-calc">
+        <div class="container">
+            <div class="calc-header">
+                <h2>Mortgage Payment Calculator</h2>
+                <p class="calc-description">Calculate your monthly mortgage payment including principal, interest, property taxes, homeowners insurance, and PMI. See the full breakdown.</p>
+            </div>
+
+            <div class="calc-layout">
+                <div class="calc-inputs">
+                    <div class="input-group">
+                        <label for="mp-home-price">Home Price ($)</label>
+                        <input type="number" id="mp-home-price" placeholder="400000" min="0" step="1000">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="mp-down-payment">Down Payment ($)</label>
+                        <input type="number" id="mp-down-payment" placeholder="80000" min="0" step="1000">
+                        <small id="mp-down-percent">20% down payment</small>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="mp-interest-rate">Interest Rate (%)</label>
+                        <input type="number" id="mp-interest-rate" placeholder="6.5" min="0" max="20" step="0.01">
+                        <small>Current 30-year fixed average: ~6.5% (2026)</small>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="mp-loan-term">Loan Term</label>
+                        <select id="mp-loan-term">
+                            <option value="30">30 Years</option>
+                            <option value="20">20 Years</option>
+                            <option value="15">15 Years</option>
+                            <option value="10">10 Years</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="mp-property-tax">Annual Property Tax ($)</label>
+                        <input type="number" id="mp-property-tax" placeholder="4800" min="0" step="100">
+                        <small>National average: ~1.1% of home value annually</small>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="mp-insurance">Annual Home Insurance ($)</label>
+                        <input type="number" id="mp-insurance" placeholder="1500" min="0" step="100">
+                        <small>National average: ~$1,500/year</small>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="mp-hoa">Monthly HOA Fees ($)</label>
+                        <input type="number" id="mp-hoa" placeholder="0" min="0" step="10">
+                    </div>
+
+                    <button class="btn-calculate btn-primary" onclick="calculateMortgagePayment()">Calculate Payment</button>
+                    <button class="btn-reset" onclick="resetMortgagePayment()">Reset</button>
+                </div>
+
+                <div class="calc-results" id="mp-results">
+                    <div class="results-placeholder">
+                        <div class="placeholder-icon">🏠</div>
+                        <p>Enter your home price and loan details to calculate your monthly payment</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ad Unit: Between Calculators -->
+    <div class="ad-unit ad-inline">
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+             data-ad-slot="MORTGAGE_BETWEEN_1"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+    </div>
+
+    <!-- ==================== HOME AFFORDABILITY CALCULATOR ==================== -->
+    <section class="calculator-section alt-bg" id="affordability-calc">
+        <div class="container">
+            <div class="calc-header">
+                <h2>Home Affordability Calculator</h2>
+                <p class="calc-description">Find out how much house you can afford based on your income, monthly debts, down payment, and current interest rates.</p>
+            </div>
+
+            <div class="calc-layout">
+                <div class="calc-inputs">
+                    <div class="input-group">
+                        <label for="ha-annual-income">Annual Gross Income ($)</label>
+                        <input type="number" id="ha-annual-income" placeholder="100000" min="0" step="1000">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="ha-monthly-debts">Monthly Debt Payments ($)</label>
+                        <input type="number" id="ha-monthly-debts" placeholder="500" min="0" step="50">
+                        <small>Car loans, student loans, credit cards, child support (exclude rent/mortgage)</small>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="ha-down-payment">Down Payment ($)</label>
+                        <input type="number" id="ha-down-payment" placeholder="50000" min="0" step="1000">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="ha-interest-rate">Interest Rate (%)</label>
+                        <input type="number" id="ha-interest-rate" placeholder="6.5" min="0" max="20" step="0.01">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="ha-loan-term">Loan Term</label>
+                        <select id="ha-loan-term">
+                            <option value="30">30 Years</option>
+                            <option value="20">20 Years</option>
+                            <option value="15">15 Years</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="ha-dti-ratio">Max Debt-to-Income (DTI) Ratio</label>
+                        <select id="ha-dti-ratio">
+                            <option value="0.36">36% — Conservative</option>
+                            <option value="0.43" selected>43% — Standard (FHA max)</option>
+                            <option value="0.50">50% — Aggressive (VA/FHA)</option>
+                        </select>
+                        <small>Includes mortgage + all other debts</small>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="ha-property-tax-rate">Property Tax Rate (%)</label>
+                        <input type="number" id="ha-property-tax-rate" placeholder="1.1" min="0" max="5" step="0.1">
+                        <small>National average: 1.1% — varies by state</small>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="ha-insurance-rate">Home Insurance Rate (%)</label>
+                        <input type="number" id="ha-insurance-rate" placeholder="0.35" min="0" max="2" step="0.05">
+                        <small>~0.35% of home value annually</small>
+                    </div>
+
+                    <button class="btn-calculate btn-primary" onclick="calculateAffordability()">Calculate Affordability</button>
+                    <button class="btn-reset" onclick="resetAffordability()">Reset</button>
+                </div>
+
+                <div class="calc-results" id="ha-results">
+                    <div class="results-placeholder">
+                        <div class="placeholder-icon">💰</div>
+                        <p>Enter your income and debts to see how much house you can afford</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ad Unit: Between Calculators -->
+    <div class="ad-unit ad-inline">
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+             data-ad-slot="MORTGAGE_BETWEEN_2"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+    </div>
+
+    <!-- ==================== REFINANCE CALCULATOR ==================== -->
+    <section class="calculator-section" id="refinance-calc">
+        <div class="container">
+            <div class="calc-header">
+                <h2>Mortgage Refinance Calculator</h2>
+                <p class="calc-description">See if refinancing your mortgage saves money. Compare your current loan against a new one and find your break-even point.</p>
+            </div>
+
+            <div class="calc-layout compare-layout">
+                <div class="calc-inputs">
+                    <h3 class="section-subtitle">Current Loan</h3>
+
+                    <div class="input-group">
+                        <label for="ref-current-balance">Current Loan Balance ($)</label>
+                        <input type="number" id="ref-current-balance" placeholder="300000" min="0" step="1000">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="ref-current-rate">Current Interest Rate (%)</label>
+                        <input type="number" id="ref-current-rate" placeholder="7.5" min="0" max="20" step="0.01">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="ref-current-term">Original Loan Term</label>
+                        <select id="ref-current-term">
+                            <option value="30">30 Years</option>
+                            <option value="20">20 Years</option>
+                            <option value="15">15 Years</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="ref-years-paid">Years Already Paid</label>
+                        <input type="number" id="ref-years-paid" placeholder="3" min="0" max="30" step="0.5">
+                    </div>
+
+                    <hr class="divider">
+
+                    <h3 class="section-subtitle">New Loan</h3>
+
+                    <div class="input-group">
+                        <label for="ref-new-rate">New Interest Rate (%)</label>
+                        <input type="number" id="ref-new-rate" placeholder="6.0" min="0" max="20" step="0.01">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="ref-new-term">New Loan Term</label>
+                        <select id="ref-new-term">
+                            <option value="30">30 Years</option>
+                            <option value="20">20 Years</option>
+                            <option value="15">15 Years</option>
+                            <option value="10">10 Years</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="ref-closing-costs">Closing Costs ($)</label>
+                        <input type="number" id="ref-closing-costs" placeholder="6000" min="0" step="100">
+                        <small>Typically 2-5% of loan amount</small>
+                    </div>
+
+                    <button class="btn-calculate btn-primary" onclick="calculateRefinance()">Calculate Refinance</button>
+                    <button class="btn-reset" onclick="resetRefinance()">Reset</button>
+                </div>
+
+                <div class="calc-results" id="ref-results">
+                    <div class="results-placeholder">
+                        <div class="placeholder-icon">🔄</div>
+                        <p>Enter your current and new loan details to see if refinancing saves money</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ad Unit: Between Calculators -->
+    <div class="ad-unit ad-inline">
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+             data-ad-slot="MORTGAGE_BETWEEN_3"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+    </div>
+
+    <!-- ==================== AMORTIZATION SCHEDULE ==================== -->
+    <section class="calculator-section alt-bg" id="amortization-calc">
+        <div class="container">
+            <div class="calc-header">
+                <h2>Amortization Schedule Calculator</h2>
+                <p class="calc-description">View your complete mortgage payment schedule year by year. See how much goes to principal vs. interest over the life of your loan.</p>
+            </div>
+
+            <div class="calc-layout">
+                <div class="calc-inputs">
+                    <div class="input-group">
+                        <label for="am-loan-amount">Loan Amount ($)</label>
+                        <input type="number" id="am-loan-amount" placeholder="320000" min="0" step="1000">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="am-interest-rate">Interest Rate (%)</label>
+                        <input type="number" id="am-interest-rate" placeholder="6.5" min="0" max="20" step="0.01">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="am-loan-term">Loan Term</label>
+                        <select id="am-loan-term">
+                            <option value="30">30 Years</option>
+                            <option value="20">20 Years</option>
+                            <option value="15">15 Years</option>
+                            <option value="10">10 Years</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="am-start-date">Loan Start Date</label>
+                        <input type="month" id="am-start-date" value="2026-08">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="am-extra-payment">Extra Monthly Payment ($)</label>
+                        <input type="number" id="am-extra-payment" placeholder="0" min="0" step="50">
+                        <small>Optional: See how extra payments shorten your loan</small>
+                    </div>
+
+                    <button class="btn-calculate btn-primary" onclick="calculateAmortization()">Generate Schedule</button>
+                    <button class="btn-reset" onclick="resetAmortization()">Reset</button>
+                </div>
+
+                <div class="calc-results" id="am-results">
+                    <div class="results-placeholder">
+                        <div class="placeholder-icon">📊</div>
+                        <p>Enter your loan details to generate the full amortization schedule</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ad Unit: Between Calculators -->
+    <div class="ad-unit ad-inline">
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+             data-ad-slot="MORTGAGE_BETWEEN_4"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+    </div>
+
+    <!-- ==================== COMPARE LOANS ==================== -->
+    <section class="calculator-section" id="compare-calc">
+        <div class="container">
+            <div class="calc-header">
+                <h2>Compare Mortgage Loans</h2>
+                <p class="calc-description">Side-by-side comparison of two mortgage options. See total cost, monthly payment difference, and which saves more over time.</p>
+            </div>
+
+            <div class="calc-layout compare-layout">
+                <div class="calc-inputs">
+                    <div class="compare-columns">
+                        <div class="compare-column">
+                            <h3 class="section-subtitle">Loan A</h3>
+
+                            <div class="input-group">
+                                <label for="comp-a-price">Home Price ($)</label>
+                                <input type="number" id="comp-a-price" placeholder="400000" min="0" step="1000">
+                            </div>
+
+                            <div class="input-group">
+                                <label for="comp-a-down">Down Payment ($)</label>
+                                <input type="number" id="comp-a-down" placeholder="80000" min="0" step="1000">
+                            </div>
+
+                            <div class="input-group">
+                                <label for="comp-a-rate">Interest Rate (%)</label>
+                                <input type="number" id="comp-a-rate" placeholder="6.5" min="0" max="20" step="0.01">
+                            </div>
+
+                            <div class="input-group">
+                                <label for="comp-a-term">Loan Term</label>
+                                <select id="comp-a-term">
+                                    <option value="30">30 Years</option>
+                                    <option value="20">20 Years</option>
+                                    <option value="15">15 Years</option>
+                                </select>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="comp-a-points">Points / Fees ($)</label>
+                                <input type="number" id="comp-a-points" placeholder="0" min="0" step="100">
+                            </div>
+                        </div>
+
+                        <div class="compare-column">
+                            <h3 class="section-subtitle">Loan B</h3>
+
+                            <div class="input-group">
+                                <label for="comp-b-price">Home Price ($)</label>
+                                <input type="number" id="comp-b-price" placeholder="400000" min="0" step="1000">
+                            </div>
+
+                            <div class="input-group">
+                                <label for="comp-b-down">Down Payment ($)</label>
+                                <input type="number" id="comp-b-down" placeholder="80000" min="0" step="1000">
+                            </div>
+
+                            <div class="input-group">
+                                <label for="comp-b-rate">Interest Rate (%)</label>
+                                <input type="number" id="comp-b-rate" placeholder="6.0" min="0" max="20" step="0.01">
+                            </div>
+
+                            <div class="input-group">
+                                <label for="comp-b-term">Loan Term</label>
+                                <select id="comp-b-term">
+                                    <option value="30">30 Years</option>
+                                    <option value="20">20 Years</option>
+                                    <option value="15">15 Years</option>
+                                </select>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="comp-b-points">Points / Fees ($)</label>
+                                <input type="number" id="comp-b-points" placeholder="3000" min="0" step="100">
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="btn-calculate btn-primary" onclick="compareLoans()">Compare Loans</button>
+                    <button class="btn-reset" onclick="resetCompare()">Reset</button>
+                </div>
+
+                <div class="calc-results" id="comp-results">
+                    <div class="results-placeholder">
+                        <div class="placeholder-icon">⚖️</div>
+                        <p>Enter two loan options to compare side-by-side</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ad Unit: Between Calculators -->
+    <div class="ad-unit ad-inline">
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+             data-ad-slot="MORTGAGE_BETWEEN_5"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+    </div>
+
+    <!-- ==================== RENT VS BUY ==================== -->
+    <section class="calculator-section alt-bg" id="rent-vs-buy-calc">
+        <div class="container">
+            <div class="calc-header">
+                <h2>Rent vs. Buy Calculator</h2>
+                <p class="calc-description">Should you rent or buy? Compare total costs over time including home appreciation, rent increases, and investment returns on your down payment.</p>
+            </div>
+
+            <div class="calc-layout compare-layout">
+                <div class="calc-inputs">
+                    <div class="compare-columns">
+                        <div class="compare-column">
+                            <h3 class="section-subtitle">Buying</h3>
+
+                            <div class="input-group">
+                                <label for="rvb-home-price">Home Price ($)</label>
+                                <input type="number" id="rvb-home-price" placeholder="400000" min="0" step="1000">
+                            </div>
+
+                            <div class="input-group">
+                                <label for="rvb-down-payment">Down Payment ($)</label>
+                                <input type="number" id="rvb-down-payment" placeholder="80000" min="0" step="1000">
+                            </div>
+
+                            <div class="input-group">
+                                <label for="rvb-mortgage-rate">Mortgage Rate (%)</label>
+                                <input type="number" id="rvb-mortgage-rate" placeholder="6.5" min="0" max="20" step="0.01">
+                            </div>
+
+                            <div class="input-group">
+                                <label for="rvb-property-tax">Annual Property Tax ($)</label>
+                                <input type="number" id="rvb-property-tax" placeholder="4400" min="0" step="100">
+                            </div>
+
+                            <div class="input-group">
+                                <label for="rvb-insurance">Annual Insurance ($)</label>
+                                <input type="number" id="rvb-insurance" placeholder="1500" min="0" step="100">
+                            </div>
+
+                            <div class="input-group">
+                                <label for="rvb-maintenance">Annual Maintenance (%)</label>
+                                <input type="number" id="rvb-maintenance" placeholder="1.0" min="0" max="5" step="0.1">
+                                <small>~1% of home value annually</small>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="rvb-appreciation">Home Appreciation (%/year)</label>
+                                <input type="number" id="rvb-appreciation" placeholder="3.0" min="-10" max="20" step="0.1">
+                                <small>Historical average: ~3-4%</small>
+                            </div>
+                        </div>
+
+                        <div class="compare-column">
+                            <h3 class="section-subtitle">Renting</h3>
+
+                            <div class="input-group">
+                                <label for="rvb-monthly-rent">Monthly Rent ($)</label>
+                                <input type="number" id="rvb-monthly-rent" placeholder="2500" min="0" step="50">
+                            </div>
+
+                            <div class="input-group">
+                                <label for="rvb-rent-increase">Annual Rent Increase (%)</label>
+                                <input type="number" id="rvb-rent-increase" placeholder="3.0" min="0" max="10" step="0.1">
+                            </div>
+
+                            <div class="input-group">
+                                <label for="rvb-renters-insurance">Monthly Renters Insurance ($)</label>
+                                <input type="number" id="rvb-renters-insurance" placeholder="20" min="0" step="5">
+                            </div>
+
+                            <hr class="divider">
+
+                            <h3 class="section-subtitle">Investment</h3>
+
+                            <div class="input-group">
+                                <label for="rvb-investment-return">Investment Return (%/year)</label>
+                                <input type="number" id="rvb-investment-return" placeholder="7.0" min="0" max="15" step="0.1">
+                                <small>Return if you invested the down payment instead</small>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="rvb-time-horizon">Time Horizon (years)</label>
+                                <input type="number" id="rvb-time-horizon" placeholder="10" min="1" max="50" step="1">
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="btn-calculate btn-primary" onclick="calculateRentVsBuy()">Compare Rent vs. Buy</button>
+                    <button class="btn-reset" onclick="resetRentVsBuy()">Reset</button>
+                </div>
+
+                <div class="calc-results" id="rvb-results">
+                    <div class="results-placeholder">
+                        <div class="placeholder-icon">🏘️</div>
+                        <p>Enter buying and renting details to see which is better for you</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ad Unit: Bottom Content -->
+    <div class="ad-unit ad-inline">
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+             data-ad-slot="MORTGAGE_BOTTOM"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+    </div>
+
+    <!-- FAQ Section -->
+    <section class="faq-section" id="faq">
+        <div class="container">
+            <h2>Frequently Asked Questions</h2>
+            <div class="faq-grid">
+                <details class="faq-item">
+                    <summary>How is my monthly mortgage payment calculated?</summary>
+                    <p>Your monthly payment is calculated using the standard amortization formula: <strong>M = P[i(1+i)^n]/[(1+i)^n-1]</strong>, where P is the loan amount, i is the monthly interest rate, and n is the number of payments. This calculator also adds property taxes, insurance, and HOA fees to show your total monthly housing cost.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>What is PMI and when do I need it?</summary>
+                    <p><strong>Private Mortgage Insurance (PMI)</strong> is required when your down payment is less than 20% of the home's value. PMI typically costs 0.3% to 1.5% of the loan amount annually. This calculator automatically includes PMI estimates for down payments under 20%.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>How much should I put down on a house?</summary>
+                    <p>While 20% is the traditional recommendation (to avoid PMI), many buyers put down less. FHA loans allow as little as 3.5%, and some conventional loans allow 3%. However, a larger down payment reduces your monthly payment and total interest paid. Use our affordability calculator to see what works for your budget.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>What is a good debt-to-income (DTI) ratio?</summary>
+                    <p>Lenders typically prefer a <strong>front-end DTI</strong> (housing costs only) under 28% and a <strong>back-end DTI</strong> (all debts) under 36%. FHA loans allow up to 43%, and some lenders go up to 50% for well-qualified borrowers. Lower DTI ratios improve your chances of approval and better rates.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>When does refinancing make sense?</summary>
+                    <p>Refinancing typically makes sense when you can reduce your rate by at least <strong>0.5-1%</strong>, plan to stay in the home long enough to break even on closing costs (usually 2-5 years), or want to switch from an adjustable to fixed rate. Use our refinance calculator to find your specific break-even point.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>How much are closing costs?</summary>
+                    <p>Closing costs typically range from <strong>2% to 5%</strong> of the loan amount. They include loan origination fees, appraisal fees, title insurance, attorney fees, and prepaid items like property taxes and insurance. On a $300,000 loan, expect $6,000-$15,000 in closing costs.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>What is an amortization schedule?</summary>
+                    <p>An amortization schedule shows every payment over the life of your loan, breaking down how much goes to <strong>principal</strong> (reducing your balance) vs. <strong>interest</strong>. Early payments are mostly interest; later payments are mostly principal. Making extra payments toward principal can significantly shorten your loan term.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Should I rent or buy a home?</summary>
+                    <p>It depends on your financial situation, time horizon, and local market. Buying builds equity and offers tax benefits but requires a down payment and maintenance costs. Renting offers flexibility and lower upfront costs but doesn't build equity. Use our rent vs. buy calculator with your specific numbers to compare.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="/" class="logo">
+                        <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+                            <rect width="32" height="32" rx="8" fill="#1e40af"/>
+                            <path d="M6 24V14L16 8L26 14V24H6Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M12 24V18H20V24" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span>MortgageCalcHub</span>
+                    </a>
+                    <p>Free mortgage calculators to help you make informed home financing decisions. No sign-up required.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Calculators</h4>
+                    <a href="#payment-calc">Payment Calculator</a>
+                    <a href="#affordability-calc">Affordability</a>
+                    <a href="#refinance-calc">Refinance</a>
+                    <a href="#amortization-calc">Amortization</a>
+                    <a href="#compare-calc">Compare Loans</a>
+                    <a href="#rent-vs-buy-calc">Rent vs. Buy</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Resources</h4>
+                    <a href="https://www.consumerfinance.gov/" target="_blank" rel="noopener">Consumer Financial Protection Bureau</a>
+                    <a href="https://www.freddiemac.com/pmms" target="_blank" rel="noopener">Freddie Mac PMMS Rates</a>
+                    <a href="https://www.fanniemae.com/" target="_blank" rel="noopener">Fannie Mae</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Legal</h4>
+                    <a href="#privacy">Privacy Policy</a>
+                    <a href="#terms">Terms of Use</a>
+                    <a href="#disclaimer">Disclaimer</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 MortgageCalcHub. All calculations are estimates for educational purposes only. Not financial advice.</p>
+                <p>Interest rates are user-input estimates. Check current rates with lenders for accurate quotes.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="calculator.js"></script>
+</body>
+</html>

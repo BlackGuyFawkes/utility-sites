@@ -1,0 +1,9 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+const API='https://www.consumerfinance.gov/data-research/consumer-complaints/search/api/v1/_suggest_company';
+const slugify=(v='')=>v.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/&/g,' and ').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const maxArg=process.argv.find((v)=>v.startsWith('--max='));const max=Math.max(10,Math.min(5000,Number(maxArg?.split('=')[1]||1500)));
+const prefixes='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'.split('');const found=new Set();
+for(const prefix of prefixes){const url=new URL(API);url.searchParams.set('text',prefix);url.searchParams.set('size','100');try{const response=await fetch(url,{headers:{Accept:'application/json','User-Agent':'ComplaintSignal catalog generator (+https://complaintsignal.com)'}});if(!response.ok){console.warn(`Skipped ${prefix}: HTTP ${response.status}`);continue}const values=await response.json();for(const value of Array.isArray(values)?values:[]){if(typeof value==='string'&&value.trim())found.add(value.trim())}console.log(`${prefix}: ${found.size} unique companies`)}catch(error){console.warn(`Skipped ${prefix}: ${error.message}`)}}
+const records=[...found].slice(0,max).map((name)=>({slug:slugify(name),name,category:'Financial company',source:'generated',totalComplaints:null,last12Months:null,previous12Months:null,timelyRate:null,reliefRate:null,narrativeRate:null,topProducts:[],topIssues:[],topStates:[],summary:'Live company profile generated from the CFPB company suggestion endpoint.'})).filter((item)=>item.slug);
+records.sort((a,b)=>a.name.localeCompare(b.name));const target=path.resolve('src/data/generated-companies.json');await fs.writeFile(target,JSON.stringify(records,null,2)+'\n');console.log(`Wrote ${records.length} company records to ${target}`);

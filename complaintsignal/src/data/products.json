@@ -1,0 +1,12 @@
+[
+  {"slug":"credit-reporting","name":"Credit reporting or other personal consumer reports","shortName":"Credit reporting","description":"Explore complaints involving credit reports, consumer reports, investigations and disputed information.","icon":"report"},
+  {"slug":"debt-collection","name":"Debt collection","shortName":"Debt collection","description":"Review complaint patterns involving collection attempts, notices, communication and debts consumers say they do not owe.","icon":"debt"},
+  {"slug":"mortgage","name":"Mortgage","shortName":"Mortgage","description":"Explore complaints involving mortgage applications, servicing, payments, escrow, foreclosure and refinancing.","icon":"home"},
+  {"slug":"credit-card","name":"Credit card","shortName":"Credit cards","description":"Review issues involving card applications, billing, fees, rewards, fraud disputes and account management.","icon":"card"},
+  {"slug":"checking-savings","name":"Checking or savings account","shortName":"Bank accounts","description":"Explore complaints involving account access, deposits, fees, overdrafts, closures and transaction disputes.","icon":"bank"},
+  {"slug":"money-transfer","name":"Money transfer, virtual currency, or money service","shortName":"Money transfers","description":"Review complaints involving transfers, payment apps, remittances, virtual currency and money services.","icon":"transfer"},
+  {"slug":"vehicle-loan","name":"Vehicle loan or lease","shortName":"Vehicle loans","description":"Explore complaints involving auto financing, leases, repossession, titles and account servicing.","icon":"car"},
+  {"slug":"student-loan","name":"Student loan","shortName":"Student loans","description":"Review complaints involving federal and private student loan servicing, repayment, forgiveness and credit reporting.","icon":"school"},
+  {"slug":"personal-loan","name":"Payday loan, title loan, personal loan, or advance loan","shortName":"Personal and payday loans","description":"Explore complaints involving short-term credit, installment loans, cash advances and title loans.","icon":"cash"},
+  {"slug":"prepaid-card","name":"Prepaid card","shortName":"Prepaid cards","description":"Review complaints involving prepaid balances, card access, fees, unauthorized transactions and account verification.","icon":"prepaid"}
+]

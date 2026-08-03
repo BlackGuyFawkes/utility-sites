@@ -1,0 +1,3 @@
+# Known routes are prerendered to their own /route/index.html (served directly, HTTP 200).
+# Unknown paths fall through to Cloudflare's dist/404.html with a real 404 status.
+# No SPA catch-all is needed because every canonical route has a static file.

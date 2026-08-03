@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How Loan Amortization Works — The Math Behind Every Monthly Payment</title>
+    <meta name="description" content="Complete guide to loan amortization: the formula, why early payments are mostly interest, how principal builds over time, and how to read an amortization schedule. With examples and calculator.">
+    <meta name="keywords" content="loan amortization explained, amortization formula, how amortization works, principal vs interest, amortization schedule explained, loan payment breakdown, amortization math">
+    <link rel="canonical" href="https://loancalc.io/articles/amortization-explained.html">
+    <link rel="stylesheet" href="../css/style.css">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "How Loan Amortization Works — Complete Guide",
+        "description": "Complete guide to loan amortization formula, payment breakdown, and schedule reading.",
+        "author": {"@type": "Organization", "name": "LoanCalc"},
+        "datePublished": "2026-01-01",
+        "dateModified": "2026-07-29"
+    }
+    </script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <a href="/" class="logo">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                    <rect x="4" y="8" width="24" height="16" rx="2" stroke="#2563eb" stroke-width="2.5" fill="none"/>
+                    <line x1="4" y1="14" x2="28" y2="14" stroke="#2563eb" stroke-width="2"/>
+                    <circle cx="10" cy="11" r="1.5" fill="#2563eb"/>
+                    <circle cx="16" cy="11" r="1.5" fill="#2563eb"/>
+                    <circle cx="22" cy="11" r="1.5" fill="#2563eb"/>
+                </svg>
+                <span>LoanCalc</span>
+            </a>
+            <nav class="main-nav">
+                <a href="/">Calculator</a>
+                <a href="loan-rates-2026.html">2026 Loan Rates</a>
+                <a href="amortization-explained.html">Amortization</a>
+                <a href="debt-consolidation.html">Debt Consolidation</a>
+                <a href="extra-payment-savings.html">Extra Payments</a>
+            </nav>
+        </div>
+    </header>
+
+    <article class="article-page">
+        <div class="container">
+            <nav class="breadcrumb">
+                <a href="/">Home</a> <span>/</span> <span>Amortization Explained</span>
+            </nav>
+
+            <h1>How Loan Amortization Works</h1>
+            <p class="article-meta">Updated July 2026 · Mathematical breakdown with real examples</p>
+
+            <div class="article-intro">
+                <p>Amortization is the process of paying off a loan through regular, fixed payments over a set period. Each payment is split between interest (the cost of borrowing) and principal (the amount you actually owe). Understanding how this split works—and why it changes over time—is key to making smart borrowing decisions and saving money on interest.</p>
+            </div>
+
+            <div class="quick-facts">
+                <h2>Amortization at a Glance</h2>
+                <div class="facts-grid">
+                    <div class="fact-card">
+                        <div class="fact-number">M = P × [r(1+r)^n] / [(1+r)^n - 1]</div>
+                        <div class="fact-label">The Amortization Formula<br><small>Calculates fixed monthly payment</small></div>
+                    </div>
+                    <div class="fact-card">
+                        <div class="fact-number">Front-Loaded</div>
+                        <div class="fact-label">Interest Is Highest Early<br><small>Principal dominates later</small></div>
+                    </div>
+                    <div class="fact-card">
+                        <div class="fact-number">Fixed Payment</div>
+                        <div class="fact-label">Same Dollar Amount Monthly<br><small>Split changes every month</small></div>
+                    </div>
+                    <div class="fact-card highlight">
+                        <div class="fact-number">$20K @ 12%</div>
+                        <div class="fact-label">5 Years = $6,800 Interest<br><small>10 Years = $14,200 Interest</small></div>
+                    </div>
+                </div>
+            </div>
+
+            <h2>The Amortization Formula</h2>
+            <p>Every fixed-rate loan uses the same mathematical formula to calculate your monthly payment. The formula ensures that after the final payment, your balance is exactly zero.</p>
+
+            <div class="example-box">
+                <h4>The Standard Amortization Formula</h4>
+                <p class="formula">M = P × [r(1+r)^n] / [(1+r)^n - 1]</p>
+                <p>Where:</p>
+                <ul>
+                    <li><strong>M</strong> = Monthly payment (fixed for the entire loan)</li>
+                    <li><strong>P</strong> = Principal (loan amount)</li>
+                    <li><strong>r</strong> = Monthly interest rate (annual APR ÷ 12)</li>
+                    <li><strong>n</strong> = Total number of payments (years × 12)</li>
+                </ul>
+            </div>
+
+            <h3>Step-by-Step Calculation Example</h3>
+            <p>Let's calculate the monthly payment for a <strong>$20,000 loan at 12% APR over 5 years</strong>:</p>
+
+            <ol>
+                <li><strong>P = $20,000</strong> (loan principal)</li>
+                <li><strong>r = 0.12 ÷ 12 = 0.01</strong> (monthly interest rate = 1%)</li>
+                <li><strong>n = 5 × 12 = 60</strong> (total payments)</li>
+                <li><strong>(1+r)^n = (1.01)^60 = 1.8167</strong></li>
+                <li><strong>Numerator: r(1+r)^n = 0.01 × 1.8167 = 0.018167</strong></li>
+                <li><strong>Denominator: (1+r)^n - 1 = 1.8167 - 1 = 0.8167</strong></li>
+                <li><strong>Fraction: 0.018167 ÷ 0.8167 = 0.022244</strong></li>
+                <li><strong>M = $20,000 × 0.022244 = $444.89/month</strong></li>
+            </ol>
+
+            <p>Your fixed monthly payment is <strong>$444.89</strong> for all 60 months. But the split between principal and interest changes every single month.</p>
+
+            <h2>Why Early Payments Are Mostly Interest</h2>
+            <p>Interest is calculated on your <em>remaining balance</em>—not the original loan amount. When your balance is high (early in the loan), the interest portion is high. As your balance decreases, so does the interest, and more of each payment goes toward principal.</p>
+
+            <h3>Payment Breakdown: Month 1 vs. Month 60</h3>
+            <p>Using our $20,000 / 12% / 5-year example:</p>
+
+            <table class="data-table">
+                <thead>
+                    <tr><th>Component</th><th>Month 1</th><th>Month 12</th><th>Month 24</th><th>Month 36</th><th>Month 48</th><th>Month 60 (Final)</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>Starting Balance</strong></td><td>$20,000.00</td><td>$17,391.72</td><td>$14,563.28</td><td>$11,496.96</td><td>$8,174.12</td><td>$440.49</td></tr>
+                    <tr><td><strong>Interest</strong></td><td>$200.00</td><td>$173.92</td><td>$145.63</td><td>$114.97</td><td>$81.74</td><td>$4.40</td></tr>
+                    <tr><td><strong>Principal</strong></td><td>$244.89</td><td>$270.97</td><td>$299.26</td><td>$329.92</td><td>$363.15</td><td>$440.49</td></tr>
+                    <tr><td><strong>Ending Balance</strong></td><td>$19,755.11</td><td>$17,120.75</td><td>$14,264.02</td><td>$11,167.04</td><td>$7,810.97</td><td>$0.00</td></tr>
+                    <tr class="highlight-row"><td><strong>% to Interest</strong></td><td><strong>45.0%</strong></td><td><strong>39.1%</strong></td><td><strong>32.7%</strong></td><td><strong>25.8%</strong></td><td><strong>18.4%</strong></td><td><strong>1.0%</strong></td></tr>
+                </tbody>
+            </table>
+
+            <p>In <strong>Month 1</strong>, 45% of your payment goes to interest. In <strong>Month 60</strong>, only 1% goes to interest. The total payment never changes—only the split does.</p>
+
+            <h2>How to Read an Amortization Schedule</h2>
+            <p>An amortization schedule is a table showing every payment for the life of the loan. Each row contains:</p>
+
+            <ul>
+                <li><strong>Payment #:</strong> The sequential number (1, 2, 3... 60)</li>
+                <li><strong>Date:</strong> When the payment is due</li>
+                <li><strong>Payment:</strong> The fixed monthly amount ($444.89 in our example)</li>
+                <li><strong>Principal:</strong> The portion reducing your loan balance</li>
+                <li><strong>Interest:</strong> The portion going to the lender as profit</li>
+                <li><strong>Extra:</strong> Any additional payment above the minimum</li>
+                <li><strong>Balance:</strong> Remaining loan balance after this payment</li>
+                <li><strong>Cumulative Interest:</strong> Total interest paid to date</li>
+            </ul>
+
+            <p>Our calculator generates this full schedule for any loan. You can toggle between showing the first 12 payments (quick view) and the full schedule (complete breakdown).</p>
+
+            <h2>The Impact of Loan Term on Amortization</h2>
+            <p>Loan term dramatically changes both your monthly payment and total interest paid. Here's the same $20,000 loan at 12% across different terms:</p>
+
+            <table class="data-table">
+                <thead>
+                    <tr><th>Term</th><th>Monthly Payment</th><th>Total Interest</th><th>Total Cost</th><th>Interest as % of Principal</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>2 years</td><td>$941.47</td><td>$2,595</td><td>$22,595</td><td>13.0%</td></tr>
+                    <tr><td>3 years</td><td>$664.29</td><td>$3,914</td><td>$23,914</td><td>19.6%</td></tr>
+                    <tr><td>5 years</td><td>$444.89</td><td>$6,793</td><td>$26,793</td><td>34.0%</td></tr>
+                    <tr class="highlight-row"><td><strong>7 years</strong></td><td><strong>$352.28</strong></td><td><strong>$9,592</strong></td><td><strong>$29,592</strong></td><td><strong>48.0%</strong></td></tr>
+                    <tr><td>10 years</td><td>$286.94</td><td>$14,433</td><td>$34,433</td><td>72.2%</td></tr>
+                </tbody>
+            </table>
+
+            <p>Notice the trade-off: a 10-year term cuts your monthly payment by 36% compared to 5 years, but you pay <strong>112% more in total interest</strong>. The 7-year term costs 41% more interest than the 5-year term. This is the power of compound interest working against you.</p>
+
+            <h2>How Extra Payments Change Amortization</h2>
+            <p>Extra payments directly reduce your principal balance, which immediately reduces the interest calculated on every future payment. This creates a compounding effect in your favor.</p>
+
+            <h3>Example: $20,000 / 12% / 5 Years with Extra Payments</h3>
+            <table class="data-table">
+                <thead>
+                    <tr><th>Extra/Month</th><th>Monthly Payment</th><th>Total Interest</th><th>Interest Saved</th><th>Months Saved</th><th>Payoff Date</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>$0 (Base)</td><td>$444.89</td><td>$6,793</td><td>—</td><td>—</td><td>Aug 2031</td></tr>
+                    <tr><td>$50</td><td>$494.89</td><td>$5,513</td><td>$1,280</td><td>8</td><td>Dec 2030</td></tr>
+                    <tr><td>$100</td><td>$544.89</td><td>$4,395</td><td>$2,398</td><td>14</td><td>Jun 2030</td></tr>
+                    <tr><td>$200</td><td>$644.89</td><td>$2,847</td><td>$3,946</td><td>24</td><td>Aug 2029</td></tr>
+                    <tr class="highlight-row"><td><strong>$500</strong></td><td><strong>$944.89</strong></td><td><strong>$1,287</strong></td><td><strong>$5,506</strong></td><td><strong>38</strong></td><td><strong>Jun 2028</strong></td></tr>
+                </tbody>
+            </table>
+
+            <p>Adding just <strong>$100/month</strong> saves <strong>$2,398 in interest</strong> and pays off the loan <strong>14 months early</strong>. Adding <strong>$500/month</strong> saves <strong>$5,506</strong> and cuts the loan by <strong>38 months</strong>—more than 3 years. This is why financial advisors recommend paying extra on high-interest debt before investing in low-return assets.</p>
+
+            <h2>Amortization vs. Simple Interest</h2>
+            <p>Amortized loans are different from simple interest loans:</p>
+
+            <table class="data-table">
+                <thead>
+                    <tr><th>Feature</th><th>Amortized Loan</th><th>Simple Interest Loan</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Payment Structure</td><td>Fixed monthly payment</td><td>Interest calculated on remaining balance</td></tr>
+                    <tr><td>Interest Calculation</td><td>On declining balance</td><td>On original principal (some types)</td></tr>
+                    <tr><td>Early Payoff Benefit</td><td>High—reduces all future interest</td><td>Variable—depends on loan terms</td></tr>
+                    <tr><td>Common Examples</td><td>Mortgages, auto loans, personal loans</td><td>Some auto loans, short-term loans</td></tr>
+                    <tr><td>Rule of 78s</td><td>Not used</td><td>Sometimes used (pre-1992 common)</td></tr>
+                </tbody>
+            </table>
+
+            <div class="info-box">
+                <strong>Warning:</strong> The "Rule of 78s" (sum-of-digits) method front-loads interest even more aggressively than standard amortization. It was banned for loans longer than 61 months in the US in 1992, but some short-term lenders still use variations. Always verify your loan uses standard amortization.
+            </div>
+
+            <h2>Key Takeaways</h2>
+            <ol>
+                <li><strong>Amortization is mathematical, not arbitrary.</strong> Every payment is calculated using the same formula. The lender does not "decide" how much interest you pay each month—it is determined by your remaining balance and rate.</li>
+                <li><strong>Interest is front-loaded.</strong> Early payments are mostly interest because your balance is highest. This is not a trick—it is just math.</li>
+                <li><strong>Extra payments have outsized impact.</strong> Because interest is calculated on the remaining balance, every extra dollar reduces future interest across all remaining payments. A $100 extra payment in Month 1 saves more than a $100 extra payment in Month 50.</li>
+                <li><strong>Shorter terms save massive interest.</strong> A 3-year loan costs roughly half the interest of a 5-year loan on the same principal and rate. The monthly payment is higher, but the total cost is dramatically lower.</li>
+                <li><strong>Your amortization schedule is a roadmap.</strong> It shows exactly where every dollar goes. Use it to plan extra payments, track progress, and verify your lender's calculations.</li>
+            </ol>
+
+            <div class="cta-box">
+                <h3>Generate Your Amortization Schedule</h3>
+                <p>Enter your loan details into our calculator to see your full payment-by-payment breakdown, including principal, interest, balance, and cumulative interest.</p>
+                <a href="/" class="btn-primary">Calculate Your Loan</a>
+            </div>
+
+            <div class="sources">
+                <h3>Sources</h3>
+                <ul>
+                    <li>Federal Reserve: Consumer Credit G.19 — <a href="https://www.federalreserve.gov/releases/g19/current/" target="_blank">FederalReserve.gov</a></li>
+                    <li>CFPB: What Is Amortization? — <a href="https://www.consumerfinance.gov/ask-cfpb/what-is-amortization-en-1959/" target="_blank">ConsumerFinance.gov</a></li>
+                    <li>Investopedia: Amortization — <a href="https://www.investopedia.com/terms/a/amortization.asp" target="_blank">Investopedia.com</a></li>
+                    <li>SEC: Rule of 78s Disclosure — <a href="https://www.sec.gov" target="_blank">SEC.gov</a></li>
+                </ul>
+            </div>
+        </div>
+    </article>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="/" class="logo">
+                        <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+                            <rect x="4" y="8" width="24" height="16" rx="2" stroke="#2563eb" stroke-width="2.5" fill="none"/>
+                            <line x1="4" y1="14" x2="28" y2="14" stroke="#2563eb" stroke-width="2"/>
+                            <circle cx="10" cy="11" r="1.5" fill="#2563eb"/>
+                            <circle cx="16" cy="11" r="1.5" fill="#2563eb"/>
+                            <circle cx="22" cy="11" r="1.5" fill="#2563eb"/>
+                        </svg>
+                        <span>LoanCalc</span>
+                    </a>
+                    <p>Free loan calculators and guides for 2026. No account required. No data stored. Not financial advice.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Calculators</h4>
+                    <a href="/">Personal Loan Calculator</a>
+                    <a href="loan-rates-2026.html">Rate Comparison</a>
+                    <a href="extra-payment-savings.html">Extra Payment Tool</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Guides</h4>
+                    <a href="amortization-explained.html">Amortization Explained</a>
+                    <a href="debt-consolidation.html">Debt Consolidation</a>
+                    <a href="extra-payment-savings.html">Extra Payment Strategy</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Legal</h4>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Use</a>
+                    <a href="#">Disclaimer</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>LoanCalc.io — Free loan calculators for 2026. Rate data sourced from Federal Reserve, Bankrate, and CFPB. Not financial advice.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,2 @@
+import { SITE } from '../config/site';
+export default function SourceNotice({ reportDate }) { return <aside className="source-notice"><strong>Source and context</strong><p>Data shown on this page comes from the <a href={SITE.sourceUrl} target="_blank" rel="noreferrer">FDIC BankFind Suite</a>{reportDate ? ` and reflects a reported period ending ${reportDate}` : ''}. Values can be revised. BankScope does not create an official safety grade or recommend a bank.</p></aside>; }

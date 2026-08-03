@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /search
+Disallow: /contact
+Sitemap: https://your-final-domain.example/sitemap.xml

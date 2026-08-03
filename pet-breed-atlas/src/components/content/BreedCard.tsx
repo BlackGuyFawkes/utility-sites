@@ -1,0 +1,7 @@
+import { MapPin,PawPrint } from 'lucide-react'
+import { Link } from 'react-router'
+import type { Breed } from '@/lib/types'
+import { breedImage,slugify } from '@/lib/api'
+import { Badge } from '@/components/ui/badge'
+import { Card,CardContent } from '@/components/ui/card'
+export function BreedCard({breed}:{breed:Breed}){const image=breedImage(breed);return <Card className="group h-full overflow-hidden transition hover:-translate-y-1 hover:shadow-2xl"><CardContent className="p-3"><Link to={`/breeds/${breed.species}s/${slugify(breed.name)}?id=${breed.id}`}><div className="grid h-64 place-items-center overflow-hidden rounded-2xl bg-gradient-to-br from-emerald-100 to-teal-100 dark:from-emerald-900 dark:to-teal-950">{image?<img src={image} alt={`${breed.name} ${breed.species}`} className="h-full w-full object-cover transition group-hover:scale-105" loading="lazy"/>:<PawPrint className="size-14 text-emerald-500"/>}</div><h2 className="mt-4 line-clamp-2 text-lg font-black leading-snug">{breed.name}</h2></Link><p className="mt-1 line-clamp-2 text-sm text-emerald-900/60 dark:text-emerald-100/60">{breed.temperament||breed.description||'Breed profile and care characteristics'}</p><div className="mt-3 flex flex-wrap gap-2 text-xs"><Badge variant="secondary">{breed.species==='dog'?'Dog':'Cat'}</Badge>{breed.origin&&<Badge variant="outline"><MapPin className="mr-1 size-3"/>{breed.origin}</Badge>}</div></CardContent></Card>}

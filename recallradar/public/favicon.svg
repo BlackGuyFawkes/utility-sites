@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="RecallRadar Home">
+  <rect width="64" height="64" rx="16" fill="#0f766e"/>
+  <path d="M32 10 49 17v13c0 12-7 20-17 25-10-5-17-13-17-25V17l17-7Z" fill="none" stroke="#fff" stroke-width="5"/>
+  <path d="M24 31h16M27 24h10M27 38h10" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="47" cy="47" r="10" fill="#ea580c" stroke="#fff" stroke-width="3"/>
+  <path d="M47 41v7" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="47" cy="52" r="1.5" fill="#fff"/>
+</svg>

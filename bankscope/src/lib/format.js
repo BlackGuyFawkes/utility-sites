@@ -1,0 +1,9 @@
+export function toNumber(value) { const number = Number(value); return Number.isFinite(number) ? number : null; }
+export function formatMoney(value) { if (!Number.isFinite(Number(value))) return 'Not reported'; return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(Number(value)); }
+export function formatCompactMoney(value) { if (!Number.isFinite(Number(value))) return '—'; return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', notation: 'compact', maximumFractionDigits: 1 }).format(Number(value)); }
+export function formatNumber(value) { if (!Number.isFinite(Number(value))) return 'Not reported'; return new Intl.NumberFormat('en-US').format(Number(value)); }
+export function formatPercent(value, digits = 2) { if (!Number.isFinite(Number(value))) return '—'; return `${Number(value).toFixed(digits)}%`; }
+export function formatDate(value) { if (!value) return 'Not reported'; const text = String(value); const normalized = /^\d{8}$/.test(text) ? `${text.slice(0,4)}-${text.slice(4,6)}-${text.slice(6,8)}` : text; const date = new Date(`${normalized}T00:00:00Z`); return Number.isNaN(date.getTime()) ? text : new Intl.DateTimeFormat('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }).format(date); }
+export function slugify(value) { return String(value || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+export function titleCase(value) { return String(value || '').replace(/-/g, ' ').replace(/\b\w/g, (char) => char.toUpperCase()); }
+export function ratio(numerator, denominator) { const a = Number(numerator), b = Number(denominator); return Number.isFinite(a) && Number.isFinite(b) && b !== 0 ? (a / b) * 100 : null; }

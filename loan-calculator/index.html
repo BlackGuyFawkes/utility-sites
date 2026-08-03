@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Loan Payment Calculator 2026 — Monthly Payment, Amortization & Interest Savings</title>
+    <meta name="description" content="Free personal loan calculator for 2026. Calculate monthly payments, total interest, amortization schedules, and compare loan terms. Works for auto loans, personal loans, and debt consolidation.">
+    <meta name="keywords" content="personal loan calculator, loan payment calculator, amortization schedule, auto loan calculator, debt consolidation calculator, monthly payment calculator, interest calculator 2026">
+    <link rel="canonical" href="https://loancalc.io/">
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Personal Loan Payment Calculator 2026">
+    <meta property="og:description" content="Calculate monthly payments, total interest, and amortization schedules for personal loans, auto loans, and debt consolidation.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://loancalc.io/">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Personal Loan Payment Calculator 2026",
+        "description": "Free loan calculator for monthly payments, total interest, amortization schedules, and loan comparison. Updated with 2026 average rates.",
+        "url": "https://loancalc.io/",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Any",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "What is the average personal loan interest rate in 2026?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "As of mid-2026, average personal loan rates range from 11.5% to 22.5% APR depending on credit score. Excellent credit (720+) averages 11.5-13.5%, good credit (690-719) 14-17%, fair credit (630-689) 18-22%, and poor credit (below 630) 24-36%."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "How is loan amortization calculated?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Loan amortization uses the formula: M = P × [r(1+r)^n] / [(1+r)^n - 1], where M is monthly payment, P is principal, r is monthly interest rate (APR/12), and n is number of payments. Each payment is split between interest (front-loaded) and principal, with the principal portion increasing over time."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "How much can I save by paying extra on my loan?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Paying extra on your loan principal reduces the total interest paid and shortens the loan term. For example, on a $20,000 loan at 12% over 5 years, adding $100/month to your payment saves approximately $2,400 in interest and pays off the loan 14 months early. Use our calculator to model your specific scenario."
+                }
+            }
+        ]
+    }
+    </script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <a href="/" class="logo">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                    <rect x="4" y="8" width="24" height="16" rx="2" stroke="#2563eb" stroke-width="2.5" fill="none"/>
+                    <line x1="4" y1="14" x2="28" y2="14" stroke="#2563eb" stroke-width="2"/>
+                    <circle cx="10" cy="11" r="1.5" fill="#2563eb"/>
+                    <circle cx="16" cy="11" r="1.5" fill="#2563eb"/>
+                    <circle cx="22" cy="11" r="1.5" fill="#2563eb"/>
+                </svg>
+                <span>LoanCalc</span>
+            </a>
+            <nav class="main-nav">
+                <a href="/">Calculator</a>
+                <a href="articles/loan-rates-2026.html">2026 Loan Rates</a>
+                <a href="articles/amortization-explained.html">Amortization</a>
+                <a href="articles/debt-consolidation.html">Debt Consolidation</a>
+                <a href="articles/extra-payment-savings.html">Extra Payments</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <h1>Personal Loan Payment Calculator 2026</h1>
+                <p class="hero-sub">Calculate monthly payments, total interest, and full amortization schedules. Compare loan terms side-by-side. Updated with 2026 average rates.</p>
+                <div class="trust-badges">
+                    <span class="badge">Free & Private</span>
+                    <span class="badge">No Sign-Up</span>
+                    <span class="badge">2026 Rate Data</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Calculator Section -->
+        <section class="calculator-section">
+            <div class="container">
+                <div class="calc-layout">
+                    <!-- Inputs Panel -->
+                    <div class="inputs-panel">
+                        <h2>Loan Details</h2>
+
+                        <div class="input-group">
+                            <label for="loanAmount">Loan Amount ($)</label>
+                            <input type="number" id="loanAmount" value="20000" min="1000" max="1000000" step="500">
+                        </div>
+
+                        <div class="input-group">
+                            <label for="interestRate">Annual Interest Rate (%)</label>
+                            <input type="number" id="interestRate" value="12.5" min="0.1" max="50" step="0.1">
+                            <small class="hint">2026 avg: 11.5-22.5% depending on credit score</small>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="loanTerm">Loan Term (Years)</label>
+                            <input type="number" id="loanTerm" value="5" min="1" max="30" step="1">
+                        </div>
+
+                        <div class="input-group">
+                            <label for="loanType">Loan Type</label>
+                            <select id="loanType">
+                                <option value="personal">Personal Loan</option>
+                                <option value="auto">Auto Loan</option>
+                                <option value="debt_consolidation">Debt Consolidation</option>
+                                <option value="home_improvement">Home Improvement</option>
+                                <option value="medical">Medical Loan</option>
+                                <option value="student">Student Loan Refinance</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="extraPayment">Extra Monthly Payment ($)</label>
+                            <input type="number" id="extraPayment" value="0" min="0" step="25">
+                            <small class="hint">Optional — see how much you save</small>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="startDate">First Payment Date</label>
+                            <input type="date" id="startDate" value="2026-08-01">
+                        </div>
+
+                        <button id="calculateBtn" class="btn-primary">Calculate Loan Schedule</button>
+                        <button id="resetBtn" class="btn-secondary">Reset</button>
+
+                        <div class="rate-presets">
+                            <h4>Quick Rate Presets (2026)</h4>
+                            <div class="preset-buttons">
+                                <button class="preset-btn" data-rate="6.5" data-type="auto">Auto: 6.5%</button>
+                                <button class="preset-btn" data-rate="11.5" data-type="personal">Excellent Credit: 11.5%</button>
+                                <button class="preset-btn" data-rate="15.5" data-type="personal">Good Credit: 15.5%</button>
+                                <button class="preset-btn" data-rate="21.5" data-type="personal">Fair Credit: 21.5%</button>
+                                <button class="preset-btn" data-rate="28.5" data-type="personal">Poor Credit: 28.5%</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Results Panel -->
+                    <div class="results-panel" id="resultsPanel">
+                        <h2>Your Loan Summary</h2>
+
+                        <div class="summary-cards">
+                            <div class="summary-card highlight">
+                                <div class="card-label">Monthly Payment</div>
+                                <div class="card-value" id="monthlyPayment">$0</div>
+                                <div class="card-detail">Principal + interest</div>
+                            </div>
+                            <div class="summary-card">
+                                <div class="card-label">Total Interest</div>
+                                <div class="card-value" id="totalInterest">$0</div>
+                                <div class="card-detail">Cost of borrowing</div>
+                            </div>
+                            <div class="summary-card">
+                                <div class="card-label">Total Cost</div>
+                                <div class="card-value" id="totalCost">$0</div>
+                                <div class="card-detail">Principal + all interest</div>
+                            </div>
+                            <div class="summary-card">
+                                <div class="card-label">Interest Ratio</div>
+                                <div class="card-value" id="interestRatio">0%</div>
+                                <div class="card-detail">Interest as % of principal</div>
+                            </div>
+                            <div class="summary-card">
+                                <div class="card-label">Payoff Date</div>
+                                <div class="card-value" id="payoffDate">—</div>
+                                <div class="card-detail">Last payment month</div>
+                            </div>
+                            <div class="summary-card">
+                                <div class="card-label">Extra Payment Savings</div>
+                                <div class="card-value" id="extraSavings">$0</div>
+                                <div class="card-detail">Interest saved with extra payments</div>
+                            </div>
+                        </div>
+
+                        <div class="chart-container">
+                            <h3>Payment Breakdown</h3>
+                            <div class="chart-row">
+                                <div class="chart-box">
+                                    <canvas id="pieChart" width="280" height="280"></canvas>
+                                    <div class="chart-legend" id="pieLegend"></div>
+                                </div>
+                                <div class="chart-box wide">
+                                    <canvas id="balanceChart" width="500" height="280"></canvas>
+                                    <div class="chart-legend" id="balanceLegend"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="comparison-section">
+                            <h3>Compare Loan Terms</h3>
+                            <div class="table-wrapper">
+                                <table id="comparisonTable">
+                                    <thead>
+                                        <tr>
+                                            <th>Term</th>
+                                            <th>Monthly Payment</th>
+                                            <th>Total Interest</th>
+                                            <th>Total Cost</th>
+                                            <th>Interest Saved</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="comparisonBody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="amortization-section">
+                            <h3>Amortization Schedule</h3>
+                            <div class="amortization-controls">
+                                <button id="toggleSchedule" class="btn-toggle">Show Full Schedule</button>
+                                <span id="scheduleCount">Showing first 12 of 0 payments</span>
+                            </div>
+                            <div class="table-wrapper" id="scheduleWrapper" style="display:none;">
+                                <table id="amortizationTable">
+                                    <thead>
+                                        <tr>
+                                            <th>#</th>
+                                            <th>Date</th>
+                                            <th>Payment</th>
+                                            <th>Principal</th>
+                                            <th>Interest</th>
+                                            <th>Extra</th>
+                                            <th>Balance</th>
+                                            <th>Cumulative Interest</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="amortizationBody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="strategy-box">
+                            <h3>Loan Strategy Tips</h3>
+                            <ul id="strategyList">
+                                <li>Enter loan details and click Calculate to see personalized recommendations</li>
+                                <li>Compare different loan terms to find the best balance of monthly payment and total cost</li>
+                                <li>Use extra payments to dramatically reduce interest and shorten your loan</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Info Cards Section -->
+        <section class="info-cards">
+            <div class="container">
+                <h2>2026 Loan Planning Essentials</h2>
+                <div class="cards-grid">
+                    <article class="info-card">
+                        <div class="card-icon">📊</div>
+                        <h3>2026 Loan Rates</h3>
+                        <p>Current average APRs by credit tier: Excellent 11.5%, Good 15.5%, Fair 21.5%, Poor 28.5%. Auto loans average 6.5%. Federal Reserve data included.</p>
+                        <a href="articles/loan-rates-2026.html" class="read-more">See full rate table →</a>
+                    </article>
+                    <article class="info-card">
+                        <div class="card-icon">📉</div>
+                        <h3>How Amortization Works</h3>
+                        <p>Understand why early payments are mostly interest, how principal builds over time, and the math behind every monthly payment split.</p>
+                        <a href="articles/amortization-explained.html" class="read-more">Learn the formula →</a>
+                    </article>
+                    <article class="info-card">
+                        <div class="card-icon">🔄</div>
+                        <h3>Debt Consolidation</h3>
+                        <p>When does consolidating multiple debts into one loan save money? Compare blended rates, fees, and payoff timelines with real examples.</p>
+                        <a href="articles/debt-consolidation.html" class="read-more">Compare scenarios →</a>
+                    </article>
+                    <article class="info-card">
+                        <div class="card-icon">💰</div>
+                        <h3>Extra Payment Savings</h3>
+                        <p>See exactly how much interest you save and how many months you shave off by adding $50, $100, or $200 to each monthly payment.</p>
+                        <a href="articles/extra-payment-savings.html" class="read-more">Calculate savings →</a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="faq-section">
+            <div class="container">
+                <h2>Frequently Asked Questions</h2>
+                <div class="faq-list">
+                    <details class="faq-item">
+                        <summary>What is the average personal loan interest rate in 2026?</summary>
+                        <p>As of mid-2026, average personal loan APRs range from <strong>11.5% to 22.5%</strong> depending on credit score. Excellent credit (720+ FICO) averages 11.5-13.5%, good credit (690-719) 14-17%, fair credit (630-689) 18-22%, and poor credit (below 630) 24-36%. Auto loans are significantly lower, averaging 6.5% for new vehicles. Rates are influenced by the Federal Reserve's federal funds rate, which has remained elevated compared to the 2010s.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>How is my monthly loan payment calculated?</summary>
+                        <p>Your monthly payment is calculated using the <strong>amortization formula</strong>: M = P × [r(1+r)^n] / [(1+r)^n - 1], where M is monthly payment, P is the loan principal, r is the monthly interest rate (APR ÷ 12), and n is the total number of payments (years × 12). This formula ensures each payment is identical and the loan is fully paid off by the end of the term. Early payments are mostly interest; later payments are mostly principal.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>How much can I save with extra payments?</summary>
+                        <p>Extra payments directly reduce your principal balance, which reduces the interest calculated on every future payment. For example, on a <strong>$20,000 loan at 12% over 5 years</strong>, adding <strong>$100/month</strong> saves approximately <strong>$2,400 in interest</strong> and pays off the loan <strong>14 months early</strong>. Even $50/month saves ~$1,300 and cuts 8 months. Our calculator shows exact savings for your specific loan.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>Should I choose a shorter or longer loan term?</summary>
+                        <p>A <strong>shorter term</strong> means higher monthly payments but significantly less total interest. A <strong>longer term</strong> lowers monthly payments but costs more over time. For example, a $20,000 loan at 12% costs $6,800 in interest over 5 years but $14,200 over 10 years—more than double. Choose the shortest term you can comfortably afford. Use our comparison table to see the exact difference for your loan.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>What credit score do I need for a personal loan?</summary>
+                        <p>Most lenders require a minimum FICO score of <strong>580-640</strong> for personal loans. However, rates improve dramatically with higher scores: 720+ qualifies for the best rates (11-13%), 690-719 gets mid-tier rates (14-17%), 630-689 pays higher rates (18-24%), and below 630 faces rates of 25-36% or denial. Some lenders (like credit unions or online platforms) may consider alternative data beyond credit scores.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>Is debt consolidation a good idea?</summary>
+                        <p>Debt consolidation makes sense when the <strong>consolidation loan rate is lower than your weighted average current rate</strong> and you avoid running up new debt. For example, consolidating $15,000 of credit card debt at 22% into a personal loan at 12% saves ~$4,500 in interest over 5 years. However, if you extend the term from 3 years to 7 years, you may pay more total interest despite a lower rate. Always compare total cost, not just monthly payment.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta-section">
+            <div class="container">
+                <h2>Compare Your Loan Options</h2>
+                <p>Run multiple scenarios with different rates, terms, and extra payments to find the cheapest way to borrow in 2026.</p>
+                <a href="#" class="btn-primary" onclick="document.querySelector('.calculator-section').scrollIntoView({behavior:'smooth'}); return false;">Use the Calculator</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="/" class="logo">
+                        <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+                            <rect x="4" y="8" width="24" height="16" rx="2" stroke="#2563eb" stroke-width="2.5" fill="none"/>
+                            <line x1="4" y1="14" x2="28" y2="14" stroke="#2563eb" stroke-width="2"/>
+                            <circle cx="10" cy="11" r="1.5" fill="#2563eb"/>
+                            <circle cx="16" cy="11" r="1.5" fill="#2563eb"/>
+                            <circle cx="22" cy="11" r="1.5" fill="#2563eb"/>
+                        </svg>
+                        <span>LoanCalc</span>
+                    </a>
+                    <p>Free loan calculators and guides for 2026. No account required. No data stored. Not financial advice.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Calculators</h4>
+                    <a href="/">Personal Loan Calculator</a>
+                    <a href="articles/loan-rates-2026.html">Rate Comparison</a>
+                    <a href="articles/extra-payment-savings.html">Extra Payment Tool</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Guides</h4>
+                    <a href="articles/amortization-explained.html">Amortization Explained</a>
+                    <a href="articles/debt-consolidation.html">Debt Consolidation</a>
+                    <a href="articles/extra-payment-savings.html">Extra Payment Strategy</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Legal</h4>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Use</a>
+                    <a href="#">Disclaimer</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>LoanCalc.io — Free loan calculators for 2026. Rate data sourced from Federal Reserve, Bankrate, and CFPB. Not financial advice.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/calculator.js"></script>
+</body>
+</html>

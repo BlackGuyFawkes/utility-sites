@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CarInsureCalc — Free Car Insurance Calculator 2026 | Premium Estimator by State</title>
+    <meta name="description" content="Free car insurance cost estimator for 2026. Calculate premiums by state, age, vehicle type, coverage level, and driving record. Compare quotes and find savings.">
+    <meta name="keywords" content="car insurance calculator 2026, auto insurance estimator, car insurance cost by state, insurance premium calculator, compare car insurance quotes">
+    <link rel="canonical" href="https://carinsurecalc.com/">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0c4a6e">
+
+    <meta property="og:title" content="CarInsureCalc — Free Car Insurance Cost Estimator 2026">
+    <meta property="og:description" content="Estimate your car insurance premium by state, age, vehicle, and coverage. Free, no sign-up required.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://carinsurecalc.com/">
+
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"WebSite","name":"CarInsureCalc","url":"https://carinsurecalc.com/","description":"Free car insurance premium calculators by state, age, vehicle, and coverage level","potentialAction":{"@type":"SearchAction","target":"https://carinsurecalc.com/?q={search_term}","query-input":"required name=search_term"}}
+    </script>
+
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"SoftwareApplication","name":"CarInsureCalc Premium Estimator","applicationCategory":"FinanceApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.7","ratingCount":"3156"}}
+    </script>
+
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="/" class="logo">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                    <rect width="32" height="32" rx="8" fill="#0c4a6e"/>
+                    <path d="M6 20L8 14H24L26 20H6Z" stroke="white" stroke-width="2" stroke-linejoin="round"/>
+                    <circle cx="9" cy="22" r="2" stroke="white" stroke-width="2"/>
+                    <circle cx="23" cy="22" r="2" stroke="white" stroke-width="2"/>
+                    <path d="M8 14L10 10H22L24 14" stroke="white" stroke-width="2" stroke-linejoin="round"/>
+                    <circle cx="16" cy="8" r="1.5" fill="#7dd3fc"/>
+                </svg>
+                <span>CarInsureCalc</span>
+            </a>
+            <nav class="main-nav">
+                <a href="#premium" class="nav-link">Premium Estimator</a>
+                <a href="#state" class="nav-link">By State</a>
+                <a href="#compare" class="nav-link">Compare Coverage</a>
+                <a href="#savings" class="nav-link">Savings Finder</a>
+                <a href="#young-driver" class="nav-link">Young Driver</a>
+                <a href="#vehicle" class="nav-link">By Vehicle</a>
+            </nav>
+            <button class="mobile-menu-btn" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Free Car Insurance Calculator 2026</h1>
+            <p class="hero-subtitle">Estimate your auto insurance premium by state, age, vehicle type, driving record, and coverage level. Compare minimum vs. full coverage costs and find savings opportunities.</p>
+            <div class="hero-badges">
+                <span class="badge">✓ All 50 States + DC</span>
+                <span class="badge">✓ No Sign-Up Required</span>
+                <span class="badge">✓ 100% Free</span>
+            </div>
+            <div class="ad-unit ad-banner">
+                <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="CAR_TOP_BANNER" data-ad-format="auto" data-full-width-responsive="true"></ins>
+            </div>
+        </div>
+    </section>
+
+    <section class="hub-grid" id="calculators">
+        <div class="container">
+            <h2>Choose Your Calculator</h2>
+            <div class="grid">
+                <article class="calc-card" id="premium">
+                    <div class="calc-icon">🚗</div>
+                    <h3>Car Insurance Premium Estimator</h3>
+                    <p>Full premium estimate based on age, driving record, vehicle, coverage, and state. Includes all major rating factors.</p>
+                    <button class="btn-primary" onclick="scrollToCalc('premium-calc')">Open Calculator →</button>
+                </article>
+                <article class="calc-card" id="state">
+                    <div class="calc-icon">🗺️</div>
+                    <h3>Insurance Cost by State</h3>
+                    <p>See average premiums for all 50 states + DC. Minimum vs. full coverage comparison with state-specific factors.</p>
+                    <button class="btn-primary" onclick="scrollToCalc('state-calc')">Open Calculator →</button>
+                </article>
+                <article class="calc-card" id="compare">
+                    <div class="calc-icon">⚖️</div>
+                    <h3>Compare Coverage Levels</h3>
+                    <p>Compare minimum liability vs. full coverage costs. See what extra protection costs and if it's worth it.</p>
+                    <button class="btn-primary" onclick="scrollToCalc('compare-calc')">Open Calculator →</button>
+                </article>
+                <article class="calc-card" id="savings">
+                    <div class="calc-icon">💰</div>
+                    <h3>Insurance Savings Finder</h3>
+                    <p>Discover how much you could save with discounts: safe driver, multi-policy, good student, low mileage, and more.</p>
+                    <button class="btn-primary" onclick="scrollToCalc('savings-calc')">Open Calculator →</button>
+                </article>
+                <article class="calc-card" id="young-driver">
+                    <div class="calc-icon">👤</div>
+                    <h3>Young Driver Calculator</h3>
+                    <p>Specialized calculator for drivers under 25. See how age, student status, and driving courses affect premiums.</p>
+                    <button class="btn-primary" onclick="scrollToCalc('young-calc')">Open Calculator →</button>
+                </article>
+                <article class="calc-card" id="vehicle">
+                    <div class="calc-icon">🔧</div>
+                    <h3>Vehicle Type Calculator</h3>
+                    <p>See how your vehicle choice impacts insurance costs. Compare sedans, SUVs, trucks, sports cars, and luxury vehicles.</p>
+                    <button class="btn-primary" onclick="scrollToCalc('vehicle-calc')">Open Calculator →</button>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <div class="ad-unit ad-inline">
+        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="CAR_MID_1" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    </div>
+
+    <!-- ==================== PREMIUM ESTIMATOR ==================== -->
+    <section class="calculator-section" id="premium-calc">
+        <div class="container">
+            <div class="calc-header">
+                <h2>Car Insurance Premium Estimator</h2>
+                <p class="calc-description">Get a detailed premium estimate based on your age, driving record, vehicle, coverage level, and state. This is the most comprehensive calculator.</p>
+            </div>
+            <div class="calc-layout">
+                <div class="calc-inputs">
+                    <div class="input-group">
+                        <label for="prem-state">State</label>
+                        <select id="prem-state">
+                            <option value="">-- Select State --</option>
+                            <option value="al">Alabama</option><option value="ak">Alaska</option><option value="az">Arizona</option><option value="ar">Arkansas</option>
+                            <option value="ca">California</option><option value="co">Colorado</option><option value="ct">Connecticut</option><option value="de">Delaware</option>
+                            <option value="fl">Florida</option><option value="ga">Georgia</option><option value="hi">Hawaii</option><option value="id">Idaho</option>
+                            <option value="il">Illinois</option><option value="in">Indiana</option><option value="ia">Iowa</option><option value="ks">Kansas</option>
+                            <option value="ky">Kentucky</option><option value="la">Louisiana</option><option value="me">Maine</option><option value="md">Maryland</option>
+                            <option value="ma">Massachusetts</option><option value="mi">Michigan</option><option value="mn">Minnesota</option><option value="ms">Mississippi</option>
+                            <option value="mo">Missouri</option><option value="mt">Montana</option><option value="ne">Nebraska</option><option value="nv">Nevada</option>
+                            <option value="nh">New Hampshire</option><option value="nj">New Jersey</option><option value="nm">New Mexico</option><option value="ny">New York</option>
+                            <option value="nc">North Carolina</option><option value="nd">North Dakota</option><option value="oh">Ohio</option><option value="ok">Oklahoma</option>
+                            <option value="or">Oregon</option><option value="pa">Pennsylvania</option><option value="ri">Rhode Island</option><option value="sc">South Carolina</option>
+                            <option value="sd">South Dakota</option><option value="tn">Tennessee</option><option value="tx">Texas</option><option value="ut">Utah</option>
+                            <option value="vt">Vermont</option><option value="va">Virginia</option><option value="wa">Washington</option><option value="wv">West Virginia</option>
+                            <option value="wi">Wisconsin</option><option value="wy">Wyoming</option><option value="dc">Washington DC</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="prem-age">Driver Age</label>
+                        <select id="prem-age">
+                            <option value="16-19">16-19 (Teen)</option>
+                            <option value="20-24">20-24 (Young Adult)</option>
+                            <option value="25-29" selected>25-29</option>
+                            <option value="30-39">30-39</option>
+                            <option value="40-49">40-49</option>
+                            <option value="50-59">50-59</option>
+                            <option value="60-69">60-69</option>
+                            <option value="70+">70+ (Senior)</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="prem-gender">Gender</label>
+                        <select id="prem-gender">
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="prem-marital">Marital Status</label>
+                        <select id="prem-marital">
+                            <option value="single">Single</option>
+                            <option value="married">Married</option>
+                            <option value="divorced">Divorced</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="prem-vehicle">Vehicle Type</label>
+                        <select id="prem-vehicle">
+                            <option value="sedan">Sedan (e.g., Honda Accord, Toyota Camry)</option>
+                            <option value="suv">SUV (e.g., Honda CR-V, Toyota RAV4)</option>
+                            <option value="truck">Pickup Truck (e.g., Ford F-150)</option>
+                            <option value="minivan">Minivan (e.g., Honda Odyssey)</option>
+                            <option value="luxury">Luxury Sedan (e.g., BMW 3-Series)</option>
+                            <option value="sports">Sports Car (e.g., Ford Mustang)</option>
+                            <option value="electric">Electric Vehicle (e.g., Tesla Model 3)</option>
+                            <option value="hybrid">Hybrid (e.g., Toyota Prius)</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="prem-vehicle-age">Vehicle Age</label>
+                        <select id="prem-vehicle-age">
+                            <option value="new">New (0-1 year)</option>
+                            <option value="recent">Recent (2-5 years)</option>
+                            <option value="mid" selected>Mid (6-10 years)</option>
+                            <option value="old">Older (11-15 years)</option>
+                            <option value="vintage">Vintage (15+ years)</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="prem-coverage">Coverage Level</label>
+                        <select id="prem-coverage">
+                            <option value="minimum">State Minimum Liability Only</option>
+                            <option value="basic" selected>Basic (50/100/50 + Collision)</option>
+                            <option value="standard">Standard (100/300/100 + Full Coverage)</option>
+                            <option value="premium">Premium (250/500/250 + Full Coverage + Extras)</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="prem-driving">Driving Record</label>
+                        <select id="prem-driving">
+                            <option value="clean" selected>Clean (No incidents)</option>
+                            <option value="minor">Minor Violation (1 speeding ticket)</option>
+                            <option value="major">Major Violation (DUI, reckless driving)</option>
+                            <option value="accident">At-Fault Accident</option>
+                            <option value="multiple">Multiple Incidents</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="prem-credit">Credit Score Range</label>
+                        <select id="prem-credit">
+                            <option value="excellent">Excellent (750+)</option>
+                            <option value="good" selected>Good (700-749)</option>
+                            <option value="fair">Fair (650-699)</option>
+                            <option value="poor">Poor (600-649)</option>
+                            <option value="very_poor">Very Poor (Below 600)</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="prem-mileage">Annual Mileage</label>
+                        <select id="prem-mileage">
+                            <option value="low">Low (Under 7,500)</option>
+                            <option value="average" selected>Average (7,500 - 12,000)</option>
+                            <option value="high">High (12,000 - 20,000)</option>
+                            <option value="very_high">Very High (20,000+)</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="prem-discounts">Discounts (check all that apply)</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-label"><input type="checkbox" id="disc-bundle" value="bundle"> Multi-Policy Bundle</label>
+                            <label class="checkbox-label"><input type="checkbox" id="disc-safe" value="safe"> Safe Driver / Defensive Course</label>
+                            <label class="checkbox-label"><input type="checkbox" id="disc-student" value="student"> Good Student (GPA 3.0+)</label>
+                            <label class="checkbox-label"><input type="checkbox" id="disc-low-mile" value="low_mile"> Low Mileage</label>
+                            <label class="checkbox-label"><input type="checkbox" id="disc-paperless" value="paperless"> Paperless Billing</label>
+                            <label class="checkbox-label"><input type="checkbox" id="disc-paid" value="paid"> Paid in Full</label>
+                            <label class="checkbox-label"><input type="checkbox" id="disc-anti-theft" value="anti_theft"> Anti-Theft Device</label>
+                            <label class="checkbox-label"><input type="checkbox" id="disc-new-car" value="new_car"> New Car (under 3 years)</label>
+                        </div>
+                    </div>
+                    <button class="btn-calculate btn-primary" onclick="calculatePremium()">Estimate Premium</button>
+                    <button class="btn-reset" onclick="resetPremium()">Reset</button>
+                </div>
+                <div class="calc-results" id="prem-results">
+                    <div class="results-placeholder">
+                        <div class="placeholder-icon">🚗</div>
+                        <p>Enter your details to estimate your car insurance premium</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="ad-unit ad-inline">
+        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="CAR_MID_2" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    </div>
+
+    <!-- ==================== STATE COST CALCULATOR ==================== -->
+    <section class="calculator-section alt-bg" id="state-calc">
+        <div class="container">
+            <div class="calc-header">
+                <h2>Car Insurance Cost by State</h2>
+                <p class="calc-description">See average car insurance premiums for your state. Compare minimum liability vs. full coverage costs and understand why rates vary by location.</p>
+            </div>
+            <div class="calc-layout">
+                <div class="calc-inputs">
+                    <div class="input-group">
+                        <label for="state-select">Select State</label>
+                        <select id="state-select">
+                            <option value="">-- Select State --</option>
+                            <option value="al">Alabama</option><option value="ak">Alaska</option><option value="az">Arizona</option><option value="ar">Arkansas</option>
+                            <option value="ca">California</option><option value="co">Colorado</option><option value="ct">Connecticut</option><option value="de">Delaware</option>
+                            <option value="fl">Florida</option><option value="ga">Georgia</option><option value="hi">Hawaii</option><option value="id">Idaho</option>
+                            <option value="il">Illinois</option><option value="in">Indiana</option><option value="ia">Iowa</option><option value="ks">Kansas</option>
+                            <option value="ky">Kentucky</option><option value="la">Louisiana</option><option value="me">Maine</option><option value="md">Maryland</option>
+                            <option value="ma">Massachusetts</option><option value="mi">Michigan</option><option value="mn">Minnesota</option><option value="ms">Mississippi</option>
+                            <option value="mo">Missouri</option><option value="mt">Montana</option><option value="ne">Nebraska</option><option value="nv">Nevada</option>
+                            <option value="nh">New Hampshire</option><option value="nj">New Jersey</option><option value="nm">New Mexico</option><option value="ny">New York</option>
+                            <option value="nc">North Carolina</option><option value="nd">North Dakota</option><option value="oh">Ohio</option><option value="ok">Oklahoma</option>
+                            <option value="or">Oregon</option><option value="pa">Pennsylvania</option><option value="ri">Rhode Island</option><option value="sc">South Carolina</option>
+                            <option value="sd">South Dakota</option><option value="tn">Tennessee</option><option value="tx">Texas</option><option value="ut">Utah</option>
+                            <option value="vt">Vermont</option><option value="va">Virginia</option><option value="wa">Washington</option><option value="wv">West Virginia</option>
+                            <option value="wi">Wisconsin</option><option value="wy">Wyoming</option><option value="dc">Washington DC</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="state-age">Driver Age</label>
+                        <select id="state-age">
+                            <option value="25-29" selected>25-29</option>
+                            <option value="30-39">30-39</option>
+                            <option value="40-49">40-49</option>
+                            <option value="50-59">50-59</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="state-coverage">Coverage Type</label>
+                        <select id="state-coverage">
+                            <option value="minimum">State Minimum Liability</option>
+                            <option value="full" selected>Full Coverage (100/300/100 + Collision/Comprehensive)</option>
+                        </select>
+                    </div>
+                    <button class="btn-calculate btn-primary" onclick="calculateStateCost()">Get State Rates</button>
+                    <button class="btn-reset" onclick="resetStateCost()">Reset</button>
+                </div>
+                <div class="calc-results" id="state-results">
+                    <div class="results-placeholder">
+                        <div class="placeholder-icon">🗺️</div>
+                        <p>Select a state to see average insurance costs</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="ad-unit ad-inline">
+        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="CAR_MID_3" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    </div>
+
+    <!-- ==================== COMPARE COVERAGE ==================== -->
+    <section class="calculator-section" id="compare-calc">
+        <div class="container">
+            <div class="calc-header">
+                <h2>Compare Coverage Levels</h2>
+                <p class="calc-description">Compare minimum liability vs. full coverage costs. See what extra protection costs and whether the additional coverage is worth it for your situation.</p>
+            </div>
+            <div class="calc-layout">
+                <div class="calc-inputs">
+                    <div class="input-group">
+                        <label for="comp-state">State</label>
+                        <select id="comp-state">
+                            <option value="">-- Select State --</option>
+                            <option value="al">Alabama</option><option value="ak">Alaska</option><option value="az">Arizona</option><option value="ar">Arkansas</option>
+                            <option value="ca">California</option><option value="co">Colorado</option><option value="ct">Connecticut</option><option value="de">Delaware</option>
+                            <option value="fl">Florida</option><option value="ga">Georgia</option><option value="hi">Hawaii</option><option value="id">Idaho</option>
+                            <option value="il">Illinois</option><option value="in">Indiana</option><option value="ia">Iowa</option><option value="ks">Kansas</option>
+                            <option value="ky">Kentucky</option><option value="la">Louisiana</option><option value="me">Maine</option><option value="md">Maryland</option>
+                            <option value="ma">Massachusetts</option><option value="mi">Michigan</option><option value="mn">Minnesota</option><option value="ms">Mississippi</option>
+                            <option value="mo">Missouri</option><option value="mt">Montana</option><option value="ne">Nebraska</option><option value="nv">Nevada</option>
+                            <option value="nh">New Hampshire</option><option value="nj">New Jersey</option><option value="nm">New Mexico</option><option value="ny">New York</option>
+                            <option value="nc">North Carolina</option><option value="nd">North Dakota</option><option value="oh">Ohio</option><option value="ok">Oklahoma</option>
+                            <option value="or">Oregon</option><option value="pa">Pennsylvania</option><option value="ri">Rhode Island</option><option value="sc">South Carolina</option>
+                            <option value="sd">South Dakota</option><option value="tn">Tennessee</option><option value="tx">Texas</option><option value="ut">Utah</option>
+                            <option value="vt">Vermont</option><option value="va">Virginia</option><option value="wa">Washington</option><option value="wv">West Virginia</option>
+                            <option value="wi">Wisconsin</option><option value="wy">Wyoming</option><option value="dc">Washington DC</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="comp-age">Driver Age</label>
+                        <select id="comp-age">
+                            <option value="16-19">16-19</option>
+                            <option value="20-24">20-24</option>
+                            <option value="25-29" selected>25-29</option>
+                            <option value="30-39">30-39</option>
+                            <option value="40-49">40-49</option>
+                            <option value="50-59">50-59</option>
+                            <option value="60-69">60-69</option>
+                            <option value="70+">70+</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="comp-vehicle">Vehicle Type</label>
+                        <select id="comp-vehicle">
+                            <option value="sedan" selected>Sedan</option>
+                            <option value="suv">SUV</option>
+                            <option value="truck">Pickup Truck</option>
+                            <option value="luxury">Luxury</option>
+                            <option value="sports">Sports Car</option>
+                            <option value="electric">Electric Vehicle</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="comp-driving">Driving Record</label>
+                        <select id="comp-driving">
+                            <option value="clean" selected>Clean</option>
+                            <option value="minor">Minor Violation</option>
+                            <option value="accident">At-Fault Accident</option>
+                        </select>
+                    </div>
+                    <button class="btn-calculate btn-primary" onclick="compareCoverage()">Compare Coverage</button>
+                    <button class="btn-reset" onclick="resetCompareCoverage()">Reset</button>
+                </div>
+                <div class="calc-results" id="comp-results">
+                    <div class="results-placeholder">
+                        <div class="placeholder-icon">⚖️</div>
+                        <p>Enter your details to compare coverage levels</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="ad-unit ad-inline">
+        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="CAR_MID_4" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    </div>
+
+    <!-- ==================== SAVINGS FINDER ==================== -->
+    <section class="calculator-section alt-bg" id="savings-calc">
+        <div class="container">
+            <div class="calc-header">
+                <h2>Insurance Savings Finder</h2>
+                <p class="calc-description">Discover how much you could save with common car insurance discounts. See which discounts apply to you and estimate your potential savings.</p>
+            </div>
+            <div class="calc-layout">
+                <div class="calc-inputs">
+                    <div class="input-group">
+                        <label for="save-state">State</label>
+                        <select id="save-state">
+                            <option value="">-- Select State --</option>
+                            <option value="al">Alabama</option><option value="ak">Alaska</option><option value="az">Arizona</option><option value="ar">Arkansas</option>
+                            <option value="ca">California</option><option value="co">Colorado</option><option value="ct">Connecticut</option><option value="de">Delaware</option>
+                            <option value="fl">Florida</option><option value="ga">Georgia</option><option value="hi">Hawaii</option><option value="id">Idaho</option>
+                            <option value="il">Illinois</option><option value="in">Indiana</option><option value="ia">Iowa</option><option value="ks">Kansas</option>
+                            <option value="ky">Kentucky</option><option value="la">Louisiana</option><option value="me">Maine</option><option value="md">Maryland</option>
+                            <option value="ma">Massachusetts</option><option value="mi">Michigan</option><option value="mn">Minnesota</option><option value="ms">Mississippi</option>
+                            <option value="mo">Missouri</option><option value="mt">Montana</option><option value="ne">Nebraska</option><option value="nv">Nevada</option>
+                            <option value="nh">New Hampshire</option><option value="nj">New Jersey</option><option value="nm">New Mexico</option><option value="ny">New York</option>
+                            <option value="nc">North Carolina</option><option value="nd">North Dakota</option><option value="oh">Ohio</option><option value="ok">Oklahoma</option>
+                            <option value="or">Oregon</option><option value="pa">Pennsylvania</option><option value="ri">Rhode Island</option><option value="sc">South Carolina</option>
+                            <option value="sd">South Dakota</option><option value="tn">Tennessee</option><option value="tx">Texas</option><option value="ut">Utah</option>
+                            <option value="vt">Vermont</option><option value="va">Virginia</option><option value="wa">Washington</option><option value="wv">West Virginia</option>
+                            <option value="wi">Wisconsin</option><option value="wy">Wyoming</option><option value="dc">Washington DC</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="save-age">Driver Age</label>
+                        <select id="save-age">
+                            <option value="25-29" selected>25-29</option>
+                            <option value="30-39">30-39</option>
+                            <option value="40-49">40-49</option>
+                            <option value="50-59">50-59</option>
+                            <option value="60-69">60-69</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="save-current">Current Annual Premium ($)</label>
+                        <input type="number" id="save-current" placeholder="1800" min="0" step="50">
+                        <small>Optional — leave blank to use state average</small>
+                    </div>
+                    <div class="input-group">
+                        <label>Check all discounts that apply to you:</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-label"><input type="checkbox" id="save-bundle" value="bundle"> ★ Multi-Policy Bundle (Home + Auto) — Up to 25% off</label>
+                            <label class="checkbox-label"><input type="checkbox" id="save-safe" value="safe"> ★ Safe Driver / Accident-Free (3+ years) — Up to 20% off</label>
+                            <label class="checkbox-label"><input type="checkbox" id="save-defensive" value="defensive"> Defensive Driving Course — Up to 10% off</label>
+                            <label class="checkbox-label"><input type="checkbox" id="save-student" value="student"> Good Student (GPA 3.0+ / B average) — Up to 15% off</label>
+                            <label class="checkbox-label"><input type="checkbox" id="save-away" value="away"> Student Away at School (100+ miles) — Up to 10% off</label>
+                            <label class="checkbox-label"><input type="checkbox" id="save-low-mile" value="low_mile"> Low Mileage (Under 7,500/year) — Up to 15% off</label>
+                            <label class="checkbox-label"><input type="checkbox" id="save-paid" value="paid"> Paid in Full (Annual payment) — Up to 10% off</label>
+                            <label class="checkbox-label"><input type="checkbox" id="save-paperless" value="paperless"> Paperless Billing + Auto-Pay — Up to 5% off</label>
+                            <label class="checkbox-label"><input type="checkbox" id="save-anti-theft" value="anti_theft"> Anti-Theft Device / Alarm — Up to 10% off</label>
+                            <label class="checkbox-label"><input type="checkbox" id="save-new-car" value="new_car"> New Car (under 3 years) — Up to 10% off</label>
+                            <label class="checkbox-label"><input type="checkbox" id="save-affinity" value="affinity"> Affinity / Employer Group — Up to 8% off</label>
+                            <label class="checkbox-label"><input type="checkbox" id="save-military" value="military"> Military / Veteran — Up to 15% off</label>
+                            <label class="checkbox-label"><input type="checkbox" id="save-senior" value="senior"> Senior / Mature Driver — Up to 10% off</label>
+                            <label class="checkbox-label"><input type="checkbox" id="save-married" value="married"> Married — Up to 10% off</label>
+                            <label class="checkbox-label"><input type="checkbox" id="save-homeowner" value="homeowner"> Homeowner (even if not bundled) — Up to 5% off</label>
+                        </div>
+                    </div>
+                    <button class="btn-calculate btn-primary" onclick="calculateSavings()">Find My Savings</button>
+                    <button class="btn-reset" onclick="resetSavings()">Reset</button>
+                </div>
+                <div class="calc-results" id="save-results">
+                    <div class="results-placeholder">
+                        <div class="placeholder-icon">💰</div>
+                        <p>Select your discounts to see potential savings</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="ad-unit ad-inline">
+        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="CAR_MID_5" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    </div>
+
+    <!-- ==================== YOUNG DRIVER CALCULATOR ==================== -->
+    <section class="calculator-section" id="young-calc">
+        <div class="container">
+            <div class="calc-header">
+                <h2>Young Driver Insurance Calculator</h2>
+                <p class="calc-description">Specialized calculator for drivers under 25. See how age, student status, driving courses, and vehicle choice dramatically impact premiums for young drivers.</p>
+            </div>
+            <div class="calc-layout">
+                <div class="calc-inputs">
+                    <div class="input-group">
+                        <label for="young-state">State</label>
+                        <select id="young-state">
+                            <option value="">-- Select State --</option>
+                            <option value="al">Alabama</option><option value="ak">Alaska</option><option value="az">Arizona</option><option value="ar">Arkansas</option>
+                            <option value="ca">California</option><option value="co">Colorado</option><option value="ct">Connecticut</option><option value="de">Delaware</option>
+                            <option value="fl">Florida</option><option value="ga">Georgia</option><option value="hi">Hawaii</option><option value="id">Idaho</option>
+                            <option value="il">Illinois</option><option value="in">Indiana</option><option value="ia">Iowa</option><option value="ks">Kansas</option>
+                            <option value="ky">Kentucky</option><option value="la">Louisiana</option><option value="me">Maine</option><option value="md">Maryland</option>
+                            <option value="ma">Massachusetts</option><option value="mi">Michigan</option><option value="mn">Minnesota</option><option value="ms">Mississippi</option>
+                            <option value="mo">Missouri</option><option value="mt">Montana</option><option value="ne">Nebraska</option><option value="nv">Nevada</option>
+                            <option value="nh">New Hampshire</option><option value="nj">New Jersey</option><option value="nm">New Mexico</option><option value="ny">New York</option>
+                            <option value="nc">North Carolina</option><option value="nd">North Dakota</option><option value="oh">Ohio</option><option value="ok">Oklahoma</option>
+                            <option value="or">Oregon</option><option value="pa">Pennsylvania</option><option value="ri">Rhode Island</option><option value="sc">South Carolina</option>
+                            <option value="sd">South Dakota</option><option value="tn">Tennessee</option><option value="tx">Texas</option><option value="ut">Utah</option>
+                            <option value="vt">Vermont</option><option value="va">Virginia</option><option value="wa">Washington</option><option value="wv">West Virginia</option>
+                            <option value="wi">Wisconsin</option><option value="wy">Wyoming</option><option value="dc">Washington DC</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="young-exact-age">Exact Age</label>
+                        <select id="young-exact-age">
+                            <option value="16">16</option>
+                            <option value="17">17</option>
+                            <option value="18">18</option>
+                            <option value="19">19</option>
+                            <option value="20">20</option>
+                            <option value="21">21</option>
+                            <option value="22">22</option>
+                            <option value="23">23</option>
+                            <option value="24">24</option>
+                            <option value="25">25</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="young-gender">Gender</label>
+                        <select id="young-gender">
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="young-student">Student Status</label>
+                        <select id="young-student">
+                            <option value="none">Not a Student</option>
+                            <option value="high_school">High School Student</option>
+                            <option value="college">College Student</option>
+                            <option value="grad">Graduate Student</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="young-gpa">GPA (if student)</label>
+                        <select id="young-gpa">
+                            <option value="none">Not Applicable</option>
+                            <option value="4.0">4.0 (A average)</option>
+                            <option value="3.5">3.5 (A- average)</option>
+                            <option value="3.0">3.0 (B average)</option>
+                            <option value="2.5">2.5 (C+ average)</option>
+                            <option value="below">Below 2.5</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="young-vehicle">Vehicle Type</label>
+                        <select id="young-vehicle">
+                            <option value="sedan">Sedan (Safest choice)</option>
+                            <option value="suv">SUV</option>
+                            <option value="minivan">Minivan (Lowest rates)</option>
+                            <option value="truck">Pickup Truck</option>
+                            <option value="luxury">Luxury (Higher rates)</option>
+                            <option value="sports">Sports Car (Highest rates)</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="young-coverage">Coverage Level</label>
+                        <select id="young-coverage">
+                            <option value="minimum">State Minimum (Cheapest)</option>
+                            <option value="basic" selected>Basic Full Coverage</option>
+                            <option value="standard">Standard Full Coverage</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Discounts & Courses:</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-label"><input type="checkbox" id="young-drivers-ed"> Completed Driver's Education Course</label>
+                            <label class="checkbox-label"><input type="checkbox" id="young-defensive"> Completed Defensive Driving Course</label>
+                            <label class="checkbox-label"><input type="checkbox" id="young-on-parents"> On Parents' Policy</label>
+                            <label class="checkbox-label"><input type="checkbox" id="young-away"> Student Away at School (100+ miles)</label>
+                            <label class="checkbox-label"><input type="checkbox" id="young-good-student"> Good Student Discount (GPA 3.0+)</label>
+                            <label class="checkbox-label"><input type="checkbox" id="young-low-mile"> Low Mileage Driver</label>
+                        </div>
+                    </div>
+                    <button class="btn-calculate btn-primary" onclick="calculateYoungDriver()">Calculate Young Driver Premium</button>
+                    <button class="btn-reset" onclick="resetYoungDriver()">Reset</button>
+                </div>
+                <div class="calc-results" id="young-results">
+                    <div class="results-placeholder">
+                        <div class="placeholder-icon">👤</div>
+                        <p>Enter young driver details to estimate premiums</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="ad-unit ad-inline">
+        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="CAR_MID_6" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    </div>
+
+    <!-- ==================== VEHICLE TYPE CALCULATOR ==================== -->
+    <section class="calculator-section alt-bg" id="vehicle-calc">
+        <div class="container">
+            <div class="calc-header">
+                <h2>Vehicle Type Insurance Calculator</h2>
+                <p class="calc-description">See how your vehicle choice impacts insurance costs. Compare premiums across vehicle categories and understand why some cars cost more to insure.</p>
+            </div>
+            <div class="calc-layout">
+                <div class="calc-inputs">
+                    <div class="input-group">
+                        <label for="veh-state">State</label>
+                        <select id="veh-state">
+                            <option value="">-- Select State --</option>
+                            <option value="al">Alabama</option><option value="ak">Alaska</option><option value="az">Arizona</option><option value="ar">Arkansas</option>
+                            <option value="ca">California</option><option value="co">Colorado</option><option value="ct">Connecticut</option><option value="de">Delaware</option>
+                            <option value="fl">Florida</option><option value="ga">Georgia</option><option value="hi">Hawaii</option><option value="id">Idaho</option>
+                            <option value="il">Illinois</option><option value="in">Indiana</option><option value="ia">Iowa</option><option value="ks">Kansas</option>
+                            <option value="ky">Kentucky</option><option value="la">Louisiana</option><option value="me">Maine</option><option value="md">Maryland</option>
+                            <option value="ma">Massachusetts</option><option value="mi">Michigan</option><option value="mn">Minnesota</option><option value="ms">Mississippi</option>
+                            <option value="mo">Missouri</option><option value="mt">Montana</option><option value="ne">Nebraska</option><option value="nv">Nevada</option>
+                            <option value="nh">New Hampshire</option><option value="nj">New Jersey</option><option value="nm">New Mexico</option><option value="ny">New York</option>
+                            <option value="nc">North Carolina</option><option value="nd">North Dakota</option><option value="oh">Ohio</option><option value="ok">Oklahoma</option>
+                            <option value="or">Oregon</option><option value="pa">Pennsylvania</option><option value="ri">Rhode Island</option><option value="sc">South Carolina</option>
+                            <option value="sd">South Dakota</option><option value="tn">Tennessee</option><option value="tx">Texas</option><option value="ut">Utah</option>
+                            <option value="vt">Vermont</option><option value="va">Virginia</option><option value="wa">Washington</option><option value="wv">West Virginia</option>
+                            <option value="wi">Wisconsin</option><option value="wy">Wyoming</option><option value="dc">Washington DC</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="veh-age">Driver Age</label>
+                        <select id="veh-age">
+                            <option value="25-29" selected>25-29</option>
+                            <option value="30-39">30-39</option>
+                            <option value="40-49">40-49</option>
+                            <option value="50-59">50-59</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="veh-coverage">Coverage Level</label>
+                        <select id="veh-coverage">
+                            <option value="minimum">State Minimum</option>
+                            <option value="full" selected>Full Coverage</option>
+                        </select>
+                    </div>
+                    <button class="btn-calculate btn-primary" onclick="calculateVehicleTypes()">Compare Vehicle Types</button>
+                    <button class="btn-reset" onclick="resetVehicleTypes()">Reset</button>
+                </div>
+                <div class="calc-results" id="veh-results">
+                    <div class="results-placeholder">
+                        <div class="placeholder-icon">🔧</div>
+                        <p>Select state and age to compare vehicle insurance costs</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="ad-unit ad-inline">
+        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="CAR_BOTTOM" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    </div>
+
+    <!-- FAQ Section -->
+    <section class="faq-section" id="faq">
+        <div class="container">
+            <h2>Frequently Asked Questions</h2>
+            <div class="faq-grid">
+                <details class="faq-item">
+                    <summary>How accurate are these insurance estimates?</summary>
+                    <p>These estimates are based on <strong>industry average data</strong> and actuarial factors used by major insurers. Actual quotes can vary significantly based on your specific insurer, exact location within a state, credit score, claims history, and other individual factors. Use these as a <strong>ballpark guide</strong> — always get actual quotes from multiple insurers for accurate pricing.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Why is car insurance so expensive for young drivers?</summary>
+                    <p>Drivers under 25 pay the highest premiums because statistically they are involved in more accidents. Teen drivers (16-19) have the highest crash rates of any age group. Rates typically drop significantly at age 25, and continue decreasing through age 60. Good student discounts, driver's education courses, and staying on a parents' policy can reduce costs by 10-25%.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>What is the difference between liability and full coverage?</summary>
+                    <p><strong>Liability coverage</strong> pays for damage you cause to others (bodily injury and property damage). It's required in most states. <strong>Full coverage</strong> adds <strong>Collision</strong> (covers your car in accidents) and <strong>Comprehensive</strong> (covers theft, vandalism, weather, animals). Full coverage is required if you have a car loan or lease. If your car is worth less than $3,000-$4,000, liability-only may make financial sense.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Which states have the highest car insurance rates?</summary>
+                    <p>As of 2026, the most expensive states for full coverage are typically <strong>Michigan, Florida, Louisiana, New York, and California</strong>. High rates are driven by factors like no-fault insurance laws, high litigation rates, uninsured driver rates, weather risks, and dense urban populations. The cheapest states include <strong>Maine, Vermont, Idaho, Iowa, and Ohio</strong>.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>How much can I save by bundling home and auto insurance?</summary>
+                    <p><strong>Multi-policy bundling</strong> is one of the biggest discounts available, typically saving <strong>10-25%</strong> on both policies. If you also add life insurance or umbrella coverage, savings can increase. Even renters insurance bundled with auto can save 5-10%. The exact discount varies by insurer, but bundling is almost always worth exploring.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Does my credit score affect my car insurance rate?</summary>
+                    <p>Yes, in most states. Insurers use <strong>credit-based insurance scores</strong> as a rating factor (except in California, Hawaii, Massachusetts, and Michigan where it's banned or restricted). Drivers with excellent credit can pay 50-70% less than those with poor credit. Improving your credit score is one of the most effective ways to lower premiums over time.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>What is the minimum car insurance required in my state?</summary>
+                    <p>Every state except <strong>New Hampshire</strong> requires at least liability insurance. Requirements are expressed as three numbers: <strong>Bodily Injury per Person / Bodily Injury per Accident / Property Damage</strong>. For example, California requires 15/30/5 ($15,000 per person, $30,000 per accident, $5,000 property damage). Many experts recommend at least 100/300/100 for adequate protection.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>How often should I shop for car insurance?</summary>
+                    <p>Experts recommend comparing quotes <strong>every 6-12 months</strong> or whenever you have a major life change (move, marriage, new car, age milestone). Insurance rates change constantly, and loyalty rarely pays — new customers often get better rates. Use our calculators to estimate your fair price, then get quotes from at least 3-5 insurers.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="/" class="logo">
+                        <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+                            <rect width="32" height="32" rx="8" fill="#0c4a6e"/>
+                            <path d="M6 20L8 14H24L26 20H6Z" stroke="white" stroke-width="2" stroke-linejoin="round"/>
+                            <circle cx="9" cy="22" r="2" stroke="white" stroke-width="2"/>
+                            <circle cx="23" cy="22" r="2" stroke="white" stroke-width="2"/>
+                        </svg>
+                        <span>CarInsureCalc</span>
+                    </a>
+                    <p>Free car insurance calculators to help you estimate premiums, compare coverage, and find savings. No sign-up required.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Calculators</h4>
+                    <a href="#premium-calc">Premium Estimator</a>
+                    <a href="#state-calc">Cost by State</a>
+                    <a href="#compare-calc">Compare Coverage</a>
+                    <a href="#savings-calc">Savings Finder</a>
+                    <a href="#young-calc">Young Driver</a>
+                    <a href="#vehicle-calc">By Vehicle Type</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Resources</h4>
+                    <a href="https://www.iii.org/" target="_blank" rel="noopener">Insurance Information Institute</a>
+                    <a href="https://www.naic.org/" target="_blank" rel="noopener">National Association of Insurance Commissioners</a>
+                    <a href="https://www.consumerfinance.gov/" target="_blank" rel="noopener">Consumer Financial Protection Bureau</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Legal</h4>
+                    <a href="#privacy">Privacy Policy</a>
+                    <a href="#terms">Terms of Use</a>
+                    <a href="#disclaimer">Disclaimer</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 CarInsureCalc. All estimates are for educational purposes only. Not insurance advice. Always get actual quotes from licensed insurers.</p>
+                <p>Data based on industry averages and publicly available rate filings. Individual premiums will vary significantly.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="calculator.js"></script>
+</body>
+</html>

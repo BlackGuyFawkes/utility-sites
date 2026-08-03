@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://foodatlas.example.com/sitemap.xml

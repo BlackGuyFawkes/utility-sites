@@ -1,0 +1,3 @@
+import { Link } from 'react-router-dom';
+import Seo from '../components/Seo';
+export default function NotFoundPage() { return <><Seo title="Page not found" description="The requested DisasterHistory Atlas page could not be found." path="/404" noindex/><div className="container empty-state"><p className="eyebrow">404 error</p><h1>This page is outside the mapped area.</h1><p>The route may be outdated, misspelled or not included in the current county catalog.</p><div className="profile-actions"><Link className="button" to="/">Return home</Link><Link className="button secondary" to="/search">Search declarations</Link></div></div></>; }

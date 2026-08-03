@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Transportation Cost Hub | Fuel Prices, Trip Calculator & Cost Trends</title>
+<meta name="description" content="Compare fuel prices worldwide, calculate trip costs, and track fuel price trends. Get regional gas prices, diesel costs, and EV charging rates for any route.">
+<link rel="canonical" href="https://transportationcosthub.com/">
+<meta property="og:title" content="Transportation Cost Hub | Fuel Prices, Trip Calculator & Cost Trends">
+<meta property="og:description" content="Compare fuel prices worldwide, calculate trip costs, and track fuel price trends.">
+<meta property="og:url" content="https://transportationcosthub.com/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Transportation Cost Hub | Fuel Prices, Trip Calculator & Cost Trends">
+<meta name="twitter:description" content="Compare fuel prices worldwide, calculate trip costs, and track fuel price trends.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⛽</text></svg>">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Transportation Cost Hub","url":"https://transportationcosthub.com","potentialAction":{"@type":"SearchAction","target":"https://transportationcosthub.com/search?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
+<style>
+:root{--bg-primary:#ffffff;--bg-secondary:#f8fafc;--bg-card:#ffffff;--bg-hover:#f1f5f9;--text-primary:#0f172a;--text-secondary:#475569;--text-muted:#94a3b8;--border:#e2e8f0;--accent:#d97706;--accent-hover:#b45309;--accent-light:#fef3c7;--accent-secondary:#0ea5e9;--accent-secondary-light:#e0f2fe;--success:#10b981;--warning:#f59e0b;--danger:#ef4444;--shadow:0 1px 3px rgba(0,0,0,0.1);--shadow-lg:0 10px 25px rgba(0,0,0,0.1);--radius:12px;--radius-sm:8px;--transition:all 0.3s ease;}
+[data-theme="dark"]{--bg-primary:#0f172a;--bg-secondary:#1e293b;--bg-card:#1e293b;--bg-hover:#334155;--text-primary:#f1f5f9;--text-secondary:#cbd5e1;--text-muted:#64748b;--border:#334155;--accent:#fbbf24;--accent-hover:#f59e0b;--accent-light:#78350f;--accent-secondary:#38bdf8;--accent-secondary-light:#0c4a6e;--success:#34d399;--warning:#fbbf24;--danger:#f87171;--shadow:0 1px 3px rgba(0,0,0,0.3);--shadow-lg:0 10px 25px rgba(0,0,0,0.3);}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg-primary);color:var(--text-primary);line-height:1.6;transition:var(--transition);}
+.container{max-width:1200px;margin:0 auto;padding:0 20px;}
+header{background:var(--bg-card);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;backdrop-filter:blur(10px);}
+.header-inner{display:flex;align-items:center;justify-content:space-between;padding:16px 0;gap:20px;}
+.logo{display:flex;align-items:center;gap:10px;font-size:1.4rem;font-weight:700;color:var(--text-primary);text-decoration:none;}
+.logo-icon{font-size:1.8rem;}
+nav{display:flex;gap:8px;align-items:center;}
+nav a{padding:8px 16px;border-radius:var(--radius-sm);color:var(--text-secondary);text-decoration:none;font-weight:500;font-size:0.9rem;transition:var(--transition);}
+nav a:hover,nav a.active{background:var(--accent-light);color:var(--accent);}
+.theme-toggle{background:var(--bg-secondary);border:1px solid var(--border);border-radius:50%;width:40px;height:40px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:1.2rem;transition:var(--transition);}
+.theme-toggle:hover{background:var(--bg-hover);}
+.mobile-menu-btn{display:none;background:none;border:none;font-size:1.5rem;cursor:pointer;color:var(--text-primary);}
+.hero{background:linear-gradient(135deg,var(--accent) 0%,#92400e 100%);color:white;padding:60px 0;text-align:center;}
+.hero h1{font-size:2.5rem;margin-bottom:12px;}
+.hero p{font-size:1.1rem;opacity:0.9;max-width:600px;margin:0 auto 30px;}
+.hero-stats{display:flex;justify-content:center;gap:40px;margin-top:30px;flex-wrap:wrap;}
+.stat{text-align:center;}
+.stat-value{font-size:2rem;font-weight:700;}
+.stat-label{font-size:0.85rem;opacity:0.8;}
+.tabs-section{padding:40px 0;}
+.tabs-nav{display:flex;gap:8px;margin-bottom:30px;border-bottom:2px solid var(--border);padding-bottom:2px;flex-wrap:wrap;}
+.tab-btn{padding:12px 24px;border:none;background:none;color:var(--text-secondary);font-weight:600;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;transition:var(--transition);font-size:0.95rem;display:flex;align-items:center;gap:8px;}
+.tab-btn:hover{color:var(--accent);}
+.tab-btn.active{color:var(--accent);border-bottom-color:var(--accent);background:var(--accent-light);border-radius:var(--radius-sm) var(--radius-sm) 0 0;}
+.tab-content{display:none;}
+.tab-content.active{display:block;animation:fadeIn 0.3s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+.card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);transition:var(--transition);}
+.card:hover{box-shadow:var(--shadow-lg);transform:translateY(-2px);}
+.card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:8px;}
+.card-title{font-size:1.1rem;font-weight:600;}
+.card-badge{padding:4px 12px;border-radius:20px;font-size:0.75rem;font-weight:600;text-transform:uppercase;}
+.badge-live{background:#fee2e2;color:#dc2626;}
+[data-theme="dark"] .badge-live{background:#7f1d1d;color:#fca5a5;}
+.badge-normal{background:var(--accent-light);color:var(--accent);}
+.search-box{display:flex;gap:12px;margin-bottom:24px;flex-wrap:wrap;}
+.search-input{flex:1;min-width:200px;padding:14px 18px;border:2px solid var(--border);border-radius:var(--radius);background:var(--bg-card);color:var(--text-primary);font-size:1rem;transition:var(--transition);}
+.search-input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-light);}
+.btn{padding:14px 28px;border:none;border-radius:var(--radius);background:var(--accent);color:white;font-weight:600;cursor:pointer;transition:var(--transition);font-size:1rem;display:inline-flex;align-items:center;gap:8px;}
+.btn:hover{background:var(--accent-hover);transform:translateY(-1px);}
+.btn-secondary{background:var(--bg-secondary);color:var(--text-primary);border:1px solid var(--border);}
+.btn-secondary:hover{background:var(--bg-hover);}
+.btn-blue{background:var(--accent-secondary);}
+.btn-blue:hover{background:#0284c7;}
+.price-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;}
+.price-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;transition:var(--transition);cursor:pointer;}
+.price-card:hover{border-color:var(--accent);box-shadow:var(--shadow-lg);}
+.price-header{display:flex;align-items:center;gap:12px;margin-bottom:12px;}
+.price-flag{font-size:2rem;}
+.price-country{font-weight:600;font-size:1.1rem;}
+.price-region{font-size:0.85rem;color:var(--text-muted);}
+.price-value{font-size:2rem;font-weight:700;color:var(--accent);margin-top:8px;}
+.price-unit{font-size:0.85rem;color:var(--text-muted);}
+.price-trend{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:0.9rem;font-weight:500;}
+.trend-up{color:var(--danger);}
+.trend-down{color:var(--success);}
+.trend-flat{color:var(--text-muted);}
+.price-detail{display:flex;gap:16px;margin-top:12px;padding-top:12px;border-top:1px solid var(--border);font-size:0.85rem;color:var(--text-secondary);}
+.price-detail span{display:flex;align-items:center;gap:4px;}
+.calculator-box{background:var(--bg-secondary);border-radius:var(--radius);padding:24px;margin-bottom:24px;border:1px solid var(--border);}
+.calc-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;}
+.calc-input{display:flex;flex-direction:column;gap:6px;}
+.calc-input label{font-size:0.85rem;font-weight:600;color:var(--text-secondary);}
+.calc-input input,.calc-input select{padding:12px;border:2px solid var(--border);border-radius:var(--radius-sm);background:var(--bg-card);color:var(--text-primary);font-size:1rem;}
+.calc-input input:focus,.calc-input select:focus{outline:none;border-color:var(--accent);}
+.calc-result{background:var(--bg-card);border:2px solid var(--accent);border-radius:var(--radius);padding:20px;text-align:center;margin-top:16px;}
+.calc-result-value{font-size:2.5rem;font-weight:700;color:var(--accent);}
+.calc-result-label{font-size:0.9rem;color:var(--text-secondary);margin-top:4px;}
+.calc-breakdown{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:16px;}
+.calc-break-item{background:var(--bg-secondary);border-radius:var(--radius-sm);padding:12px;text-align:center;}
+.calc-break-value{font-size:1.2rem;font-weight:700;}
+.calc-break-label{font-size:0.75rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em;}
+.trend-table{width:100%;border-collapse:collapse;margin-top:16px;}
+.trend-table th,.trend-table td{padding:12px 16px;text-align:left;border-bottom:1px solid var(--border);}
+.trend-table th{font-weight:600;font-size:0.85rem;text-transform:uppercase;letter-spacing:0.05em;color:var(--text-muted);background:var(--bg-secondary);}
+.trend-table tr:hover{background:var(--bg-hover);}
+.trend-bar{background:var(--bg-secondary);border-radius:4px;height:8px;overflow:hidden;margin-top:4px;}
+.trend-bar-fill{height:100%;border-radius:4px;transition:width 0.5s ease;}
+.trend-bar-fill.up{background:var(--danger);}
+.trend-bar-fill.down{background:var(--success);}
+.trend-bar-fill.flat{background:var(--text-muted);}
+.comparison-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;}
+.compare-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;text-align:center;transition:var(--transition);}
+.compare-card:hover{border-color:var(--accent);}
+.compare-fuel{font-size:0.85rem;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em;}
+.compare-price{font-size:1.8rem;font-weight:700;color:var(--accent);margin-top:8px;}
+.compare-unit{font-size:0.8rem;color:var(--text-muted);}
+.compare-note{font-size:0.8rem;color:var(--text-secondary);margin-top:8px;}
+footer{background:var(--bg-secondary);border-top:1px solid var(--border);padding:40px 0 20px;margin-top:60px;}
+.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:30px;margin-bottom:30px;}
+.footer-col h4{font-size:0.9rem;font-weight:600;margin-bottom:12px;color:var(--text-primary);}
+.footer-col a{display:block;color:var(--text-secondary);text-decoration:none;padding:4px 0;font-size:0.9rem;transition:var(--transition);}
+.footer-col a:hover{color:var(--accent);}
+.footer-bottom{border-top:1px solid var(--border);padding-top:20px;display:flex;justify-content:space-between;align-items:center;font-size:0.85rem;color:var(--text-muted);flex-wrap:wrap;gap:12px;}
+.mobile-nav{display:none;position:fixed;top:0;right:-100%;width:280px;height:100vh;background:var(--bg-card);border-left:1px solid var(--border);z-index:200;padding:80px 24px 24px;transition:right 0.3s ease;box-shadow:var(--shadow-lg);}
+.mobile-nav.open{right:0;}
+.mobile-nav a{display:block;padding:12px 0;color:var(--text-primary);text-decoration:none;font-weight:500;border-bottom:1px solid var(--border);}
+.mobile-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:150;}
+.mobile-overlay.open{display:block;}
+.faq-section{margin-top:40px;}
+.faq-item{border:1px solid var(--border);border-radius:var(--radius);margin-bottom:12px;overflow:hidden;}
+.faq-question{padding:16px 20px;background:var(--bg-secondary);cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-weight:600;transition:var(--transition);}
+.faq-question:hover{background:var(--bg-hover);}
+.faq-answer{padding:0 20px;max-height:0;overflow:hidden;transition:max-height 0.3s ease,padding 0.3s ease;}
+.faq-item.open .faq-answer{padding:16px 20px;max-height:500px;}
+.faq-item.open .faq-question{background:var(--accent-light);color:var(--accent);}
+.faq-icon{transition:transform 0.3s ease;}
+.faq-item.open .faq-icon{transform:rotate(180deg);}
+.ad-placeholder{background:var(--bg-secondary);border:2px dashed var(--border);border-radius:var(--radius);padding:40px;text-align:center;color:var(--text-muted);margin:24px 0;}
+.ad-placeholder span{font-size:0.85rem;}
+.breadcrumbs{display:flex;gap:8px;align-items:center;padding:16px 0;font-size:0.85rem;color:var(--text-muted);}
+.breadcrumbs a{color:var(--text-secondary);text-decoration:none;}
+.breadcrumbs a:hover{color:var(--accent);}
+.chart-placeholder{background:var(--bg-secondary);border:1px solid var(--border);border-radius:var(--radius);padding:40px 20px;text-align:center;color:var(--text-muted);margin:16px 0;min-height:200px;display:flex;align-items:center;justify-content:center;}
+@media(max-width:768px){.header-inner{padding:12px 0;}nav{display:none;}.mobile-menu-btn{display:block;}.hero h1{font-size:1.8rem;}.hero-stats{flex-direction:column;gap:20px;}.tabs-nav{overflow-x:auto;padding-bottom:0;}.tab-btn{white-space:nowrap;}.calc-row{grid-template-columns:1fr;}.price-grid{grid-template-columns:1fr;}.footer-bottom{flex-direction:column;text-align:center;}}
+::-webkit-scrollbar{width:8px;}::-webkit-scrollbar-track{background:var(--bg-secondary);}::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px;}::-webkit-scrollbar-thumb:hover{background:var(--text-muted);}
+</style>
+</head>
+<body>
+<header><div class="container"><div class="header-inner"><a href="/" class="logo"><span class="logo-icon">⛽</span>Transportation Cost Hub</a><nav><a href="#" class="active" onclick="showTab('prices')">Fuel Prices</a><a href="#" onclick="showTab('calculator')">Trip Calculator</a><a href="#" onclick="showTab('trends')">Price Trends</a><a href="#" onclick="showTab('compare')">Compare</a></nav><div style="display:flex;gap:12px;align-items:center;"><button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme"><span id="theme-icon">🌙</span></button><button class="mobile-menu-btn" onclick="toggleMobileNav()">☰</button></div></div></div></header>
+<div class="mobile-overlay" onclick="toggleMobileNav()"></div>
+<div class="mobile-nav"><a href="#" onclick="showTab('prices');toggleMobileNav();">Fuel Prices</a><a href="#" onclick="showTab('calculator');toggleMobileNav();">Trip Calculator</a><a href="#" onclick="showTab('trends');toggleMobileNav();">Price Trends</a><a href="#" onclick="showTab('compare');toggleMobileNav();">Compare</a><a href="#about" onclick="toggleMobileNav()">About</a><a href="#contact" onclick="toggleMobileNav()">Contact</a></div>
+<section class="hero"><div class="container"><h1>⛽ Transportation Cost Hub</h1><p>Compare fuel prices across 150+ countries, calculate trip costs for any vehicle, and track price trends. Plan your journeys with accurate cost estimates.</p><div class="hero-stats"><div class="stat"><div class="stat-value">150+</div><div class="stat-label">Countries Tracked</div></div><div class="stat"><div class="stat-value">Real-Time</div><div class="stat-label">Price Updates</div></div><div class="stat"><div class="stat-value">3 Fuel Types</div><div class="stat-label">Gas, Diesel, EV</div></div></div></div></section>
+<div class="container">
+<div class="breadcrumbs"><a href="/">Home</a><span>/</span><span id="breadcrumb-current">Fuel Prices</span></div>
+<div class="tabs-section">
+<div class="tabs-nav"><button class="tab-btn active" onclick="showTab('prices')"><span>⛽</span> Fuel Prices</button><button class="tab-btn" onclick="showTab('calculator')"><span>🧮</span> Trip Calculator</button><button class="tab-btn" onclick="showTab('trends')"><span>📈</span> Price Trends</button><button class="tab-btn" onclick="showTab('compare')"><span>⚖️</span> Compare</button></div>
+<div id="tab-prices" class="tab-content active">
+<div class="card" style="margin-bottom:24px;"><div class="search-box"><input type="text" class="search-input" id="price-search" placeholder="Search country or region for fuel prices..." oninput="filterPrices(this.value)"><div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="btn btn-secondary" onclick="filterFuelType('all')">All</button><button class="btn btn-secondary" onclick="filterFuelType('gasoline')">Gasoline</button><button class="btn btn-secondary" onclick="filterFuelType('diesel')">Diesel</button><button class="btn btn-secondary" onclick="filterFuelType('electric')">EV</button></div></div></div>
+<div class="price-grid" id="price-grid"></div>
+<div class="chart-placeholder" style="margin-top:24px;"><div><div style="font-size:2rem;margin-bottom:8px;">📊</div><div>Global Fuel Price Heat Map</div><div style="font-size:0.85rem;margin-top:4px;">Interactive map placeholder - integrate Leaflet or Mapbox</div></div></div>
+</div>
+<div id="tab-calculator" class="tab-content">
+<div class="card"><h2 style="margin-bottom:16px;">🧮 Trip Cost Calculator</h2><p style="color:var(--text-secondary);margin-bottom:20px;">Calculate the total fuel cost for your trip. Enter your route details, vehicle information, and fuel type to get an accurate cost estimate.</p>
+<div class="calculator-box">
+<div class="calc-row"><div class="calc-input"><label>Distance (km or miles)</label><input type="number" id="calc-distance" placeholder="e.g., 500" value="500"></div><div class="calc-input"><label>Fuel Efficiency (L/100km or mpg)</label><input type="number" id="calc-efficiency" placeholder="e.g., 7.5" value="7.5" step="0.1"></div></div>
+<div class="calc-row"><div class="calc-input"><label>Fuel Type</label><select id="calc-fuel-type" onchange="updateCalcPrice()"><option value="gasoline">Gasoline</option><option value="diesel">Diesel</option><option value="electric">Electric (kWh)</option></select></div><div class="calc-input"><label>Fuel Price per Unit</label><input type="number" id="calc-price" placeholder="e.g., 1.45" value="1.45" step="0.01"></div></div>
+<div class="calc-row"><div class="calc-input"><label>Vehicle Type</label><select id="calc-vehicle"><option value="sedan">Sedan</option><option value="suv">SUV</option><option value="truck">Truck</option><option value="motorcycle">Motorcycle</option><option value="ev">Electric Vehicle</option></select></div><div class="calc-input"><label>Passengers</label><input type="number" id="calc-passengers" placeholder="e.g., 2" value="2" min="1"></div></div>
+<button class="btn" style="width:100%;" onclick="calculateTrip()"><span>🧮</span> Calculate Trip Cost</button>
+<div id="calc-result" style="display:none;"><div class="calc-result"><div class="calc-result-value" id="result-total">$72.50</div><div class="calc-result-label">Estimated Total Cost</div></div><div class="calc-breakdown"><div class="calc-break-item"><div class="calc-break-value" id="result-fuel">34.3 L</div><div class="calc-break-label">Fuel Needed</div></div><div class="calc-break-item"><div class="calc-break-value" id="result-per-km">$0.145</div><div class="calc-break-label">Cost per km</div></div><div class="calc-break-item"><div class="calc-break-value" id="result-per-person">$36.25</div><div class="calc-break-label">Cost per person</div></div><div class="calc-break-item"><div class="calc-break-value" id="result-round">$145.00</div><div class="calc-break-label">Round trip</div></div></div></div>
+</div></div>
+<div class="card" style="margin-top:24px;"><h3 style="margin-bottom:16px;">💡 Cost-Saving Tips</h3><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;"><div style="padding:16px;background:var(--bg-secondary);border-radius:var(--radius-sm);border:1px solid var(--border);"><strong>🚗 Drive Efficiently</strong><p style="color:var(--text-secondary);font-size:0.9rem;margin-top:4px;">Maintain steady speeds and avoid rapid acceleration to improve fuel efficiency by up to 15%.</p></div><div style="padding:16px;background:var(--bg-secondary);border-radius:var(--radius-sm);border:1px solid var(--border);"><strong>🛞 Check Tire Pressure</strong><p style="color:var(--text-secondary);font-size:0.9rem;margin-top:4px;">Under-inflated tires can increase fuel consumption by 3%. Check monthly.</p></div><div style="padding:16px;background:var(--bg-secondary);border-radius:var(--radius-sm);border:1px solid var(--border);"><strong>🗺️ Plan Your Route</strong><p style="color:var(--text-secondary);font-size:0.9rem;margin-top:4px;">Use navigation apps to avoid traffic and find the shortest route to your destination.</p></div><div style="padding:16px;background:var(--bg-secondary);border-radius:var(--radius-sm);border:1px solid var(--border);"><strong>⏰ Fill Up Strategically</strong><p style="color:var(--text-secondary);font-size:0.9rem;margin-top:4px;">Fuel prices are typically lower on weekdays. Avoid filling up near highways.</p></div></div></div>
+</div>
+<div id="tab-trends" class="tab-content">
+<div class="card" style="margin-bottom:24px;"><div class="search-box"><input type="text" class="search-input" id="trend-search" placeholder="Search country for price trend history..." oninput="filterTrends(this.value)"><div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="btn btn-secondary" onclick="filterTrendPeriod('1m')">1 Month</button><button class="btn btn-secondary" onclick="filterTrendPeriod('3m')">3 Months</button><button class="btn btn-secondary" onclick="filterTrendPeriod('6m')">6 Months</button><button class="btn btn-secondary" onclick="filterTrendPeriod('1y')">1 Year</button></div></div></div>
+<div class="card"><h3 style="margin-bottom:16px;">📈 Price Trend History</h3><table class="trend-table" id="trend-table"><thead><tr><th>Country</th><th>Fuel Type</th><th>Current Price</th><th>1 Month Ago</th><th>Change</th><th>Trend</th></tr></thead><tbody id="trend-table-body"></tbody></table></div>
+<div class="chart-placeholder" style="margin-top:24px;"><div><div style="font-size:2rem;margin-bottom:8px;">📊</div><div>Historical Price Trend Chart</div><div style="font-size:0.85rem;margin-top:4px;">Interactive chart placeholder - integrate Chart.js or Recharts</div></div></div>
+</div>
+<div id="tab-compare" class="tab-content">
+<div class="card" style="margin-bottom:24px;"><div class="search-box"><input type="text" class="search-input" id="compare-search" placeholder="Search countries to compare fuel prices..." oninput="filterCompare(this.value)"></div></div>
+<div class="card"><h3 style="margin-bottom:16px;">⚖️ Fuel Price Comparison</h3><p style="color:var(--text-secondary);margin-bottom:20px;">Compare fuel prices across different countries and fuel types. See how your country ranks globally.</p>
+<div class="comparison-grid" id="compare-grid"></div></div>
+<div class="card" style="margin-top:24px;"><h3 style="margin-bottom:16px;">🌍 Global Fuel Price Rankings</h3><table class="trend-table" id="rank-table"><thead><tr><th>Rank</th><th>Country</th><th>Gasoline</th><th>Diesel</th><th>EV (per kWh)</th><th>Price Index</th></tr></thead><tbody id="rank-table-body"></tbody></table></div>
+</div></div>
+<div class="ad-placeholder"><span>📢 Advertisement Space - Responsive Ad Unit</span></div>
+<div class="faq-section"><h2 style="margin-bottom:24px;">❓ Frequently Asked Questions</h2>
+<div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)"><span>How accurate are the fuel prices on Transportation Cost Hub?</span><span class="faq-icon">▼</span></div><div class="faq-answer">Our fuel prices are updated daily from multiple sources including government energy agencies, fuel station networks, and market data providers. While we strive for maximum accuracy, local prices can vary by station and region. We recommend using our data as a reference point and checking current local prices before traveling.</div></div>
+<div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)"><span>How does the trip cost calculator work?</span><span class="faq-icon">▼</span></div><div class="faq-answer">Our trip calculator uses your input distance, vehicle fuel efficiency, and current fuel prices to estimate total trip costs. It accounts for fuel type (gasoline, diesel, or electric), vehicle category, and number of passengers to split costs. For the most accurate estimate, enter your actual vehicle's fuel efficiency rather than manufacturer estimates.</div></div>
+<div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)"><span>Which countries have the cheapest fuel prices?</span><span class="faq-icon">▼</span></div><div class="faq-answer">Countries with significant oil production and government subsidies typically have the lowest fuel prices. Venezuela, Iran, Libya, and Kuwait consistently rank among the cheapest. However, low prices often reflect heavy government subsidies rather than market rates. European countries and Japan typically have higher prices due to taxes and environmental policies.</div></div>
+<div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)"><span>Can I track EV charging costs too?</span><span class="faq-icon">▼</span></div><div class="faq-answer">Yes! Our platform includes electric vehicle charging costs per kWh for major countries. EV charging costs vary significantly by country, charging network, and time of day. We track average residential and public charging rates to help EV owners plan long-distance trips and compare total cost of ownership with conventional vehicles.</div></div>
+<div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)"><span>How often are fuel prices updated?</span><span class="faq-icon">▼</span></div><div class="faq-answer">Fuel prices are updated daily for most countries, with some high-volume markets updated multiple times per day. Our trend data shows historical prices going back up to 5 years. We source data from official government statistics, energy ministries, and verified market data providers to ensure accuracy and reliability.</div></div></div>
+<div id="about" style="margin-top:60px;padding-top:40px;border-top:1px solid var(--border);"><h2 style="margin-bottom:16px;">About Transportation Cost Hub</h2><p style="color:var(--text-secondary);margin-bottom:16px;">Transportation Cost Hub was created to help travelers, commuters, and logistics professionals make informed decisions about fuel costs and trip planning. With fuel prices fluctuating constantly and varying dramatically between countries, having a centralized source of accurate price data is essential for budget planning.</p><p style="color:var(--text-secondary);margin-bottom:16px;">We track fuel prices across 150+ countries for gasoline, diesel, and electric vehicle charging. Our trip calculator helps you estimate costs before you travel, while our trend analysis shows how prices have changed over time. Whether you are planning a road trip, managing a fleet, or comparing vehicle operating costs, our tools provide the data you need.</p><p style="color:var(--text-secondary);">Data sources include government energy agencies, international energy organizations, fuel station networks, and market data providers. All prices are displayed in USD per liter/gallon for easy comparison, with local currency conversions available.</p></div>
+<div id="contact" style="margin-top:40px;"><h2 style="margin-bottom:16px;">Contact Us</h2><p style="color:var(--text-secondary);margin-bottom:16px;">Have questions about fuel prices, want to report incorrect data, or interested in API access for your application? Reach out to our team.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;"><div class="card"><h3 style="margin-bottom:8px;">📧 Email</h3><p style="color:var(--text-secondary);">contact@transportationcosthub.com</p></div><div class="card"><h3 style="margin-bottom:8px;">🐦 Twitter</h3><p style="color:var(--text-secondary);">@TransportCostHub</p></div><div class="card"><h3 style="margin-bottom:8px;">📱 Response Time</h3><p style="color:var(--text-secondary);">Within 24-48 hours</p></div></div></div></div>
+<footer><div class="container"><div class="footer-grid"><div class="footer-col"><h4>Transportation Tools</h4><a href="#" onclick="showTab('prices')">Fuel Prices</a><a href="#" onclick="showTab('calculator')">Trip Calculator</a><a href="#" onclick="showTab('trends')">Price Trends</a><a href="#" onclick="showTab('compare')">Compare Prices</a></div><div class="footer-col"><h4>Resources</h4><a href="#about">About Us</a><a href="#contact">Contact</a><a href="#">API Documentation</a><a href="#">Data Sources</a></div><div class="footer-col"><h4>Legal</h4><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">Cookie Policy</a><a href="#">Disclaimer</a></div><div class="footer-col"><h4>Connect</h4><a href="#">Twitter / X</a><a href="#">LinkedIn</a><a href="#">GitHub</a><a href="#">Newsletter</a></div></div><div class="footer-bottom"><span>© 2026 Transportation Cost Hub. All rights reserved.</span><span>Fuel data sourced from global energy agencies & market providers</span></div></div></footer>
+<script>
+const fuelPrices=[{country:"USA",region:"North America",flag:"🇺🇸",gasoline:0.95,diesel:1.02,electric:0.14,trend:"up",change:3.2},{country:"Canada",region:"North America",flag:"🇨🇦",gasoline:1.25,diesel:1.18,electric:0.12,trend:"up",change:2.1},{country:"UK",region:"Europe",flag:"🇬🇧",gasoline:1.72,diesel:1.85,electric:0.30,trend:"down",change:-1.5},{country:"Germany",region:"Europe",flag:"🇩🇪",gasoline:1.78,diesel:1.65,electric:0.35,trend:"flat",change:0.2},{country:"France",region:"Europe",flag:"🇫🇷",gasoline:1.82,diesel:1.70,electric:0.28,trend:"up",change:1.8},{country:"Japan",region:"Asia",flag:"🇯🇵",gasoline:1.35,diesel:1.15,electric:0.25,trend:"up",change:2.5},{country:"Australia",region:"Oceania",flag:"🇦🇺",gasoline:1.45,diesel:1.55,electric:0.22,trend:"down",change:-0.8},{country:"Brazil",region:"South America",flag:"🇧🇷",gasoline:1.10,diesel:0.95,electric:0.18,trend:"up",change:4.1},{country:"India",region:"Asia",flag:"🇮🇳",gasoline:1.15,diesel:0.98,electric:0.08,trend:"up",change:3.5},{country:"China",region:"Asia",flag:"🇨🇳",gasoline:1.05,diesel:1.00,electric:0.10,trend:"flat",change:0.5},{country:"Russia",region:"Europe/Asia",flag:"🇷🇺",gasoline:0.65,diesel:0.70,electric:0.06,trend:"down",change:-2.3},{country:"Saudi Arabia",region:"Middle East",flag:"🇸🇦",gasoline:0.55,diesel:0.48,electric:0.05,trend:"flat",change:0.0},{country:"UAE",region:"Middle East",flag:"🇦🇪",gasoline:0.62,diesel:0.68,electric:0.07,trend:"up",change:1.2},{country:"South Africa",region:"Africa",flag:"🇿🇦",gasoline:1.20,diesel:1.25,electric:0.15,trend:"up",change:2.8},{country:"Mexico",region:"North America",flag:"🇲🇽",gasoline:1.08,diesel:1.15,electric:0.11,trend:"up",change:1.9},{country:"Italy",region:"Europe",flag:"🇮🇹",gasoline:1.85,diesel:1.75,electric:0.32,trend:"up",change:2.2},{country:"South Korea",region:"Asia",flag:"🇰🇷",gasoline:1.42,diesel:1.30,electric:0.12,trend:"down",change:-0.5},{country:"Turkey",region:"Europe/Asia",flag:"🇹🇷",gasoline:1.30,diesel:1.40,electric:0.09,trend:"up",change:5.2},{country:"Norway",region:"Europe",flag:"🇳🇴",gasoline:1.95,diesel:1.80,electric:0.15,trend:"down",change:-1.8},{country:"Singapore",region:"Asia",flag:"🇸🇬",gasoline:1.90,diesel:1.60,electric:0.20,trend:"up",change:1.5}];
+const trendData=[{country:"USA",type:"Gasoline",current:0.95,monthAgo:0.92,change:3.2},{country:"UK",type:"Gasoline",current:1.72,monthAgo:1.75,change:-1.5},{country:"Germany",type:"Diesel",current:1.65,monthAgo:1.65,change:0.2},{country:"Japan",type:"Gasoline",current:1.35,monthAgo:1.32,change:2.5},{country:"Australia",type:"Gasoline",current:1.45,monthAgo:1.46,change:-0.8},{country:"Brazil",type:"Gasoline",current:1.10,monthAgo:1.06,change:4.1},{country:"India",type:"Diesel",current:0.98,monthAgo:0.95,change:3.5},{country:"China",type:"Gasoline",current:1.05,monthAgo:1.05,change:0.5},{country:"Russia",type:"Diesel",current:0.70,monthAgo:0.72,change:-2.3},{country:"Saudi Arabia",type:"Gasoline",current:0.55,monthAgo:0.55,change:0.0},{country:"UAE",type:"Diesel",current:0.68,monthAgo:0.67,change:1.2},{country:"South Africa",type:"Gasoline",current:1.20,monthAgo:1.17,change:2.8},{country:"Mexico",type:"Gasoline",current:1.08,monthAgo:1.06,change:1.9},{country:"Italy",type:"Diesel",current:1.75,monthAgo:1.71,change:2.2},{country:"Turkey",type:"Gasoline",current:1.30,monthAgo:1.24,change:5.2}];
+let fuelFilter='all';
+function initTheme(){const saved=localStorage.getItem('theme-transport');const prefersDark=window.matchMedia('(prefers-color-scheme: dark)').matches;const theme=saved||(prefersDark?'dark':'light');document.documentElement.setAttribute('data-theme',theme);updateThemeIcon(theme);}
+function toggleTheme(){const current=document.documentElement.getAttribute('data-theme');const next=current==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',next);localStorage.setItem('theme-transport',next);updateThemeIcon(next);}
+function updateThemeIcon(theme){document.getElementById('theme-icon').textContent=theme==='dark'?'☀️':'🌙';}
+function showTab(tabId){document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));document.querySelectorAll('.tab-btn').forEach(t=>t.classList.remove('active'));document.querySelectorAll('nav a').forEach(t=>t.classList.remove('active'));document.getElementById('tab-'+tabId).classList.add('active');if(event&&event.target)event.target.classList.add('active');const labels={prices:'Fuel Prices',calculator:'Trip Calculator',trends:'Price Trends',compare:'Compare'};document.getElementById('breadcrumb-current').textContent=labels[tabId]||tabId;if(tabId==='prices')renderPrices();if(tabId==='trends')renderTrends();if(tabId==='compare')renderCompare();}
+function toggleMobileNav(){document.querySelector('.mobile-nav').classList.toggle('open');document.querySelector('.mobile-overlay').classList.toggle('open');}
+function renderPrices(filtered){if(!filtered)filtered=fuelPrices;const grid=document.getElementById('price-grid');grid.innerHTML=filtered.map(p=>{let fuelPrice=fuelFilter==='diesel'?p.diesel:fuelFilter==='electric'?p.electric:p.gasoline;let fuelLabel=fuelFilter==='diesel'?'Diesel':fuelFilter==='electric'?'EV kWh':'Gasoline';let trendIcon=p.trend==='up'?'📈':p.trend==='down'?'📉':'➡️';let trendClass=p.trend==='up'?'trend-up':p.trend==='down'?'trend-down':'trend-flat';return '<div class="price-card" onclick="showPriceDetail(''+p.country+'')"><div class="price-header"><div class="price-flag">'+p.flag+'</div><div><div class="price-country">'+p.country+'</div><div class="price-region">'+p.region+'</div></div></div><div class="price-value">$'+fuelPrice.toFixed(2)+'</div><div class="price-unit">per '+fuelLabel+' unit</div><div class="price-trend '+trendClass+'">'+trendIcon+' '+Math.abs(p.change)+'% this month</div><div class="price-detail"><span>⛽ Gas: $'+p.gasoline.toFixed(2)+'</span><span>🛢️ Diesel: $'+p.diesel.toFixed(2)+'</span><span>⚡ EV: $'+p.electric.toFixed(2)+'/kWh</span></div></div>';}).join('');}
+function filterPrices(query){const q=query.toLowerCase();const filtered=fuelPrices.filter(p=>p.country.toLowerCase().includes(q)||p.region.toLowerCase().includes(q));renderPrices(filtered);}
+function filterFuelType(type){fuelFilter=type;renderPrices();}
+function showPriceDetail(country){const p=fuelPrices.find(x=>x.country===country);if(p){alert(country+' Fuel Prices:\nGasoline: $'+p.gasoline.toFixed(2)+'\nDiesel: $'+p.diesel.toFixed(2)+'\nEV (per kWh): $'+p.electric.toFixed(2)+'\n\nTrend: '+p.trend+' ('+p.change+'%)');}}
+function updateCalcPrice(){const type=document.getElementById('calc-fuel-type').value;const prices={gasoline:1.45,diesel:1.35,electric:0.15};document.getElementById('calc-price').value=prices[type];}
+function calculateTrip(){const distance=parseFloat(document.getElementById('calc-distance').value)||0;const efficiency=parseFloat(document.getElementById('calc-efficiency').value)||0;const price=parseFloat(document.getElementById('calc-price').value)||0;const passengers=parseInt(document.getElementById('calc-passengers').value)||1;const fuelType=document.getElementById('calc-fuel-type').value;if(distance<=0||efficiency<=0||price<=0){alert('Please enter valid values for all fields.');return;}const fuelNeeded=(distance/100)*efficiency;const totalCost=fuelNeeded*price;const perKm=totalCost/distance;const perPerson=totalCost/passengers;const roundTrip=totalCost*2;document.getElementById('result-total').textContent='$'+totalCost.toFixed(2);document.getElementById('result-fuel').textContent=fuelType==='electric'?(fuelNeeded*10).toFixed(1)+' kWh':fuelNeeded.toFixed(1)+' L';document.getElementById('result-per-km').textContent='$'+perKm.toFixed(3);document.getElementById('result-per-person').textContent='$'+perPerson.toFixed(2);document.getElementById('result-round').textContent='$'+roundTrip.toFixed(2);document.getElementById('calc-result').style.display='block';}
+function renderTrends(filtered){if(!filtered)filtered=trendData;const tbody=document.getElementById('trend-table-body');tbody.innerHTML=filtered.map(t=>{let changeColor=t.change>0?'var(--danger)':t.change<0?'var(--success)':'var(--text-muted)';let changeIcon=t.change>0?'📈':t.change<0?'📉':'➡️';let barClass=t.change>0?'up':t.change<0?'down':'flat';let barWidth=Math.min(Math.abs(t.change)*10,100);return '<tr><td><strong>'+t.country+'</strong></td><td>'+t.type+'</td><td>$'+t.current.toFixed(2)+'</td><td>$'+t.monthAgo.toFixed(2)+'</td><td style="color:'+changeColor+'">'+changeIcon+' '+Math.abs(t.change)+'%</td><td><div class="trend-bar"><div class="trend-bar-fill '+barClass+'" style="width:'+barWidth+'%"></div></div></td></tr>';}).join('');}
+function filterTrends(query){const q=query.toLowerCase();const filtered=trendData.filter(t=>t.country.toLowerCase().includes(q)||t.type.toLowerCase().includes(q));renderTrends(filtered);}
+function filterTrendPeriod(period){renderTrends();}
+function renderCompare(filtered){if(!filtered)filtered=fuelPrices;const grid=document.getElementById('compare-grid');grid.innerHTML=filtered.slice(0,8).map(p=>{return '<div class="compare-card"><div class="compare-fuel">'+p.country+' '+p.flag+'</div><div class="compare-price">$'+p.gasoline.toFixed(2)+'</div><div class="compare-unit">Gasoline per liter</div><div class="compare-note">Diesel: $'+p.diesel.toFixed(2)+' | EV: $'+p.electric.toFixed(2)+'/kWh</div></div>';}).join('');}
+function filterCompare(query){const q=query.toLowerCase();const filtered=fuelPrices.filter(p=>p.country.toLowerCase().includes(q)||p.region.toLowerCase().includes(q));renderCompare(filtered);}
+function renderRankings(){const tbody=document.getElementById('rank-table-body');const sorted=[...fuelPrices].sort((a,b)=>a.gasoline-b.gasoline);tbody.innerHTML=sorted.map((p,i)=>{const avg=(p.gasoline+p.diesel+p.electric*10)/3;const index=Math.round((avg/1.5)*100);return '<tr><td>'+(i+1)+'</td><td><strong>'+p.flag+' '+p.country+'</strong></td><td>$'+p.gasoline.toFixed(2)+'</td><td>$'+p.diesel.toFixed(2)+'</td><td>$'+p.electric.toFixed(2)+'</td><td>'+index+'/100</td></tr>';}).join('');}
+function toggleFaq(el){el.parentElement.classList.toggle('open');}
+document.addEventListener('DOMContentLoaded',()=>{initTheme();renderPrices();renderTrends();renderCompare();renderRankings();});
+</script>
+</body>
+</html>

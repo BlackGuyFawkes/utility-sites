@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#071b33"/>
+  <circle cx="1040" cy="80" r="310" fill="#0d3f63"/>
+  <circle cx="1080" cy="600" r="260" fill="#146e75" opacity=".45"/>
+  <path d="M110 180 250 110l140 70-140 70-140-70Z" fill="#72d6c9"/>
+  <path d="M160 225v85c0 45 180 45 180 0v-85l-90 45-90-45Z" fill="#fff"/>
+  <text x="110" y="410" fill="#fff" font-family="Arial, sans-serif" font-size="82" font-weight="700">CollegeValue Atlas</text>
+  <text x="110" y="485" fill="#c7e9e5" font-family="Arial, sans-serif" font-size="38">Compare cost, debt, completion and earnings.</text>
+  <text x="110" y="545" fill="#f7c86d" font-family="Arial, sans-serif" font-size="28">Data-informed college decisions</text>
+</svg>

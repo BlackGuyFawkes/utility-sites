@@ -1,0 +1,82 @@
+[
+  {
+    "name": "Severe Storm",
+    "slug": "severe-storm",
+    "description": "Thunderstorms, damaging wind, hail and related severe-weather declarations."
+  },
+  {
+    "name": "Flood",
+    "slug": "flood",
+    "description": "River, flash and coastal flooding declarations."
+  },
+  {
+    "name": "Hurricane",
+    "slug": "hurricane",
+    "description": "Tropical cyclone declarations classified as hurricanes."
+  },
+  {
+    "name": "Fire",
+    "slug": "fire",
+    "description": "Wildfire and other fire-related declarations."
+  },
+  {
+    "name": "Tornado",
+    "slug": "tornado",
+    "description": "Declarations centered on tornado damage."
+  },
+  {
+    "name": "Snowstorm",
+    "slug": "snowstorm",
+    "description": "Heavy snow and blizzard declarations."
+  },
+  {
+    "name": "Severe Ice Storm",
+    "slug": "severe-ice-storm",
+    "description": "Ice accumulation and winter storm declarations."
+  },
+  {
+    "name": "Coastal Storm",
+    "slug": "coastal-storm",
+    "description": "Coastal storm and surge-related declarations."
+  },
+  {
+    "name": "Earthquake",
+    "slug": "earthquake",
+    "description": "Earthquake declarations and affected areas."
+  },
+  {
+    "name": "Drought",
+    "slug": "drought",
+    "description": "Drought-related federal declarations."
+  },
+  {
+    "name": "Freezing",
+    "slug": "freezing",
+    "description": "Freeze events and extreme cold declarations."
+  },
+  {
+    "name": "Typhoon",
+    "slug": "typhoon",
+    "description": "Typhoon declarations affecting U.S. territories and states."
+  },
+  {
+    "name": "Volcano",
+    "slug": "volcano",
+    "description": "Volcanic activity declarations."
+  },
+  {
+    "name": "Landslide",
+    "slug": "landslide",
+    "description": "Landslide declarations and designated areas."
+  },
+  {
+    "name": "Tropical Storm",
+    "slug": "tropical-storm",
+    "description": "Tropical storm declarations."
+  },
+  {
+    "name": "Biological",
+    "slug": "biological",
+    "description": "Biological incident declarations, including public-health emergencies where classified this way."
+  }
+]

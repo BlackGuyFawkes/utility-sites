@@ -1,0 +1,2 @@
+import { Link } from 'react-router-dom';
+export default function ContextNotice(){return <aside className="context-notice"><strong>Complaint totals are not company ratings.</strong><p>Large companies may have more complaints because they serve more customers. CFPB data is not a representative statistical sample, and complaint narratives are not verified findings.</p><Link to="/methodology">How to interpret the data</Link></aside>}

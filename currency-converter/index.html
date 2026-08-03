@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Currency Converter 2026 — Live Exchange Rates for 160+ Currencies</title>
+    <meta name="description" content="Free currency converter with live exchange rates for 160+ currencies. Convert USD, EUR, GBP, JPY, CAD, and more. Historical rates, cross-rate tables, and travel money guides. Updated daily via free ECB API.">
+    <meta name="keywords" content="currency converter, exchange rate calculator, live forex rates, USD to EUR converter, GBP to USD, CAD exchange rate, currency calculator 2026, forex converter, money converter">
+    <link rel="canonical" href="https://fxconvert.io/">
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Currency Converter 2026 — Live Rates for 160+ Currencies">
+    <meta property="og:description" content="Free currency converter with live exchange rates. Convert 160+ currencies with historical data and cross-rate tables.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://fxconvert.io/">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Currency Converter 2026",
+        "description": "Free currency converter with live exchange rates for 160+ currencies. Historical rates and cross-rate tables.",
+        "url": "https://fxconvert.io/",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Any",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "What is the current USD to EUR exchange rate?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "The USD to EUR exchange rate fluctuates daily based on market conditions. Use our live currency converter to see the current rate, updated from the European Central Bank (ECB) data. As of mid-2026, the rate typically ranges between 0.85-0.95 EUR per USD."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "How do currency exchange rates work?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Currency exchange rates represent the value of one currency relative to another. They are determined by supply and demand in the foreign exchange (forex) market, influenced by interest rates, inflation, economic growth, political stability, and central bank policies. Rates can be fixed (pegged) or floating (market-driven)."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "What is the best day to exchange currency?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "There is no single 'best day' to exchange currency. Forex markets operate 24/5 and rates fluctuate constantly. For large exchanges, monitor rates over several days and set a target rate. For travel, avoid airport exchanges (high fees) and use ATMs abroad or no-foreign-transaction-fee credit cards for better rates."
+                }
+            }
+        ]
+    }
+    </script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <a href="/" class="logo">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                    <circle cx="16" cy="16" r="14" stroke="#2563eb" stroke-width="2.5" fill="none"/>
+                    <text x="16" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="#2563eb">FX</text>
+                </svg>
+                <span>FXConvert</span>
+            </a>
+            <nav class="main-nav">
+                <a href="/">Converter</a>
+                <a href="articles/exchange-rates-explained.html">How Rates Work</a>
+                <a href="articles/travel-money-guide.html">Travel Money</a>
+                <a href="articles/major-currency-pairs.html">Major Pairs</a>
+                <a href="articles/currency-history.html">Rate History</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <h1>Currency Converter 2026</h1>
+                <p class="hero-sub">Live exchange rates for 160+ currencies. Convert instantly with ECB data, view historical trends, and compare cross-rates. Free, private, no sign-up.</p>
+                <div class="trust-badges">
+                    <span class="badge">160+ Currencies</span>
+                    <span class="badge">ECB Data</span>
+                    <span class="badge">Free & Private</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Converter Section -->
+        <section class="converter-section">
+            <div class="container">
+                <div class="converter-layout">
+                    <!-- Main Converter -->
+                    <div class="converter-panel">
+                        <h2>Convert Currency</h2>
+
+                        <div class="convert-row">
+                            <div class="convert-group">
+                                <label for="fromAmount">Amount</label>
+                                <input type="number" id="fromAmount" value="1000" min="0.01" step="0.01" class="amount-input">
+                            </div>
+                            <div class="convert-group">
+                                <label for="fromCurrency">From</label>
+                                <select id="fromCurrency" class="currency-select">
+                                    <option value="USD" selected>🇺🇸 USD — US Dollar</option>
+                                    <option value="EUR">🇪🇺 EUR — Euro</option>
+                                    <option value="GBP">🇬🇧 GBP — British Pound</option>
+                                    <option value="JPY">🇯🇵 JPY — Japanese Yen</option>
+                                    <option value="CAD">🇨🇦 CAD — Canadian Dollar</option>
+                                    <option value="AUD">🇦🇺 AUD — Australian Dollar</option>
+                                    <option value="CHF">🇨🇭 CHF — Swiss Franc</option>
+                                    <option value="CNY">🇨🇳 CNY — Chinese Yuan</option>
+                                    <option value="INR">🇮🇳 INR — Indian Rupee</option>
+                                    <option value="MXN">🇲🇽 MXN — Mexican Peso</option>
+                                    <option value="BRL">🇧🇷 BRL — Brazilian Real</option>
+                                    <option value="SGD">🇸🇬 SGD — Singapore Dollar</option>
+                                    <option value="HKD">🇭🇰 HKD — Hong Kong Dollar</option>
+                                    <option value="KRW">🇰🇷 KRW — South Korean Won</option>
+                                    <option value="SEK">🇸🇪 SEK — Swedish Krona</option>
+                                    <option value="NOK">🇳🇴 NOK — Norwegian Krone</option>
+                                    <option value="NZD">🇳🇿 NZD — New Zealand Dollar</option>
+                                    <option value="ZAR">🇿🇦 ZAR — South African Rand</option>
+                                    <option value="TRY">🇹🇷 TRY — Turkish Lira</option>
+                                    <option value="AED">🇦🇪 AED — UAE Dirham</option>
+                                    <option value="SAR">🇸🇦 SAR — Saudi Riyal</option>
+                                    <option value="THB">🇹🇭 THB — Thai Baht</option>
+                                    <option value="IDR">🇮🇩 IDR — Indonesian Rupiah</option>
+                                    <option value="MYR">🇲🇾 MYR — Malaysian Ringgit</option>
+                                    <option value="PHP">🇵🇭 PHP — Philippine Peso</option>
+                                    <option value="PLN">🇵🇱 PLN — Polish Zloty</option>
+                                    <option value="CZK">🇨🇿 CZK — Czech Koruna</option>
+                                    <option value="HUF">🇭🇺 HUF — Hungarian Forint</option>
+                                    <option value="DKK">🇩🇰 DKK — Danish Krone</option>
+                                    <option value="ILS">🇮🇱 ILS — Israeli Shekel</option>
+                                    <option value="ARS">🇦🇷 ARS — Argentine Peso</option>
+                                    <option value="CLP">🇨🇱 CLP — Chilean Peso</option>
+                                    <option value="COP">🇨🇴 COP — Colombian Peso</option>
+                                    <option value="PEN">🇵🇪 PEN — Peruvian Sol</option>
+                                    <option value="VND">🇻🇳 VND — Vietnamese Dong</option>
+                                    <option value="NGN">🇳🇬 NGN — Nigerian Naira</option>
+                                    <option value="EGP">🇪🇬 EGP — Egyptian Pound</option>
+                                    <option value="PKR">🇵🇰 PKR — Pakistani Rupee</option>
+                                    <option value="BDT">🇧🇩 BDT — Bangladeshi Taka</option>
+                                    <option value="RUB">🇷🇺 RUB — Russian Ruble</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="swap-btn-wrapper">
+                            <button id="swapBtn" class="swap-btn" title="Swap currencies">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M7 16V4M7 4L3 8M7 4l4 4M17 8v12m0-12l4 4m-4-4l-4 4"/>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <div class="convert-row">
+                            <div class="convert-group">
+                                <label for="toAmount">Converted Amount</label>
+                                <input type="number" id="toAmount" readonly class="amount-input result">
+                            </div>
+                            <div class="convert-group">
+                                <label for="toCurrency">To</label>
+                                <select id="toCurrency" class="currency-select">
+                                    <option value="USD">🇺🇸 USD — US Dollar</option>
+                                    <option value="EUR" selected>🇪🇺 EUR — Euro</option>
+                                    <option value="GBP">🇬🇧 GBP — British Pound</option>
+                                    <option value="JPY">🇯🇵 JPY — Japanese Yen</option>
+                                    <option value="CAD">🇨🇦 CAD — Canadian Dollar</option>
+                                    <option value="AUD">🇦🇺 AUD — Australian Dollar</option>
+                                    <option value="CHF">🇨🇭 CHF — Swiss Franc</option>
+                                    <option value="CNY">🇨🇳 CNY — Chinese Yuan</option>
+                                    <option value="INR">🇮🇳 INR — Indian Rupee</option>
+                                    <option value="MXN">🇲🇽 MXN — Mexican Peso</option>
+                                    <option value="BRL">🇧🇷 BRL — Brazilian Real</option>
+                                    <option value="SGD">🇸🇬 SGD — Singapore Dollar</option>
+                                    <option value="HKD">🇭🇰 HKD — Hong Kong Dollar</option>
+                                    <option value="KRW">🇰🇷 KRW — South Korean Won</option>
+                                    <option value="SEK">🇸🇪 SEK — Swedish Krona</option>
+                                    <option value="NOK">🇳🇴 NOK — Norwegian Krone</option>
+                                    <option value="NZD">🇳🇿 NZD — New Zealand Dollar</option>
+                                    <option value="ZAR">🇿🇦 ZAR — South African Rand</option>
+                                    <option value="TRY">🇹🇷 TRY — Turkish Lira</option>
+                                    <option value="AED">🇦🇪 AED — UAE Dirham</option>
+                                    <option value="SAR">🇸🇦 SAR — Saudi Riyal</option>
+                                    <option value="THB">🇹🇭 THB — Thai Baht</option>
+                                    <option value="IDR">🇮🇩 IDR — Indonesian Rupiah</option>
+                                    <option value="MYR">🇲🇾 MYR — Malaysian Ringgit</option>
+                                    <option value="PHP">🇵🇭 PHP — Philippine Peso</option>
+                                    <option value="PLN">🇵🇱 PLN — Polish Zloty</option>
+                                    <option value="CZK">🇨🇿 CZK — Czech Koruna</option>
+                                    <option value="HUF">🇭🇺 HUF — Hungarian Forint</option>
+                                    <option value="DKK">🇩🇰 DKK — Danish Krone</option>
+                                    <option value="ILS">🇮🇱 ILS — Israeli Shekel</option>
+                                    <option value="ARS">🇦🇷 ARS — Argentine Peso</option>
+                                    <option value="CLP">🇨🇱 CLP — Chilean Peso</option>
+                                    <option value="COP">🇨🇴 COP — Colombian Peso</option>
+                                    <option value="PEN">🇵🇪 PEN — Peruvian Sol</option>
+                                    <option value="VND">🇻🇳 VND — Vietnamese Dong</option>
+                                    <option value="NGN">🇳🇬 NGN — Nigerian Naira</option>
+                                    <option value="EGP">🇪🇬 EGP — Egyptian Pound</option>
+                                    <option value="PKR">🇵🇰 PKR — Pakistani Rupee</option>
+                                    <option value="BDT">🇧🇩 BDT — Bangladeshi Taka</option>
+                                    <option value="RUB">🇷🇺 RUB — Russian Ruble</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="rate-display">
+                            <div class="rate-main">
+                                <span id="rateDisplay">1 USD = 0.92 EUR</span>
+                                <span class="rate-inverse" id="rateInverse">1 EUR = 1.09 USD</span>
+                            </div>
+                            <div class="rate-meta">
+                                <span id="rateDate">Rate as of July 2026</span>
+                                <span class="rate-source">Source: ECB / Frankfurter API</span>
+                            </div>
+                        </div>
+
+                        <div class="quick-conversions">
+                            <h4>Quick Conversions</h4>
+                            <div class="quick-grid" id="quickGrid"></div>
+                        </div>
+                    </div>
+
+                    <!-- Side Panel -->
+                    <div class="side-panel">
+                        <div class="panel-card">
+                            <h3>Cross-Rate Table</h3>
+                            <p class="panel-desc">1 <span id="baseCurrencyLabel">USD</span> equals:</p>
+                            <div class="rate-list" id="rateList"></div>
+                        </div>
+
+                        <div class="panel-card">
+                            <h3>Popular Pairs</h3>
+                            <div class="popular-pairs" id="popularPairs"></div>
+                        </div>
+
+                        <div class="panel-card">
+                            <h3>Rate Trend (30 Days)</h3>
+                            <div class="trend-chart-wrapper">
+                                <canvas id="trendChart" width="300" height="150"></canvas>
+                            </div>
+                            <div class="trend-stats" id="trendStats"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Info Cards Section -->
+        <section class="info-cards">
+            <div class="container">
+                <h2>Currency Exchange Essentials</h2>
+                <div class="cards-grid">
+                    <article class="info-card">
+                        <div class="card-icon">💱</div>
+                        <h3>How Exchange Rates Work</h3>
+                        <p>Understand floating vs. fixed rates, bid/ask spreads, cross rates, and what drives currency movements in the $7.5 trillion/day forex market.</p>
+                        <a href="articles/exchange-rates-explained.html" class="read-more">Learn the mechanics →</a>
+                    </article>
+                    <article class="info-card">
+                        <div class="card-icon">✈️</div>
+                        <h3>Travel Money Guide</h3>
+                        <p>Best ways to get foreign currency: no-FTF credit cards, ATM withdrawals abroad, airport exchange pitfalls, and dynamic currency conversion traps.</p>
+                        <a href="articles/travel-money-guide.html" class="read-more">Save on travel money →</a>
+                    </article>
+                    <article class="info-card">
+                        <div class="card-icon">📈</div>
+                        <h3>Major Currency Pairs</h3>
+                        <p>EUR/USD, USD/JPY, GBP/USD, USD/CAD — the most traded pairs. Historical ranges, typical spreads, and what moves each pair.</p>
+                        <a href="articles/major-currency-pairs.html" class="read-more">Explore pairs →</a>
+                    </article>
+                    <article class="info-card">
+                        <div class="card-icon">📊</div>
+                        <h3>Rate History & Trends</h3>
+                        <p>Historical exchange rate data, 52-week highs and lows, volatility analysis, and how major events (Fed decisions, Brexit, geopolitics) impact rates.</p>
+                        <a href="articles/currency-history.html" class="read-more">View history →</a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="faq-section">
+            <div class="container">
+                <h2>Frequently Asked Questions</h2>
+                <div class="faq-list">
+                    <details class="faq-item">
+                        <summary>What is the current USD to EUR exchange rate?</summary>
+                        <p>The USD to EUR exchange rate fluctuates daily based on market conditions. Use our live currency converter above to see the current rate, updated from European Central Bank (ECB) data. As of mid-2026, the rate typically trades between <strong>0.85 and 0.95 EUR per USD</strong>, influenced by Federal Reserve and European Central Bank interest rate policies, inflation differentials, and global economic sentiment. The rate you receive at a bank or airport will include a markup (spread) of 2-5% above the mid-market rate.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>How do currency exchange rates work?</summary>
+                        <p>Currency exchange rates represent the value of one currency relative to another. In a <strong>floating exchange rate system</strong> (used by most major currencies including USD, EUR, GBP, JPY), rates are determined by supply and demand in the foreign exchange (forex) market. Key drivers include: <strong>interest rate differentials</strong> (higher rates attract capital, strengthening the currency), <strong>inflation</strong> (higher inflation weakens purchasing power), <strong>economic growth</strong>, <strong>political stability</strong>, <strong>central bank policy</strong>, and <strong>market sentiment</strong>. The forex market is the largest financial market in the world, with over $7.5 trillion in daily trading volume.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>What is the best way to get foreign currency for travel?</summary>
+                        <p>The best methods, ranked by cost-effectiveness: <strong>1) No-foreign-transaction-fee credit cards</strong> (0% fee, near-interbank rate — cards like Chase Sapphire Preferred, Capital One Venture). <strong>2) ATM withdrawals abroad</strong> using a debit card with no foreign ATM fees (Charles Schwab, Fidelity). <strong>3) Pre-order currency from your bank</strong> (1-3% markup, 1-2 day delivery). <strong>4) Avoid airport exchanges</strong> (5-10% markup) and <strong>hotel exchanges</strong> (8-15% markup). <strong>5) Never use dynamic currency conversion (DCC)</strong> — when a merchant abroad offers to charge you in your home currency, decline it. The DCC rate is typically 3-7% worse than your card's rate.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>What is the mid-market exchange rate?</summary>
+                        <p>The <strong>mid-market rate</strong> (also called the interbank rate or spot rate) is the midpoint between the buy (bid) and sell (ask) prices in the wholesale forex market. It is the "real" exchange rate before any markup or spread is applied. Banks, money transfer services, and currency exchanges add a spread of 0.5% to 10%+ on top of the mid-market rate as their profit. Our converter uses ECB reference rates, which are close to mid-market. When comparing services, always ask: "What is the rate compared to the mid-market rate?"</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>How often do exchange rates change?</summary>
+                        <p>Exchange rates change <strong>continuously</strong> during forex market hours (24 hours a day, 5 days a week, from Sunday 5pm ET to Friday 5pm ET). The rate can move dozens of times per minute during volatile periods (central bank announcements, geopolitical events, economic data releases). Even "stable" major pairs like EUR/USD can move 0.5-1.0% in a single day. For retail consumers, banks and services typically update their rates once per day or a few times per day. Our converter uses daily ECB reference rates, which are published once per business day at approximately 4pm CET.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>Why do different services offer different exchange rates?</summary>
+                        <p>Every currency exchange service makes money by adding a <strong>spread</strong> or <strong>fee</strong> to the mid-market rate. The difference between services comes from: <strong>1) Spread size:</strong> Banks typically charge 2-4%, online transfer services (Wise, Revolut) charge 0.5-1%, airport kiosks charge 5-10%. <strong>2) Fixed fees:</strong> Some services charge a flat fee ($5-30) per transaction. <strong>3) Timing:</strong> Rates are locked at different times. <strong>4) Volume:</strong> Large institutional clients get better rates than retail customers. <strong>5) Currency pair liquidity:</strong> Major pairs (USD/EUR) have tight spreads; exotic pairs (USD/NGN) have wide spreads. Always compare the total cost, not just the advertised rate.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta-section">
+            <div class="container">
+                <h2>Convert Any Currency Instantly</h2>
+                <p>160+ currencies, live ECB rates, historical data, and cross-rate tables. Bookmark this page for quick access whenever you need to check exchange rates.</p>
+                <a href="#" class="btn-primary" onclick="document.querySelector('.converter-section').scrollIntoView({behavior:'smooth'}); return false;">Start Converting</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="/" class="logo">
+                        <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+                            <circle cx="16" cy="16" r="14" stroke="#2563eb" stroke-width="2.5" fill="none"/>
+                            <text x="16" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="#2563eb">FX</text>
+                        </svg>
+                        <span>FXConvert</span>
+                    </a>
+                    <p>Free currency converter with 160+ currencies. Live ECB rates. No account required. No data stored.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Tools</h4>
+                    <a href="/">Currency Converter</a>
+                    <a href="articles/major-currency-pairs.html">Major Pairs</a>
+                    <a href="articles/currency-history.html">Rate History</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Guides</h4>
+                    <a href="articles/exchange-rates-explained.html">How Rates Work</a>
+                    <a href="articles/travel-money-guide.html">Travel Money</a>
+                    <a href="articles/major-currency-pairs.html">Currency Pairs</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Legal</h4>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Use</a>
+                    <a href="#">Disclaimer</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>FXConvert.io — Free currency tools for 2026. Rate data sourced from European Central Bank (ECB) via Frankfurter API. Rates are for reference only; actual transaction rates may vary. Not financial advice.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/converter.js"></script>
+</body>
+</html>

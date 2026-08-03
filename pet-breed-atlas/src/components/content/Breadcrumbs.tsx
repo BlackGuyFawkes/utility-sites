@@ -1,0 +1,3 @@
+import { ChevronRight,Home } from 'lucide-react'
+import { Link } from 'react-router'
+export function Breadcrumbs({items}:{items:{label:string;href?:string}[]}){return <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-2 text-sm text-emerald-900/60 dark:text-emerald-100/60"><Link to="/" className="flex items-center gap-1 hover:text-emerald-600"><Home className="size-4"/>Home</Link>{items.map((item)=><span key={item.label} className="flex items-center gap-2"><ChevronRight className="size-4"/>{item.href?<Link className="hover:text-emerald-600" to={item.href}>{item.label}</Link>:<span className="text-emerald-950 dark:text-emerald-50">{item.label}</span>}</span>)}</nav>}

@@ -1,0 +1,25 @@
+{
+  "name": "complaintsignal",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node scripts/prerender.mjs",
+    "preview": "vite preview",
+    "pages:dev": "wrangler pages dev dist --compatibility-date=2026-08-01",
+    "deploy": "npm run build && wrangler pages deploy dist --project-name complaintsignal",
+    "generate:catalog": "node scripts/generate-catalog.mjs",
+    "check": "npm run build && node scripts/check-build.mjs"
+  },
+  "dependencies": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-router-dom": "6.28.2"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "4.3.4",
+    "vite": "6.0.7",
+    "wrangler": "3.109.2"
+  }
+}

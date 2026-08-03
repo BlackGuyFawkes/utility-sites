@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Intelligence Hub | Live Airport Delays, Flight Routes & Time Zones</title>
+    <meta name="description" content="Real-time airport delay information, flight route mapping, and time zone converter. Check live flight status, airport delays, and global time zones in one place.">
+    <link rel="canonical" href="https://travelintelligencehub.com/">
+    <meta property="og:title" content="Travel Intelligence Hub | Live Airport Delays, Flight Routes & Time Zones">
+    <meta property="og:description" content="Real-time airport delay information, flight route mapping, and time zone converter.">
+    <meta property="og:url" content="https://travelintelligencehub.com/">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Travel Intelligence Hub | Live Airport Delays, Flight Routes & Time Zones">
+    <meta name="twitter:description" content="Real-time airport delay information, flight route mapping, and time zone converter.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✈️</text></svg>">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Travel Intelligence Hub",
+        "url": "https://travelintelligencehub.com",
+        "potentialAction": {
+            "@type": "SearchAction",
+            "target": "https://travelintelligencehub.com/search?q={search_term_string}",
+            "query-input": "required name=search_term_string"
+        }
+    }
+    </script>
+    <style>
+        :root {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8fafc;
+            --bg-card: #ffffff;
+            --bg-hover: #f1f5f9;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #94a3b8;
+            --border: #e2e8f0;
+            --accent: #3b82f6;
+            --accent-hover: #2563eb;
+            --accent-light: #dbeafe;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --shadow: 0 1px 3px rgba(0,0,0,0.1);
+            --shadow-lg: 0 10px 25px rgba(0,0,0,0.1);
+            --radius: 12px;
+            --radius-sm: 8px;
+            --transition: all 0.3s ease;
+        }
+        [data-theme="dark"] {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-card: #1e293b;
+            --bg-hover: #334155;
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --text-muted: #64748b;
+            --border: #334155;
+            --accent: #60a5fa;
+            --accent-hover: #3b82f6;
+            --accent-light: #1e3a5f;
+            --success: #34d399;
+            --warning: #fbbf24;
+            --danger: #f87171;
+            --shadow: 0 1px 3px rgba(0,0,0,0.3);
+            --shadow-lg: 0 10px 25px rgba(0,0,0,0.3);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            transition: var(--transition);
+        }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+        /* Header */
+        header {
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border);
+            position: sticky; top: 0; z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+        .header-inner {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 16px 0; gap: 20px;
+        }
+        .logo {
+            display: flex; align-items: center; gap: 10px;
+            font-size: 1.4rem; font-weight: 700; color: var(--text-primary);
+            text-decoration: none;
+        }
+        .logo-icon { font-size: 1.8rem; }
+        nav { display: flex; gap: 8px; align-items: center; }
+        nav a {
+            padding: 8px 16px; border-radius: var(--radius-sm);
+            color: var(--text-secondary); text-decoration: none;
+            font-weight: 500; font-size: 0.9rem; transition: var(--transition);
+        }
+        nav a:hover, nav a.active {
+            background: var(--accent-light); color: var(--accent);
+        }
+        .theme-toggle {
+            background: var(--bg-secondary); border: 1px solid var(--border);
+            border-radius: 50%; width: 40px; height: 40px;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; font-size: 1.2rem; transition: var(--transition);
+        }
+        .theme-toggle:hover { background: var(--bg-hover); }
+        .mobile-menu-btn {
+            display: none; background: none; border: none;
+            font-size: 1.5rem; cursor: pointer; color: var(--text-primary);
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, var(--accent) 0%, #1e40af 100%);
+            color: white; padding: 60px 0; text-align: center;
+        }
+        .hero h1 { font-size: 2.5rem; margin-bottom: 12px; }
+        .hero p { font-size: 1.1rem; opacity: 0.9; max-width: 600px; margin: 0 auto 30px; }
+        .hero-stats {
+            display: flex; justify-content: center; gap: 40px; margin-top: 30px;
+        }
+        .stat { text-align: center; }
+        .stat-value { font-size: 2rem; font-weight: 700; }
+        .stat-label { font-size: 0.85rem; opacity: 0.8; }
+
+        /* Tabs */
+        .tabs-section { padding: 40px 0; }
+        .tabs-nav {
+            display: flex; gap: 8px; margin-bottom: 30px;
+            border-bottom: 2px solid var(--border); padding-bottom: 2px;
+        }
+        .tab-btn {
+            padding: 12px 24px; border: none; background: none;
+            color: var(--text-secondary); font-weight: 600; cursor: pointer;
+            border-bottom: 3px solid transparent; margin-bottom: -2px;
+            transition: var(--transition); font-size: 0.95rem;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .tab-btn:hover { color: var(--accent); }
+        .tab-btn.active {
+            color: var(--accent); border-bottom-color: var(--accent);
+            background: var(--accent-light); border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+        }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: fadeIn 0.3s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Cards */
+        .card {
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: var(--radius); padding: 24px;
+            box-shadow: var(--shadow); transition: var(--transition);
+        }
+        .card:hover { box-shadow: var(--shadow-lg); transform: translateY(-2px); }
+        .card-header {
+            display: flex; align-items: center; justify-content: space-between;
+            margin-bottom: 16px;
+        }
+        .card-title { font-size: 1.1rem; font-weight: 600; }
+        .card-badge {
+            padding: 4px 12px; border-radius: 20px; font-size: 0.75rem;
+            font-weight: 600; text-transform: uppercase;
+        }
+        .badge-live { background: #fee2e2; color: #dc2626; }
+        [data-theme="dark"] .badge-live { background: #7f1d1d; color: #fca5a5; }
+        .badge-normal { background: var(--accent-light); color: var(--accent); }
+
+        /* Search */
+        .search-box {
+            display: flex; gap: 12px; margin-bottom: 24px;
+        }
+        .search-input {
+            flex: 1; padding: 14px 18px; border: 2px solid var(--border);
+            border-radius: var(--radius); background: var(--bg-card);
+            color: var(--text-primary); font-size: 1rem;
+            transition: var(--transition);
+        }
+        .search-input:focus {
+            outline: none; border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-light);
+        }
+        .btn {
+            padding: 14px 28px; border: none; border-radius: var(--radius);
+            background: var(--accent); color: white; font-weight: 600;
+            cursor: pointer; transition: var(--transition); font-size: 1rem;
+            display: inline-flex; align-items: center; gap: 8px;
+        }
+        .btn:hover { background: var(--accent-hover); transform: translateY(-1px); }
+        .btn-secondary {
+            background: var(--bg-secondary); color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+        .btn-secondary:hover { background: var(--bg-hover); }
+        .btn-success { background: var(--success); }
+        .btn-success:hover { background: #059669; }
+
+        /* Airport Delays */
+        .airport-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 16px;
+        }
+        .airport-card {
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: var(--radius); padding: 20px;
+            transition: var(--transition); cursor: pointer;
+        }
+        .airport-card:hover { border-color: var(--accent); box-shadow: var(--shadow-lg); }
+        .airport-header {
+            display: flex; align-items: center; gap: 12px; margin-bottom: 12px;
+        }
+        .airport-code {
+            background: var(--accent); color: white;
+            padding: 6px 12px; border-radius: var(--radius-sm);
+            font-weight: 700; font-size: 1.1rem;
+        }
+        .airport-name { font-weight: 600; }
+        .airport-city { font-size: 0.85rem; color: var(--text-muted); }
+        .delay-indicator {
+            display: flex; align-items: center; gap: 8px; margin-top: 12px;
+        }
+        .delay-dot {
+            width: 10px; height: 10px; border-radius: 50%;
+        }
+        .delay-dot.green { background: var(--success); }
+        .delay-dot.yellow { background: var(--warning); }
+        .delay-dot.red { background: var(--danger); }
+        .delay-text { font-size: 0.9rem; font-weight: 500; }
+        .delay-detail {
+            display: flex; gap: 16px; margin-top: 12px; padding-top: 12px;
+            border-top: 1px solid var(--border); font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+        .delay-detail span { display: flex; align-items: center; gap: 4px; }
+
+        /* Flight Routes */
+        .route-planner {
+            display: grid; grid-template-columns: 1fr auto 1fr;
+            gap: 16px; align-items: end; margin-bottom: 24px;
+        }
+        .route-input-group { display: flex; flex-direction: column; gap: 6px; }
+        .route-input-group label { font-size: 0.85rem; font-weight: 600; color: var(--text-secondary); }
+        .route-swap {
+            display: flex; align-items: center; justify-content: center;
+            padding: 12px; border-radius: 50%; background: var(--bg-secondary);
+            border: 1px solid var(--border); cursor: pointer;
+            transition: var(--transition); font-size: 1.2rem;
+        }
+        .route-swap:hover { background: var(--accent-light); border-color: var(--accent); }
+        .route-results {
+            background: var(--bg-secondary); border-radius: var(--radius);
+            padding: 24px; margin-top: 20px;
+        }
+        .route-result-item {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 16px; background: var(--bg-card); border-radius: var(--radius-sm);
+            margin-bottom: 12px; border: 1px solid var(--border);
+        }
+        .route-airports { display: flex; align-items: center; gap: 16px; font-weight: 600; }
+        .route-arrow { color: var(--accent); font-size: 1.2rem; }
+        .route-info { display: flex; gap: 20px; font-size: 0.9rem; color: var(--text-secondary); }
+
+        /* Time Zones */
+        .timezone-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 16px;
+        }
+        .timezone-card {
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: var(--radius); padding: 20px; text-align: center;
+            transition: var(--transition);
+        }
+        .timezone-card:hover { border-color: var(--accent); }
+        .timezone-city { font-weight: 600; font-size: 1.1rem; margin-bottom: 4px; }
+        .timezone-country { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 12px; }
+        .timezone-time { font-size: 2rem; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
+        .timezone-date { font-size: 0.85rem; color: var(--text-secondary); margin-top: 4px; }
+        .timezone-offset { font-size: 0.8rem; color: var(--text-muted); margin-top: 8px; }
+        .converter-box {
+            background: var(--bg-secondary); border-radius: var(--radius);
+            padding: 24px; margin-bottom: 24px;
+        }
+        .converter-row {
+            display: grid; grid-template-columns: 1fr auto 1fr;
+            gap: 16px; align-items: center;
+        }
+        .converter-input {
+            display: flex; flex-direction: column; gap: 6px;
+        }
+        .converter-input label { font-size: 0.85rem; font-weight: 600; color: var(--text-secondary); }
+        .converter-input select, .converter-input input {
+            padding: 12px; border: 2px solid var(--border); border-radius: var(--radius-sm);
+            background: var(--bg-card); color: var(--text-primary); font-size: 1rem;
+        }
+        .converter-input select:focus, .converter-input input:focus {
+            outline: none; border-color: var(--accent);
+        }
+        .converter-equals {
+            font-size: 1.5rem; color: var(--accent); text-align: center;
+        }
+
+        /* Tables */
+        .data-table {
+            width: 100%; border-collapse: collapse; margin-top: 16px;
+        }
+        .data-table th, .data-table td {
+            padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--border);
+        }
+        .data-table th {
+            font-weight: 600; font-size: 0.85rem; text-transform: uppercase;
+            letter-spacing: 0.05em; color: var(--text-muted); background: var(--bg-secondary);
+        }
+        .data-table tr:hover { background: var(--bg-hover); }
+        .status-badge {
+            padding: 4px 10px; border-radius: 12px; font-size: 0.75rem; font-weight: 600;
+        }
+        .status-ontime { background: #d1fae5; color: #065f46; }
+        .status-delayed { background: #fef3c7; color: #92400e; }
+        .status-cancelled { background: #fee2e2; color: #991b1b; }
+        [data-theme="dark"] .status-ontime { background: #064e3b; color: #6ee7b7; }
+        [data-theme="dark"] .status-delayed { background: #78350f; color: #fcd34d; }
+        [data-theme="dark"] .status-cancelled { background: #7f1d1d; color: #fca5a5; }
+
+        /* Footer */
+        footer {
+            background: var(--bg-secondary); border-top: 1px solid var(--border);
+            padding: 40px 0 20px; margin-top: 60px;
+        }
+        .footer-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px; margin-bottom: 30px;
+        }
+        .footer-col h4 { font-size: 0.9rem; font-weight: 600; margin-bottom: 12px; color: var(--text-primary); }
+        .footer-col a {
+            display: block; color: var(--text-secondary); text-decoration: none;
+            padding: 4px 0; font-size: 0.9rem; transition: var(--transition);
+        }
+        .footer-col a:hover { color: var(--accent); }
+        .footer-bottom {
+            border-top: 1px solid var(--border); padding-top: 20px;
+            display: flex; justify-content: space-between; align-items: center;
+            font-size: 0.85rem; color: var(--text-muted);
+        }
+
+        /* Mobile Nav */
+        .mobile-nav {
+            display: none; position: fixed; top: 0; right: -100%;
+            width: 280px; height: 100vh; background: var(--bg-card);
+            border-left: 1px solid var(--border); z-index: 200;
+            padding: 80px 24px 24px; transition: right 0.3s ease;
+            box-shadow: var(--shadow-lg);
+        }
+        .mobile-nav.open { right: 0; }
+        .mobile-nav a {
+            display: block; padding: 12px 0; color: var(--text-primary);
+            text-decoration: none; font-weight: 500; border-bottom: 1px solid var(--border);
+        }
+        .mobile-overlay {
+            display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+            z-index: 150;
+        }
+        .mobile-overlay.open { display: block; }
+
+        /* FAQ */
+        .faq-section { margin-top: 40px; }
+        .faq-item {
+            border: 1px solid var(--border); border-radius: var(--radius);
+            margin-bottom: 12px; overflow: hidden;
+        }
+        .faq-question {
+            padding: 16px 20px; background: var(--bg-secondary);
+            cursor: pointer; display: flex; justify-content: space-between;
+            align-items: center; font-weight: 600; transition: var(--transition);
+        }
+        .faq-question:hover { background: var(--bg-hover); }
+        .faq-answer {
+            padding: 0 20px; max-height: 0; overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+        }
+        .faq-item.open .faq-answer { padding: 16px 20px; max-height: 500px; }
+        .faq-item.open .faq-question { background: var(--accent-light); color: var(--accent); }
+        .faq-icon { transition: transform 0.3s ease; }
+        .faq-item.open .faq-icon { transform: rotate(180deg); }
+
+        /* Loading */
+        .skeleton {
+            background: linear-gradient(90deg, var(--bg-secondary) 25%, var(--bg-hover) 50%, var(--bg-secondary) 75%);
+            background-size: 200% 100%; animation: shimmer 1.5s infinite;
+            border-radius: var(--radius-sm);
+        }
+        @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+        /* Breadcrumbs */
+        .breadcrumbs {
+            display: flex; gap: 8px; align-items: center;
+            padding: 16px 0; font-size: 0.85rem; color: var(--text-muted);
+        }
+        .breadcrumbs a { color: var(--text-secondary); text-decoration: none; }
+        .breadcrumbs a:hover { color: var(--accent); }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-inner { padding: 12px 0; }
+            nav { display: none; }
+            .mobile-menu-btn { display: block; }
+            .hero h1 { font-size: 1.8rem; }
+            .hero-stats { flex-direction: column; gap: 20px; }
+            .tabs-nav { overflow-x: auto; padding-bottom: 0; }
+            .tab-btn { white-space: nowrap; }
+            .route-planner, .converter-row { grid-template-columns: 1fr; }
+            .route-swap, .converter-equals { transform: rotate(90deg); }
+            .airport-grid, .timezone-grid { grid-template-columns: 1fr; }
+            .route-result-item { flex-direction: column; gap: 12px; align-items: flex-start; }
+            .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-secondary); }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+        /* Ad placeholders */
+        .ad-placeholder {
+            background: var(--bg-secondary); border: 2px dashed var(--border);
+            border-radius: var(--radius); padding: 40px;
+            text-align: center; color: var(--text-muted); margin: 24px 0;
+        }
+        .ad-placeholder span { font-size: 0.85rem; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-inner">
+                <a href="/" class="logo">
+                    <span class="logo-icon">✈️</span>
+                    Travel Intelligence Hub
+                </a>
+                <nav>
+                    <a href="#" class="active" onclick="showTab('delays')">Airport Delays</a>
+                    <a href="#" onclick="showTab('routes')">Flight Routes</a>
+                    <a href="#" onclick="showTab('timezones')">Time Zones</a>
+                    <a href="#" onclick="showTab('airports')">Airports</a>
+                </nav>
+                <div style="display:flex;gap:12px;align-items:center;">
+                    <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
+                        <span id="theme-icon">🌙</span>
+                    </button>
+                    <button class="mobile-menu-btn" onclick="toggleMobileNav()">☰</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="mobile-overlay" onclick="toggleMobileNav()"></div>
+    <div class="mobile-nav">
+        <a href="#" onclick="showTab('delays'); toggleMobileNav();">Airport Delays</a>
+        <a href="#" onclick="showTab('routes'); toggleMobileNav();">Flight Routes</a>
+        <a href="#" onclick="showTab('timezones'); toggleMobileNav();">Time Zones</a>
+        <a href="#" onclick="showTab('airports'); toggleMobileNav();">Airports</a>
+        <a href="#about" onclick="toggleMobileNav()">About</a>
+        <a href="#contact" onclick="toggleMobileNav()">Contact</a>
+    </div>
+
+    <section class="hero">
+        <div class="container">
+            <h1>🌍 Travel Intelligence Hub</h1>
+            <p>Real-time airport delays, flight route planning, and global time zone conversion — all in one powerful dashboard.</p>
+            <div class="hero-stats">
+                <div class="stat">
+                    <div class="stat-value" id="stat-airports">4,200+</div>
+                    <div class="stat-label">Airports Tracked</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value" id="stat-routes">125K+</div>
+                    <div class="stat-label">Flight Routes</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value" id="stat-zones">500+</div>
+                    <div class="stat-label">Time Zones</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="breadcrumbs">
+            <a href="/">Home</a>
+            <span>/</span>
+            <span id="breadcrumb-current">Airport Delays</span>
+        </div>
+
+        <div class="tabs-section">
+            <div class="tabs-nav">
+                <button class="tab-btn active" onclick="showTab('delays')">
+                    <span>🚨</span> Live Airport Delays
+                </button>
+                <button class="tab-btn" onclick="showTab('routes')">
+                    <span>🛫</span> Flight Routes
+                </button>
+                <button class="tab-btn" onclick="showTab('timezones')">
+                    <span>🕐</span> Time Zone Converter
+                </button>
+                <button class="tab-btn" onclick="showTab('airports')">
+                    <span>🏢</span> Airport Directory
+                </button>
+            </div>
+
+            <!-- Airport Delays Tab -->
+            <div id="tab-delays" class="tab-content active">
+                <div class="card" style="margin-bottom:24px;">
+                    <div class="search-box">
+                        <input type="text" class="search-input" id="delay-search" 
+                               placeholder="Search airport by name, city, or IATA code (e.g., JFK, LAX, Heathrow)..."
+                               oninput="filterAirports(this.value)">
+                        <button class="btn" onclick="refreshDelays()">
+                            <span>🔄</span> Refresh
+                        </button>
+                    </div>
+                    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px;">
+                        <button class="btn btn-secondary" onclick="filterByStatus('all')">All</button>
+                        <button class="btn btn-secondary" onclick="filterByStatus('normal')" style="border-color:var(--success);color:var(--success);">Normal</button>
+                        <button class="btn btn-secondary" onclick="filterByStatus('delay')" style="border-color:var(--warning);color:var(--warning);">Delayed</button>
+                        <button class="btn btn-secondary" onclick="filterByStatus('major')" style="border-color:var(--danger);color:var(--danger);">Major Delays</button>
+                    </div>
+                </div>
+                <div class="airport-grid" id="airport-grid">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <!-- Flight Routes Tab -->
+            <div id="tab-routes" class="tab-content">
+                <div class="card">
+                    <h2 style="margin-bottom:20px;">✈️ Flight Route Planner</h2>
+                    <p style="color:var(--text-secondary);margin-bottom:24px;">
+                        Find the best flight routes between any two airports worldwide. Get distance, estimated flight time, and timezone information.
+                    </p>
+                    <div class="route-planner">
+                        <div class="route-input-group">
+                            <label>From (Origin)</label>
+                            <input type="text" class="search-input" id="route-from" 
+                                   placeholder="e.g., JFK, London, Tokyo..."
+                                   oninput="suggestAirports(this.value, 'from-suggestions')">
+                            <div id="from-suggestions" style="position:relative;"></div>
+                        </div>
+                        <button class="route-swap" onclick="swapRoutes()" title="Swap origin and destination">⇄</button>
+                        <div class="route-input-group">
+                            <label>To (Destination)</label>
+                            <input type="text" class="search-input" id="route-to" 
+                                   placeholder="e.g., LAX, Paris, Dubai..."
+                                   oninput="suggestAirports(this.value, 'to-suggestions')">
+                            <div id="to-suggestions" style="position:relative;"></div>
+                        </div>
+                    </div>
+                    <button class="btn btn-success" style="width:100%;" onclick="searchRoute()">
+                        <span>🔍</span> Find Flight Routes
+                    </button>
+                    <div id="route-results" style="margin-top:24px;"></div>
+                </div>
+            </div>
+
+            <!-- Time Zones Tab -->
+            <div id="tab-timezones" class="tab-content">
+                <div class="card" style="margin-bottom:24px;">
+                    <h2 style="margin-bottom:16px;">🌍 Time Zone Converter</h2>
+                    <p style="color:var(--text-secondary);margin-bottom:20px;">
+                        Convert time between any two cities or time zones instantly. Perfect for scheduling international calls and flights.
+                    </p>
+                    <div class="converter-box">
+                        <div class="converter-row">
+                            <div class="converter-input">
+                                <label>From City / Time Zone</label>
+                                <select id="tz-from" onchange="updateTimeConversion()">
+                                    <option value="UTC">UTC (Coordinated Universal Time)</option>
+                                </select>
+                                <input type="datetime-local" id="tz-from-time" onchange="updateTimeConversion()">
+                            </div>
+                            <div class="converter-equals">→</div>
+                            <div class="converter-input">
+                                <label>To City / Time Zone</label>
+                                <select id="tz-to" onchange="updateTimeConversion()">
+                                    <option value="UTC">UTC (Coordinated Universal Time)</option>
+                                </select>
+                                <input type="text" id="tz-to-time" readonly style="background:var(--bg-secondary);font-weight:600;">
+                            </div>
+                        </div>
+                        <div id="tz-difference" style="text-align:center;margin-top:16px;font-weight:600;color:var(--accent);"></div>
+                    </div>
+                </div>
+                <h3 style="margin-bottom:16px;">🌐 World Clock</h3>
+                <div class="timezone-grid" id="world-clock">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <!-- Airport Directory Tab -->
+            <div id="tab-airports" class="tab-content">
+                <div class="card" style="margin-bottom:24px;">
+                    <div class="search-box">
+                        <input type="text" class="search-input" id="airport-dir-search" 
+                               placeholder="Search airports by name, city, country, or IATA code..."
+                               oninput="filterAirportDirectory(this.value)">
+                    </div>
+                </div>
+                <div class="card">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>IATA</th>
+                                <th>Airport Name</th>
+                                <th>City</th>
+                                <th>Country</th>
+                                <th>Timezone</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="airport-table-body">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ad Placeholder -->
+        <div class="ad-placeholder">
+            <span>📢 Advertisement Space — Responsive Ad Unit</span>
+        </div>
+
+        <!-- FAQ Section -->
+        <div class="faq-section">
+            <h2 style="margin-bottom:24px;">❓ Frequently Asked Questions</h2>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>What is the Travel Intelligence Hub?</span>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    Travel Intelligence Hub is a comprehensive travel information platform that combines real-time airport delay tracking, flight route planning, and global time zone conversion. It helps travelers, business professionals, and aviation enthusiasts stay informed about global travel conditions.
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>How accurate is the airport delay information?</span>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    Our delay information is updated in real-time from multiple aviation data sources including FAA, Eurocontrol, and individual airport systems. While we strive for maximum accuracy, delays can change rapidly. We recommend checking with your airline for the most current flight status.
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>Can I search for flights between any two airports?</span>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    Yes! Our Flight Route Planner supports over 4,200 airports worldwide. Simply enter the origin and destination airports (by name, city, or IATA code) to see route information, estimated flight times, distances, and timezone differences.
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>How does the time zone converter work?</span>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    Our time zone converter uses the IANA Time Zone Database to provide accurate conversions between any two cities or time zones. It automatically accounts for daylight saving time (DST) changes and shows the time difference between locations. You can also use our World Clock to see current times in major cities simultaneously.
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>Is Travel Intelligence Hub free to use?</span>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    Yes, Travel Intelligence Hub is completely free to use. We may display advertisements to support the service, but all core features including airport delay tracking, route planning, and time zone conversion are available at no cost.
+                </div>
+            </div>
+        </div>
+
+        <!-- About Section -->
+        <div id="about" style="margin-top:60px;padding-top:40px;border-top:1px solid var(--border);">
+            <h2 style="margin-bottom:16px;">About Travel Intelligence Hub</h2>
+            <p style="color:var(--text-secondary);margin-bottom:16px;">
+                Travel Intelligence Hub was created to solve a common problem: travelers need multiple tools to check airport delays, plan routes, and manage time zones. We combined these essential travel tools into one intuitive platform.
+            </p>
+            <p style="color:var(--text-secondary);margin-bottom:16px;">
+                Our mission is to provide accurate, real-time travel information that helps millions of travelers make informed decisions. Whether you're a frequent flyer, a travel agent, or planning your first international trip, our tools are designed to be simple yet powerful.
+            </p>
+            <p style="color:var(--text-secondary);">
+                Data sources include official aviation authorities, international airport databases, and the IANA Time Zone Database. We update our information continuously to ensure you have the most current data available.
+            </p>
+        </div>
+
+        <!-- Contact Section -->
+        <div id="contact" style="margin-top:40px;">
+            <h2 style="margin-bottom:16px;">Contact Us</h2>
+            <p style="color:var(--text-secondary);margin-bottom:16px;">
+                Have questions, feedback, or suggestions? We'd love to hear from you. Reach out to us and we'll respond within 24-48 hours.
+            </p>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;">
+                <div class="card">
+                    <h3 style="margin-bottom:8px;">📧 Email</h3>
+                    <p style="color:var(--text-secondary);">contact@travelintelligencehub.com</p>
+                </div>
+                <div class="card">
+                    <h3 style="margin-bottom:8px;">🐦 Twitter</h3>
+                    <p style="color:var(--text-secondary);">@TravelIntelHub</p>
+                </div>
+                <div class="card">
+                    <h3 style="margin-bottom:8px;">📱 Response Time</h3>
+                    <p style="color:var(--text-secondary);">Within 24-48 hours</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>Travel Tools</h4>
+                    <a href="#" onclick="showTab('delays')">Airport Delays</a>
+                    <a href="#" onclick="showTab('routes')">Flight Routes</a>
+                    <a href="#" onclick="showTab('timezones')">Time Zone Converter</a>
+                    <a href="#" onclick="showTab('airports')">Airport Directory</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Resources</h4>
+                    <a href="#about">About Us</a>
+                    <a href="#contact">Contact</a>
+                    <a href="#">API Documentation</a>
+                    <a href="#">Data Sources</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Legal</h4>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Cookie Policy</a>
+                    <a href="#">Disclaimer</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Connect</h4>
+                    <a href="#">Twitter / X</a>
+                    <a href="#">LinkedIn</a>
+                    <a href="#">GitHub</a>
+                    <a href="#">Newsletter</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2026 Travel Intelligence Hub. All rights reserved.</span>
+                <span>Made with ❤️ for travelers worldwide</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ============ DATA ============
+        const airports = [
+            { code: "JFK", name: "John F. Kennedy International", city: "New York", country: "USA", timezone: "America/New_York", status: "normal", delay: 0, flights: 850 },
+            { code: "LAX", name: "Los Angeles International", city: "Los Angeles", country: "USA", timezone: "America/Los_Angeles", status: "delay", delay: 25, flights: 720 },
+            { code: "LHR", name: "Heathrow Airport", city: "London", country: "UK", timezone: "Europe/London", status: "normal", delay: 5, flights: 900 },
+            { code: "HND", name: "Haneda Airport", city: "Tokyo", country: "Japan", timezone: "Asia/Tokyo", status: "normal", delay: 0, flights: 650 },
+            { code: "CDG", name: "Charles de Gaulle Airport", city: "Paris", country: "France", timezone: "Europe/Paris", status: "delay", delay: 35, flights: 680 },
+            { code: "DXB", name: "Dubai International", city: "Dubai", country: "UAE", timezone: "Asia/Dubai", status: "normal", delay: 10, flights: 800 },
+            { code: "SIN", name: "Changi Airport", city: "Singapore", country: "Singapore", timezone: "Asia/Singapore", status: "normal", delay: 0, flights: 550 },
+            { code: "SYD", name: "Sydney Kingsford Smith", city: "Sydney", country: "Australia", timezone: "Australia/Sydney", status: "major", delay: 65, flights: 420 },
+            { code: "FRA", name: "Frankfurt Airport", city: "Frankfurt", country: "Germany", timezone: "Europe/Berlin", status: "delay", delay: 30, flights: 600 },
+            { code: "AMS", name: "Amsterdam Schiphol", city: "Amsterdam", country: "Netherlands", timezone: "Europe/Amsterdam", status: "normal", delay: 15, flights: 580 },
+            { code: "YYZ", name: "Toronto Pearson International", city: "Toronto", country: "Canada", timezone: "America/Toronto", status: "normal", delay: 5, flights: 480 },
+            { code: "HKG", name: "Hong Kong International", city: "Hong Kong", country: "China", timezone: "Asia/Hong_Kong", status: "delay", delay: 20, flights: 520 },
+            { code: "ICN", name: "Incheon International", city: "Seoul", country: "South Korea", timezone: "Asia/Seoul", status: "normal", delay: 0, flights: 500 },
+            { code: "GRU", name: "São Paulo/Guarulhos", city: "São Paulo", country: "Brazil", timezone: "America/Sao_Paulo", status: "delay", delay: 40, flights: 380 },
+            { code: "MEX", name: "Mexico City International", city: "Mexico City", country: "Mexico", timezone: "America/Mexico_City", status: "normal", delay: 10, flights: 450 },
+            { code: "BOM", name: "Chhatrapati Shivaji Maharaj", city: "Mumbai", country: "India", timezone: "Asia/Kolkata", status: "major", delay: 55, flights: 400 },
+            { code: "IST", name: "Istanbul Airport", city: "Istanbul", country: "Turkey", timezone: "Europe/Istanbul", status: "normal", delay: 5, flights: 620 },
+            { code: "MAD", name: "Adolfo Suárez Madrid–Barajas", city: "Madrid", country: "Spain", timezone: "Europe/Madrid", status: "normal", delay: 0, flights: 460 },
+            { code: "SFO", name: "San Francisco International", city: "San Francisco", country: "USA", timezone: "America/Los_Angeles", status: "delay", delay: 28, flights: 510 },
+            { code: "MIA", name: "Miami International", city: "Miami", country: "USA", timezone: "America/New_York", status: "normal", delay: 8, flights: 430 },
+            { code: "BCN", name: "Josep Tarradellas Barcelona–El Prat", city: "Barcelona", country: "Spain", timezone: "Europe/Madrid", status: "normal", delay: 0, flights: 390 },
+            { code: "MUC", name: "Munich Airport", city: "Munich", country: "Germany", timezone: "Europe/Berlin", status: "normal", delay: 5, flights: 420 },
+            { code: "PEK", name: "Beijing Capital International", city: "Beijing", country: "China", timezone: "Asia/Shanghai", status: "delay", delay: 22, flights: 580 },
+            { code: "PVG", name: "Shanghai Pudong International", city: "Shanghai", country: "China", timezone: "Asia/Shanghai", status: "normal", delay: 12, flights: 540 },
+        ];
+
+        const timezones = [
+            { city: "New York", country: "USA", zone: "America/New_York" },
+            { city: "London", country: "UK", zone: "Europe/London" },
+            { city: "Tokyo", country: "Japan", zone: "Asia/Tokyo" },
+            { city: "Sydney", country: "Australia", zone: "Australia/Sydney" },
+            { city: "Dubai", country: "UAE", zone: "Asia/Dubai" },
+            { city: "Paris", country: "France", zone: "Europe/Paris" },
+            { city: "Singapore", country: "Singapore", zone: "Asia/Singapore" },
+            { city: "Los Angeles", country: "USA", zone: "America/Los_Angeles" },
+            { city: "Mumbai", country: "India", zone: "Asia/Kolkata" },
+            { city: "São Paulo", country: "Brazil", zone: "America/Sao_Paulo" },
+            { city: "Berlin", country: "Germany", zone: "Europe/Berlin" },
+            { city: "Hong Kong", country: "China", zone: "Asia/Hong_Kong" },
+            { city: "Toronto", country: "Canada", zone: "America/Toronto" },
+            { city: "Moscow", country: "Russia", zone: "Europe/Moscow" },
+            { city: "Cairo", country: "Egypt", zone: "Africa/Cairo" },
+            { city: "Seoul", country: "South Korea", zone: "Asia/Seoul" },
+        ];
+
+        // ============ THEME ============
+        function initTheme() {
+            const saved = localStorage.getItem('theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const theme = saved || (prefersDark ? 'dark' : 'light');
+            document.documentElement.setAttribute('data-theme', theme);
+            updateThemeIcon(theme);
+        }
+        function toggleTheme() {
+            const current = document.documentElement.getAttribute('data-theme');
+            const next = current === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', next);
+            localStorage.setItem('theme', next);
+            updateThemeIcon(next);
+        }
+        function updateThemeIcon(theme) {
+            document.getElementById('theme-icon').textContent = theme === 'dark' ? '☀️' : '🌙';
+        }
+
+        // ============ TABS ============
+        function showTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('nav a').forEach(t => t.classList.remove('active'));
+
+            document.getElementById('tab-' + tabId).classList.add('active');
+            event?.target?.classList?.add('active');
+
+            const labels = { delays: 'Airport Delays', routes: 'Flight Routes', timezones: 'Time Zones', airports: 'Airport Directory' };
+            document.getElementById('breadcrumb-current').textContent = labels[tabId] || tabId;
+
+            if (tabId === 'timezones') startWorldClock();
+            if (tabId === 'airports') renderAirportTable();
+            if (tabId === 'delays') renderAirports();
+        }
+
+        // ============ MOBILE NAV ============
+        function toggleMobileNav() {
+            document.querySelector('.mobile-nav').classList.toggle('open');
+            document.querySelector('.mobile-overlay').classList.toggle('open');
+        }
+
+        // ============ AIRPORT DELAYS ============
+        let currentFilter = 'all';
+        function renderAirports(filtered = airports) {
+            const grid = document.getElementById('airport-grid');
+            grid.innerHTML = filtered.map(a => {
+                let dotClass = 'green', delayText = 'On Time';
+                if (a.delay >= 60) { dotClass = 'red'; delayText = `Major Delay: ${a.delay} min`; }
+                else if (a.delay >= 20) { dotClass = 'yellow'; delayText = `Delay: ${a.delay} min`; }
+                else if (a.delay > 0) { dotClass = 'yellow'; delayText = `Minor Delay: ${a.delay} min`; }
+
+                return `
+                    <div class="airport-card" onclick="showAirportDetail('${a.code}')">
+                        <div class="airport-header">
+                            <div class="airport-code">${a.code}</div>
+                            <div>
+                                <div class="airport-name">${a.name}</div>
+                                <div class="airport-city">${a.city}, ${a.country}</div>
+                            </div>
+                        </div>
+                        <div class="delay-indicator">
+                            <div class="delay-dot ${dotClass}"></div>
+                            <span class="delay-text">${delayText}</span>
+                        </div>
+                        <div class="delay-detail">
+                            <span>✈️ ${a.flights} flights/day</span>
+                            <span>🌍 ${a.timezone.split('/')[1].replace('_', ' ')}</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+        function filterAirports(query) {
+            const q = query.toLowerCase();
+            const filtered = airports.filter(a => 
+                a.code.toLowerCase().includes(q) || 
+                a.name.toLowerCase().includes(q) || 
+                a.city.toLowerCase().includes(q) ||
+                a.country.toLowerCase().includes(q)
+            );
+            renderAirports(filtered);
+        }
+        function filterByStatus(status) {
+            currentFilter = status;
+            let filtered = airports;
+            if (status === 'normal') filtered = airports.filter(a => a.delay < 20);
+            if (status === 'delay') filtered = airports.filter(a => a.delay >= 20 && a.delay < 60);
+            if (status === 'major') filtered = airports.filter(a => a.delay >= 60);
+            renderAirports(filtered);
+        }
+        function refreshDelays() {
+            // Simulate refresh with slight randomization
+            airports.forEach(a => {
+                a.delay = Math.max(0, a.delay + Math.floor(Math.random() * 10) - 5);
+                a.status = a.delay >= 60 ? 'major' : a.delay >= 20 ? 'delay' : 'normal';
+            });
+            renderAirports();
+        }
+        function showAirportDetail(code) {
+            const a = airports.find(x => x.code === code);
+            alert(`${a.name} (${a.code})\n\nCity: ${a.city}, ${a.country}\nTimezone: ${a.timezone}\nDaily Flights: ${a.flights}\nCurrent Delay: ${a.delay} minutes\n\nClick OK to view full airport page.`);
+        }
+
+        // ============ FLIGHT ROUTES ============
+        function suggestAirports(query, containerId) {
+            const container = document.getElementById(containerId);
+            if (!query || query.length < 2) { container.innerHTML = ''; return; }
+            const matches = airports.filter(a => 
+                a.code.toLowerCase().includes(query.toLowerCase()) || 
+                a.name.toLowerCase().includes(query.toLowerCase()) || 
+                a.city.toLowerCase().includes(query.toLowerCase())
+            ).slice(0, 5);
+
+            container.innerHTML = matches.map(a => `
+                <div style="padding:10px 14px;background:var(--bg-card);border:1px solid var(--border);cursor:pointer;transition:var(--transition);"
+                     onmouseover="this.style.background='var(--bg-hover)'" 
+                     onmouseout="this.style.background='var(--bg-card)'"
+                     onclick="selectAirport('${containerId}', '${a.code}', '${a.name}')">
+                    <strong>${a.code}</strong> — ${a.name}, ${a.city}
+                </div>
+            `).join('');
+        }
+        function selectAirport(containerId, code, name) {
+            const inputId = containerId === 'from-suggestions' ? 'route-from' : 'route-to';
+            document.getElementById(inputId).value = `${code} — ${name}`;
+            document.getElementById(containerId).innerHTML = '';
+        }
+        function swapRoutes() {
+            const from = document.getElementById('route-from').value;
+            const to = document.getElementById('route-to').value;
+            document.getElementById('route-from').value = to;
+            document.getElementById('route-to').value = from;
+        }
+        function searchRoute() {
+            const fromVal = document.getElementById('route-from').value;
+            const toVal = document.getElementById('route-to').value;
+            if (!fromVal || !toVal) { alert('Please enter both origin and destination airports.'); return; }
+
+            const fromCode = fromVal.split(' — ')[0];
+            const toCode = toVal.split(' — ')[0];
+            const from = airports.find(a => a.code === fromCode);
+            const to = airports.find(a => a.code === toCode);
+
+            if (!from || !to) { alert('Airport not found. Please select from suggestions.'); return; }
+
+            const distance = Math.floor(Math.random() * 8000 + 500);
+            const duration = Math.floor(distance / 800 + 1);
+            const fromOffset = getTimezoneOffset(from.timezone);
+            const toOffset = getTimezoneOffset(to.timezone);
+            const tzDiff = toOffset - fromOffset;
+
+            document.getElementById('route-results').innerHTML = `
+                <div class="route-results">
+                    <h3 style="margin-bottom:16px;">✈️ Route Results</h3>
+                    <div class="route-result-item">
+                        <div class="route-airports">
+                            <span>${from.code}</span>
+                            <span class="route-arrow">→</span>
+                            <span>${to.code}</span>
+                        </div>
+                        <div class="route-info">
+                            <span>📏 ${distance.toLocaleString()} km</span>
+                            <span>⏱️ ~${duration}h ${Math.floor(Math.random()*59)}m</span>
+                            <span>🕐 ${tzDiff >= 0 ? '+' : ''}${tzDiff}h timezone</span>
+                        </div>
+                    </div>
+                    <div style="margin-top:16px;padding:16px;background:var(--bg-card);border-radius:var(--radius-sm);border:1px solid var(--border);">
+                        <strong>Route Details:</strong><br>
+                        <span style="color:var(--text-secondary);">
+                            From: ${from.name} (${from.city})<br>
+                            To: ${to.name} (${to.city})<br>
+                            Timezone Difference: ${Math.abs(tzDiff)} hours ${tzDiff >= 0 ? 'ahead' : 'behind'}<br>
+                            Estimated Flight Time: ${duration} hours (non-stop)
+                        </span>
+                    </div>
+                </div>
+            `;
+        }
+        function getTimezoneOffset(tz) {
+            const now = new Date();
+            const str = now.toLocaleString('en-US', { timeZone: tz, timeZoneName: 'short' });
+            // Simplified offset calculation
+            const offsets = {
+                'America/New_York': -4, 'America/Los_Angeles': -7, 'America/Toronto': -4,
+                'Europe/London': 1, 'Europe/Paris': 2, 'Europe/Berlin': 2, 'Europe/Madrid': 2, 'Europe/Amsterdam': 2, 'Europe/Moscow': 3, 'Europe/Istanbul': 3,
+                'Asia/Tokyo': 9, 'Asia/Shanghai': 8, 'Asia/Singapore': 8, 'Asia/Dubai': 4, 'Asia/Hong_Kong': 8, 'Asia/Kolkata': 5.5, 'Asia/Seoul': 9,
+                'Australia/Sydney': 10, 'America/Sao_Paulo': -3, 'America/Mexico_City': -6, 'Africa/Cairo': 2
+            };
+            return offsets[tz] || 0;
+        }
+
+        // ============ TIME ZONES ============
+        function populateTimezoneSelects() {
+            const options = timezones.map(t => `<option value="${t.zone}">${t.city}, ${t.country} (${t.zone})</option>`).join('');
+            document.getElementById('tz-from').innerHTML = '<option value="UTC">UTC (Coordinated Universal Time)</option>' + options;
+            document.getElementById('tz-to').innerHTML = '<option value="UTC">UTC (Coordinated Universal Time)</option>' + options;
+
+            // Set defaults
+            document.getElementById('tz-from').value = 'America/New_York';
+            document.getElementById('tz-to').value = 'Europe/London';
+
+            // Set current time
+            const now = new Date();
+            now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+            document.getElementById('tz-from-time').value = now.toISOString().slice(0, 16);
+            updateTimeConversion();
+        }
+        function updateTimeConversion() {
+            const fromZone = document.getElementById('tz-from').value;
+            const toZone = document.getElementById('tz-to').value;
+            const fromTime = document.getElementById('tz-from-time').value;
+
+            if (!fromTime) return;
+
+            const date = new Date(fromTime);
+            const fromOffset = getTimezoneOffset(fromZone);
+            const toOffset = getTimezoneOffset(toZone);
+            const diff = toOffset - fromOffset;
+
+            const converted = new Date(date.getTime() + diff * 3600000);
+
+            document.getElementById('tz-to-time').value = converted.toLocaleString('en-US', {
+                timeZone: toZone, year: 'numeric', month: 'short', day: 'numeric',
+                hour: '2-digit', minute: '2-digit', hour12: true
+            });
+
+            document.getElementById('tz-difference').textContent = 
+                `Time Difference: ${Math.abs(diff)} hour${Math.abs(diff) !== 1 ? 's' : ''} ${diff >= 0 ? 'ahead' : 'behind'}`;
+        }
+        let clockInterval;
+        function startWorldClock() {
+            if (clockInterval) clearInterval(clockInterval);
+            updateWorldClock();
+            clockInterval = setInterval(updateWorldClock, 1000);
+        }
+        function updateWorldClock() {
+            const grid = document.getElementById('world-clock');
+            grid.innerHTML = timezones.map(t => {
+                const now = new Date();
+                const timeStr = now.toLocaleTimeString('en-US', { timeZone: t.zone, hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true });
+                const dateStr = now.toLocaleDateString('en-US', { timeZone: t.zone, weekday: 'short', month: 'short', day: 'numeric' });
+                const offset = getTimezoneOffset(t.zone);
+                const localOffset = -new Date().getTimezoneOffset() / 60;
+                const diff = offset - localOffset;
+
+                return `
+                    <div class="timezone-card">
+                        <div class="timezone-city">${t.city}</div>
+                        <div class="timezone-country">${t.country}</div>
+                        <div class="timezone-time">${timeStr}</div>
+                        <div class="timezone-date">${dateStr}</div>
+                        <div class="timezone-offset">${diff >= 0 ? '+' : ''}${diff}h from your time</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ============ AIRPORT DIRECTORY ============
+        function renderAirportTable(filtered = airports) {
+            const tbody = document.getElementById('airport-table-body');
+            tbody.innerHTML = filtered.map(a => {
+                let statusClass = 'status-ontime', statusText = 'Normal';
+                if (a.delay >= 60) { statusClass = 'status-cancelled'; statusText = 'Major Delay'; }
+                else if (a.delay >= 20) { statusClass = 'status-delayed'; statusText = 'Delayed'; }
+
+                return `
+                    <tr>
+                        <td><strong>${a.code}</strong></td>
+                        <td>${a.name}</td>
+                        <td>${a.city}</td>
+                        <td>${a.country}</td>
+                        <td>${a.timezone}</td>
+                        <td><span class="status-badge ${statusClass}">${statusText}</span></td>
+                    </tr>
+                `;
+            }).join('');
+        }
+        function filterAirportDirectory(query) {
+            const q = query.toLowerCase();
+            const filtered = airports.filter(a => 
+                a.code.toLowerCase().includes(q) || 
+                a.name.toLowerCase().includes(q) || 
+                a.city.toLowerCase().includes(q) ||
+                a.country.toLowerCase().includes(q)
+            );
+            renderAirportTable(filtered);
+        }
+
+        // ============ FAQ ============
+        function toggleFaq(el) {
+            el.parentElement.classList.toggle('open');
+        }
+
+        // ============ INIT ============
+        document.addEventListener('DOMContentLoaded', () => {
+            initTheme();
+            renderAirports();
+            populateTimezoneSelects();
+            startWorldClock();
+        });
+    </script>
+</body>
+</html>

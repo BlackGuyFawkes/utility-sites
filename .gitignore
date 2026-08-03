@@ -35,3 +35,7 @@ site-check-report.txt
 # Local deployment files
 site-check-report.txt
 utility-sites-import-work/
+build/
+.next/
+!.env.example
+*.log

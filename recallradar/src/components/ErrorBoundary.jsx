@@ -1,0 +1,2 @@
+import { Component } from 'react';
+export default class ErrorBoundary extends Component { constructor(p){super(p);this.state={error:null}} static getDerivedStateFromError(error){return{error}} componentDidCatch(error,info){console.error(error,info)} render(){if(this.state.error)return <section className="section"><div className="container error-card"><h1>Something went wrong</h1><p>The page could not be rendered. Reload the page or return to the recall directory.</p><a className="button" href="/recalls">Open recalls</a></div></section>;return this.props.children}}
