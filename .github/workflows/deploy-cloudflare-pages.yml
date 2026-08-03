@@ -15,202 +15,260 @@ concurrency:
 
 jobs:
   discover-sites:
+    name: Discover sites
     runs-on: ubuntu-latest
 
     outputs:
-      matrix: ${{ steps.generate.outputs.matrix }}
+      matrix: ${{ steps.discover.outputs.matrix }}
+      count: ${{ steps.discover.outputs.count }}
 
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Generate site matrix
-        id: generate
+      - name: Discover deployable projects
+        id: discover
         shell: bash
         run: |
-          set -euo pipefail
-
-          python3 <<'PY' > /tmp/sites.json
+          python3 <<'PY'
           import json
+          import os
+          import re
           from pathlib import Path
 
           root = Path(".")
+          projects = []
 
-          allowed_sites = {
-              "site1-landscaping",
-              "site2-self-employment-tax",
-              "site3-machinist",
-              "site4-hvac",
-              "site5-ev-charging",
-              "site6-sales-tax-nexus",
-              "site7-rent-vs-buy",
-              "site8-oilspecdb",
-              "site9-caseplain",
-              "site20-chemsafetyiq",
-              "site21-solarpayback",
-              "site22-regwatchhq",
-              "site23-movecostiq",
-              "site24-findcareiq",
-              "site25-hvaccostmap",
+          ignored = {
+              ".git",
+              ".github",
+              "node_modules",
           }
 
-          sites = []
-
-          for site_name in sorted(allowed_sites):
-              site = root / site_name
-
-              if not site.is_dir():
+          for folder in sorted(root.iterdir(), key=lambda p: p.name.lower()):
+              if not folder.is_dir():
                   continue
 
-              project_name = site_name.split("-", 1)[1].lower()
+              if folder.name in ignored or folder.name.startswith("."):
+                  continue
 
-              if (site / "package.json").exists():
-                  output_directory = "dist"
-                  site_type = "vite"
-              elif (site / "index.html").exists():
-                  output_directory = "."
-                  site_type = "static"
+              package_json = folder / "package.json"
+              index_html = folder / "index.html"
+
+              if not package_json.exists() and not index_html.exists():
+                  continue
+
+              project_name = re.sub(
+                  r"^site\d+-",
+                  "",
+                  folder.name.lower()
+              )
+
+              project_name = re.sub(
+                  r"[^a-z0-9-]+",
+                  "-",
+                  project_name
+              ).strip("-")
+
+              if package_json.exists():
+                  project_type = "node"
               else:
-                  raise SystemExit(
-                      f"{site_name} has neither package.json nor index.html"
-                  )
+                  project_type = "static"
 
-              sites.append({
-                  "folder": site_name,
+              projects.append({
+                  "folder": folder.name,
                   "project": project_name,
-                  "type": site_type,
-                  "output": output_directory,
+                  "type": project_type,
               })
 
-          if not sites:
-              raise SystemExit("No deployable sites found.")
+          matrix = {"include": projects}
 
-          print(json.dumps({"include": sites}))
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write(
+                  "matrix=" +
+                  json.dumps(matrix, separators=(",", ":")) +
+                  "\n"
+              )
+              output.write(f"count={len(projects)}\n")
+
+          print(f"Discovered {len(projects)} deployable projects:")
+
+          for project in projects:
+              print(
+                  f"  {project['folder']} -> "
+                  f"{project['project']} "
+                  f"({project['type']})"
+              )
           PY
 
-          MATRIX="$(cat /tmp/sites.json)"
-
-          echo "Deployment matrix:"
-          echo "$MATRIX" | python3 -m json.tool
-
-          echo "matrix=$MATRIX" >> "$GITHUB_OUTPUT"
-
   deploy:
-    needs: discover-sites
+    name: Deploy ${{ matrix.project }}
+    needs:
+      - discover-sites
+
+    if: needs.discover-sites.outputs.count != '0'
+
     runs-on: ubuntu-latest
 
     strategy:
       fail-fast: false
-      max-parallel: 3
+      max-parallel: 4
       matrix: ${{ fromJson(needs.discover-sites.outputs.matrix) }}
 
-    name: Deploy ${{ matrix.project }}
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      PROJECT_NAME: ${{ matrix.project }}
+      SITE_FOLDER: ${{ matrix.folder }}
+      SITE_TYPE: ${{ matrix.type }}
 
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
 
       - name: Set up Node.js
-        if: matrix.type == 'vite'
+        if: matrix.type == 'node'
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: "22"
           cache: npm
           cache-dependency-path: ${{ matrix.folder }}/package-lock.json
 
       - name: Install dependencies
-        if: matrix.type == 'vite'
+        if: matrix.type == 'node'
         working-directory: ${{ matrix.folder }}
         shell: bash
         run: |
           set -euo pipefail
 
+          rm -rf node_modules
+
           if [ -f package-lock.json ]; then
-            npm ci
+            echo "Trying npm ci..."
+
+            if ! npm ci --no-audit --no-fund; then
+              echo "npm ci failed. Falling back to npm install."
+              rm -rf node_modules
+
+              npm install \
+                --legacy-peer-deps \
+                --no-audit \
+                --no-fund
+            fi
           else
-            npm install
+            npm install \
+              --legacy-peer-deps \
+              --no-audit \
+              --no-fund
           fi
 
       - name: Build site
-        if: matrix.type == 'vite'
+        if: matrix.type == 'node'
         working-directory: ${{ matrix.folder }}
-        run: npm run build
-
-      - name: Verify output
         shell: bash
         run: |
           set -euo pipefail
 
-          if [ "${{ matrix.type }}" = "vite" ]; then
-            OUTPUT="${{ matrix.folder }}/${{ matrix.output }}"
-          else
-            OUTPUT="${{ matrix.folder }}"
-          fi
+          HAS_BUILD_SCRIPT="$(
+            node -e '
+              const pkg = require("./package.json");
+              process.stdout.write(
+                pkg.scripts && pkg.scripts.build ? "yes" : "no"
+              );
+            '
+          )"
 
-          if [ ! -f "$OUTPUT/index.html" ]; then
-            echo "Missing deployment entry page:"
-            echo "$OUTPUT/index.html"
+          if [ "$HAS_BUILD_SCRIPT" != "yes" ]; then
+            echo "ERROR: package.json has no build script."
             exit 1
           fi
 
-          echo "Deploying from $OUTPUT"
+          npm run build
+
+      - name: Determine deployment directory
+        id: output
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          SITE_PATH="$GITHUB_WORKSPACE/$SITE_FOLDER"
+          OUTPUT_DIR=""
+
+          if [ "$SITE_TYPE" = "static" ]; then
+            if [ ! -f "$SITE_PATH/index.html" ]; then
+              echo "ERROR: Static project has no index.html."
+              exit 1
+            fi
+
+            OUTPUT_DIR="$SITE_PATH"
+          else
+            for candidate in dist build out public; do
+              if [ -f "$SITE_PATH/$candidate/index.html" ]; then
+                OUTPUT_DIR="$SITE_PATH/$candidate"
+                break
+              fi
+            done
+
+            if [ -z "$OUTPUT_DIR" ]; then
+              echo "ERROR: No deployable build output found."
+              echo
+              echo "Directories created by the build:"
+              find "$SITE_PATH" \
+                -maxdepth 2 \
+                -type d \
+                | sort
+              exit 1
+            fi
+          fi
+
+          echo "Deployment directory: $OUTPUT_DIR"
+          echo "directory=$OUTPUT_DIR" >> "$GITHUB_OUTPUT"
 
       - name: Create project if necessary
         shell: bash
-        env:
-          PROJECT_NAME: ${{ matrix.project }}
-          SITE_DIRECTORY: ${{ matrix.folder }}
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           set -uo pipefail
-
-          if [ -z "${PROJECT_NAME:-}" ] && [ -n "${SITE_DIRECTORY:-}" ]; then
-            PROJECT_NAME="$(basename "$SITE_DIRECTORY")"
-            PROJECT_NAME="$(printf '%s' "$PROJECT_NAME" | sed -E 's/^site[0-9]+-//')"
-          fi
-
-          if [ -z "${PROJECT_NAME:-}" ]; then
-            echo "ERROR: Could not determine the Cloudflare Pages project name."
-            echo "Matrix data: ${{ toJson(matrix) }}"
-            exit 1
-          fi
-
-          echo "Resolved Cloudflare Pages project: $PROJECT_NAME"
 
           echo "Checking Cloudflare Pages project: $PROJECT_NAME"
 
           set +e
-          CREATE_OUTPUT=$(npx wrangler pages project create "$PROJECT_NAME" \
-            --production-branch=main 2>&1)
+
+          CREATE_OUTPUT="$(
+            npx wrangler pages project create "$PROJECT_NAME" \
+              --production-branch=main \
+              2>&1
+          )"
+
           CREATE_STATUS=$?
+
           set -e
 
           printf '%s\n' "$CREATE_OUTPUT"
 
           if [ "$CREATE_STATUS" -eq 0 ]; then
-            echo "Created Cloudflare Pages project: $PROJECT_NAME"
-          elif printf '%s' "$CREATE_OUTPUT" | grep -Eqi \
-            'already exists|code:[[:space:]]*8000002|code[[:space:]]+8000002'; then
-            echo "Project already exists; continuing to deployment."
+            echo "Created project: $PROJECT_NAME"
+          elif printf '%s' "$CREATE_OUTPUT" |
+            grep -Eqi \
+              'already exists|8000002'; then
+            echo "Project already exists. Continuing."
           else
-            echo "Cloudflare project creation failed unexpectedly."
+            echo "Cloudflare project creation failed."
             exit "$CREATE_STATUS"
           fi
+
       - name: Deploy to Cloudflare Pages
         shell: bash
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           set -euo pipefail
 
-          if [ "${{ matrix.type }}" = "vite" ]; then
-            OUTPUT="${{ matrix.folder }}/${{ matrix.output }}"
-          else
-            OUTPUT="${{ matrix.folder }}"
-          fi
+          OUTPUT_DIR="${{ steps.output.outputs.directory }}"
 
-          npx --yes wrangler@latest pages deploy "$OUTPUT" \
-            --project-name "${{ matrix.project }}" \
-            --branch main
+          echo "Deploying:"
+          echo "  Project: $PROJECT_NAME"
+          echo "  Folder:  $SITE_FOLDER"
+          echo "  Output:  $OUTPUT_DIR"
+
+          npx wrangler pages deploy "$OUTPUT_DIR" \
+            --project-name="$PROJECT_NAME" \
+            --branch=main \
+            --commit-dirty=true
