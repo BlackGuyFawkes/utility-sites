@@ -157,39 +157,28 @@ jobs:
 
       - name: Create project if necessary
         shell: bash
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
-          set -euo pipefail
+          set -uo pipefail
 
-          if npx --yes wrangler@latest pages project list \
-            --json |
-            python3 -c '
-          import json
-          import sys
+          echo "Checking Cloudflare Pages project: $PROJECT_NAME"
 
-          target = "${{ matrix.project }}"
-          data = json.load(sys.stdin)
+          set +e
+          CREATE_OUTPUT=$(npx wrangler pages project create "$PROJECT_NAME" \
+            --production-branch=main 2>&1)
+          CREATE_STATUS=$?
+          set -e
 
-          projects = data if isinstance(data, list) else data.get("result", [])
+          printf '%s\n' "$CREATE_OUTPUT"
 
-          raise SystemExit(
-              0 if any(
-                  project.get("name") == target
-                  for project in projects
-              ) else 1
-          )
-          '
-          then
-            echo "Cloudflare project already exists."
+          if [ "$CREATE_STATUS" -eq 0 ]; then
+            echo "Created Cloudflare Pages project: $PROJECT_NAME"
+          elif printf '%s' "$CREATE_OUTPUT" | grep -Eqi \
+            'already exists|code:[[:space:]]*8000002|code[[:space:]]+8000002'; then
+            echo "Project already exists; continuing to deployment."
           else
-            echo "Creating Cloudflare Pages project..."
-            npx --yes wrangler@latest pages project create \
-              "${{ matrix.project }}" \
-              --production-branch main
+            echo "Cloudflare project creation failed unexpectedly."
+            exit "$CREATE_STATUS"
           fi
-
       - name: Deploy to Cloudflare Pages
         shell: bash
         env:
