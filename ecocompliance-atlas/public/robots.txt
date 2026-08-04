@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /search
-Disallow: /contact
-Sitemap: https://your-final-domain.example/sitemap.xml
+
+Sitemap: https://ecocompliance-atlas.pages.dev/sitemap.xml

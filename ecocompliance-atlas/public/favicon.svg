@@ -1,1 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#0b5d4b"/><path d="M18 40c15 2 27-7 30-25-17 1-29 10-30 25Z" fill="#d9f99d"/><path d="M17 48c7-13 16-21 30-28" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="EcoCompliance Atlas | EPA facility compliance records">
+<rect width="64" height="64" rx="14" fill="#111827"/>
+<text x="32" y="41" text-anchor="middle" font-family="Arial,sans-serif" font-size="26" font-weight="700" fill="white">EA</text>
+</svg>

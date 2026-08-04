@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hvac.pages.dev/sitemap.xml

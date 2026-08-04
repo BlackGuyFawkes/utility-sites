@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://self-employment-tax.pages.dev/sitemap.xml

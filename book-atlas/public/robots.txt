@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://bookatlas.example.com/sitemap.xml
+
+Sitemap: https://book-atlas.pages.dev/sitemap.xml

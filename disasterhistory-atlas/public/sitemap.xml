@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://disasterhistoryatlas.com/</loc></url>
-  <url><loc>https://disasterhistoryatlas.com/disasters</loc></url>
-  <url><loc>https://disasterhistoryatlas.com/states</loc></url>
-  <url><loc>https://disasterhistoryatlas.com/counties</loc></url>
-  <url><loc>https://disasterhistoryatlas.com/hazards</loc></url>
-  <url><loc>https://disasterhistoryatlas.com/years</loc></url>
+  <url><loc>https://disasterhistory-atlas.pages.dev/</loc></url>
+  <url><loc>https://disasterhistory-atlas.pages.dev/about.html</loc></url>
+  <url><loc>https://disasterhistory-atlas.pages.dev/contact.html</loc></url>
+  <url><loc>https://disasterhistory-atlas.pages.dev/privacy.html</loc></url>
+  <url><loc>https://disasterhistory-atlas.pages.dev/terms.html</loc></url>
+  <url><loc>https://disasterhistory-atlas.pages.dev/cookies.html</loc></url>
+  <url><loc>https://disasterhistory-atlas.pages.dev/disclaimer.html</loc></url>
 </urlset>

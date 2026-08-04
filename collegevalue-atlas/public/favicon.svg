@@ -1,6 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#0b2748"/>
-  <path d="M10 24 32 13l22 11-22 11L10 24Z" fill="#72d6c9"/>
-  <path d="M18 30v11c0 6 28 6 28 0V30l-14 7-14-7Z" fill="#fff"/>
-  <path d="M53 26v16" stroke="#f7c86d" stroke-width="4" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="CollegeValue Atlas — Compare Cost, Debt and Outcomes">
+<rect width="64" height="64" rx="14" fill="#111827"/>
+<text x="32" y="41" text-anchor="middle" font-family="Arial,sans-serif" font-size="26" font-weight="700" fill="white">CA</text>
 </svg>

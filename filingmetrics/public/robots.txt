@@ -1,6 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /search
-Disallow: /compare
 
-Sitemap: https://your-domain.example/sitemap.xml
+Sitemap: https://filingmetrics.pages.dev/sitemap.xml

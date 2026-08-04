@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://foodatlas.example.com/sitemap.xml
+
+Sitemap: https://food-atlas.pages.dev/sitemap.xml

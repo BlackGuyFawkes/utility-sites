@@ -1,7 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /search
-Disallow: /compare
-Disallow: /api/
 
-Sitemap: https://bankscopeatlas.com/sitemap.xml
+Sitemap: https://bankscope.pages.dev/sitemap.xml

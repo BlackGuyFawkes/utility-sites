@@ -1,11 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://taxcalchub.com/sitemap.xml
-
-# Crawl-delay for bots
-Crawl-delay: 1
-
-# Disallow admin paths (none on static site)
-Disallow: /admin/
-Disallow: /api/
+Sitemap: https://taxcalchub.pages.dev/sitemap.xml

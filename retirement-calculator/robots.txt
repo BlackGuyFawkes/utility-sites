@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://retirement-calculator.pages.dev/sitemap.xml

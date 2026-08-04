@@ -1,6 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://salarycalchub.com/sitemap.xml
-Crawl-delay: 1
-Disallow: /admin/
-Disallow: /api/
+
+Sitemap: https://salarycalchub.pages.dev/sitemap.xml

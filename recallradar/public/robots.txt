@@ -1,6 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /search?
-Disallow: /api/
 
-Sitemap: https://your-final-domain.example/sitemap.xml
+Sitemap: https://recallradar.pages.dev/sitemap.xml

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sales-tax-nexus.pages.dev/sitemap.xml

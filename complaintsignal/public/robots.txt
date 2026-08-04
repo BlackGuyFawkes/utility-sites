@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /api/
-Disallow: /search?
-Sitemap: https://complaintsignal.com/sitemap.xml
+
+Sitemap: https://complaintsignal.pages.dev/sitemap.xml
