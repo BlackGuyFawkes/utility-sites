@@ -1,0 +1,216 @@
+name: Deploy Utility Sites
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloudflare-pages-deployment
+  cancel-in-progress: false
+
+jobs:
+  discover-sites:
+    runs-on: ubuntu-latest
+
+    outputs:
+      matrix: ${{ steps.generate.outputs.matrix }}
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Generate site matrix
+        id: generate
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          python3 <<'PY' > /tmp/sites.json
+          import json
+          from pathlib import Path
+
+          root = Path(".")
+
+          allowed_sites = {
+              "site1-landscaping",
+              "site2-self-employment-tax",
+              "site3-machinist",
+              "site4-hvac",
+              "site5-ev-charging",
+              "site6-sales-tax-nexus",
+              "site7-rent-vs-buy",
+              "site8-oilspecdb",
+              "site9-caseplain",
+              "site20-chemsafetyiq",
+              "site21-solarpayback",
+              "site22-regwatchhq",
+              "site23-movecostiq",
+              "site24-findcareiq",
+              "site25-hvaccostmap",
+          }
+
+          sites = []
+
+          for site_name in sorted(allowed_sites):
+              site = root / site_name
+
+              if not site.is_dir():
+                  continue
+
+              project_name = site_name.split("-", 1)[1].lower()
+
+              if (site / "package.json").exists():
+                  output_directory = "dist"
+                  site_type = "vite"
+              elif (site / "index.html").exists():
+                  output_directory = "."
+                  site_type = "static"
+              else:
+                  raise SystemExit(
+                      f"{site_name} has neither package.json nor index.html"
+                  )
+
+              sites.append({
+                  "folder": site_name,
+                  "project": project_name,
+                  "type": site_type,
+                  "output": output_directory,
+              })
+
+          if not sites:
+              raise SystemExit("No deployable sites found.")
+
+          print(json.dumps({"include": sites}))
+          PY
+
+          MATRIX="$(cat /tmp/sites.json)"
+
+          echo "Deployment matrix:"
+          echo "$MATRIX" | python3 -m json.tool
+
+          echo "matrix=$MATRIX" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    needs: discover-sites
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix: ${{ fromJson(needs.discover-sites.outputs.matrix) }}
+
+    name: Deploy ${{ matrix.project }}
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        if: matrix.type == 'vite'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: ${{ matrix.folder }}/package-lock.json
+
+      - name: Install dependencies
+        if: matrix.type == 'vite'
+        working-directory: ${{ matrix.folder }}
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install
+          fi
+
+      - name: Build site
+        if: matrix.type == 'vite'
+        working-directory: ${{ matrix.folder }}
+        run: npm run build
+
+      - name: Verify output
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          if [ "${{ matrix.type }}" = "vite" ]; then
+            OUTPUT="${{ matrix.folder }}/${{ matrix.output }}"
+          else
+            OUTPUT="${{ matrix.folder }}"
+          fi
+
+          if [ ! -f "$OUTPUT/index.html" ]; then
+            echo "Missing deployment entry page:"
+            echo "$OUTPUT/index.html"
+            exit 1
+          fi
+
+          echo "Deploying from $OUTPUT"
+
+      - name: Create project if necessary
+        shell: bash
+        env:
+          PROJECT_NAME: ${{ matrix.project }}
+          SITE_DIRECTORY: ${{ matrix.folder }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -uo pipefail
+
+          if [ -z "${PROJECT_NAME:-}" ] && [ -n "${SITE_DIRECTORY:-}" ]; then
+            PROJECT_NAME="$(basename "$SITE_DIRECTORY")"
+            PROJECT_NAME="$(printf '%s' "$PROJECT_NAME" | sed -E 's/^site[0-9]+-//')"
+          fi
+
+          if [ -z "${PROJECT_NAME:-}" ]; then
+            echo "ERROR: Could not determine the Cloudflare Pages project name."
+            echo "Matrix data: ${{ toJson(matrix) }}"
+            exit 1
+          fi
+
+          echo "Resolved Cloudflare Pages project: $PROJECT_NAME"
+
+          echo "Checking Cloudflare Pages project: $PROJECT_NAME"
+
+          set +e
+          CREATE_OUTPUT=$(npx wrangler pages project create "$PROJECT_NAME" \
+            --production-branch=main 2>&1)
+          CREATE_STATUS=$?
+          set -e
+
+          printf '%s\n' "$CREATE_OUTPUT"
+
+          if [ "$CREATE_STATUS" -eq 0 ]; then
+            echo "Created Cloudflare Pages project: $PROJECT_NAME"
+          elif printf '%s' "$CREATE_OUTPUT" | grep -Eqi \
+            'already exists|code:[[:space:]]*8000002|code[[:space:]]+8000002'; then
+            echo "Project already exists; continuing to deployment."
+          else
+            echo "Cloudflare project creation failed unexpectedly."
+            exit "$CREATE_STATUS"
+          fi
+      - name: Deploy to Cloudflare Pages
+        shell: bash
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+
+          if [ "${{ matrix.type }}" = "vite" ]; then
+            OUTPUT="${{ matrix.folder }}/${{ matrix.output }}"
+          else
+            OUTPUT="${{ matrix.folder }}"
+          fi
+
+          npx --yes wrangler@latest pages deploy "$OUTPUT" \
+            --project-name "${{ matrix.project }}" \
+            --branch main
