@@ -6,12 +6,14 @@ import Faq from '../components/Faq';
 import { colleges, majors } from '../lib/catalog';
 import { SITE } from '../config/site';
 import { ArrowIcon, CheckIcon, CompareIcon } from '../components/Icons';
+import LatestUpdates from '../components/LatestUpdates';
 
 export default function HomePage() {
   const featured = [...colleges].sort((a, b) => b.valueScore - a.valueScore).slice(0, 6);
   const schema = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: SITE.url, potentialAction: { '@type': 'SearchAction', target: `${SITE.url}/search?q={search_term_string}`, 'query-input': 'required name=search_term_string' } }, { '@context': 'https://schema.org', '@type': 'Organization', name: SITE.name, url: SITE.url, logo: `${SITE.url}/favicon.svg` }];
   return (
     <>
+      <LatestUpdates />
       <Seo title="Compare College Cost, Debt and Outcomes" description={SITE.description} path="/" schema={schema}/>
       <section className="hero">
         <div className="container hero-grid">

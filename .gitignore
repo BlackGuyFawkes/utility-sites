@@ -39,3 +39,7 @@ build/
 .next/
 !.env.example
 *.log
+
+# Generated Cloudflare D1 binding IDs
+/automation/d1/database-ids.json
+**/.dev.vars

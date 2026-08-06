@@ -1,0 +1,13 @@
+name: Legacy Static Page Refresh (Disabled)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  notice:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Static generation is disabled. D1 is updated by Cloudflare without rebuilding sites."

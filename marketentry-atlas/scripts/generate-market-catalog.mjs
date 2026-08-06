@@ -1,8 +1,8 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
-const key = process.env.CENSUS_API_KEY;
-if (!key) throw new Error('CENSUS_API_KEY is required. Request a free key from https://api.census.gov/data/key_signup.html');
+const key = process.env.CENSUS_API_KEY || '';
+if (!key) console.warn('CENSUS_API_KEY is not set. The generator will use the lower anonymous request limit.');
 const year = process.env.ACS_YEAR || '2024';
 const types = new Set((process.env.CATALOG_TYPES || 'county,place').split(',').map((value) => value.trim()).filter(Boolean));
 const maxMarkets = Number(process.env.MAX_MARKETS || 0);
@@ -17,7 +17,7 @@ async function getGeographies(type, state) {
   url.searchParams.set('get', 'NAME');
   url.searchParams.set('for', `${type}:*`);
   url.searchParams.set('in', `state:${state.fips}`);
-  url.searchParams.set('key', key);
+  if (key) url.searchParams.set('key', key);
   const response = await fetch(url, { headers: { Accept: 'application/json' } });
   if (!response.ok) throw new Error(`${type} query for ${state.name} returned ${response.status}: ${(await response.text()).slice(0, 200)}`);
   const table = await response.json();

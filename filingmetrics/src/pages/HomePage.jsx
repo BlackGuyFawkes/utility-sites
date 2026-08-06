@@ -4,10 +4,12 @@ import SearchBox from '../components/SearchBox';
 import Seo from '../components/Seo';
 import { websiteSchema } from '../lib/seo';
 import companies from '../data/companies.json';
+import LatestUpdates from '../components/LatestUpdates';
 
 export default function HomePage() {
   return (
     <>
+      <LatestUpdates />
       <Seo
         title="FilingMetrics — SEC filing and company financial research"
         description="Research public-company revenue, cash flow, balance sheets, and SEC filing histories using official EDGAR data."

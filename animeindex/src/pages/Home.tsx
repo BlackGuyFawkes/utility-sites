@@ -3,6 +3,7 @@ import { Link } from 'react-router';
 import { topAnime, seasonalNow, GENRES, type Anime } from '@/lib/api';
 import { AnimeCard, Grid, SkeletonGrid } from '@/components/Cards';
 import { Flame, Sparkles } from 'lucide-react';
+import LatestUpdates from '../components/LatestUpdates';
 
 export default function Home() {
   const [top, setTop] = useState<Anime[]>([]);
@@ -15,6 +16,7 @@ export default function Home() {
 
   return (
     <div className="space-y-12">
+      <LatestUpdates />
       <section className="text-center space-y-4 py-8">
         <h1 className="text-4xl font-bold tracking-tight">Every anime, manga & character — <span className="text-rose-500">indexed</span></h1>
         <p className="text-muted-foreground max-w-2xl mx-auto">

@@ -7,12 +7,14 @@ import { INDUSTRIES } from '../data/industries';
 import markets from '../data/markets.json';
 import { industryPath, marketPath } from '../lib/format';
 import { websiteSchema } from '../lib/seo';
+import LatestUpdates from '../components/LatestUpdates';
 
 export default function HomePage() {
   const featuredMarkets = markets.filter((market) => market.featured).slice(0, 8);
   const featuredIndustries = INDUSTRIES.slice(0, 8);
   return (
     <>
+      <LatestUpdates />
       <Seo
         title="MarketEntry Atlas | Local business market data"
         description="Explore local customer demographics, establishments, employment, and payroll by U.S. county, city, and industry."

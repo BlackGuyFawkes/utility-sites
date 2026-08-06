@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   discover-sites:
-    name: Discover sites
+    name: Discover changed sites
     runs-on: ubuntu-latest
 
     outputs:
@@ -25,89 +25,137 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Discover deployable projects
         id: discover
         shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BEFORE_SHA: ${{ github.event.before }}
+          CURRENT_SHA: ${{ github.sha }}
         run: |
           python3 <<'PY'
           import json
           import os
           import re
+          import subprocess
           from pathlib import Path
 
-          root = Path(".")
+          root = Path('.')
+          ignored = {'.git', '.github', 'automation', 'node_modules'}
+          deploy_all = os.environ.get('EVENT_NAME') == 'workflow_dispatch'
+          changed_roots = set()
+
+          before = os.environ.get('BEFORE_SHA', '')
+          current = os.environ.get('CURRENT_SHA', 'HEAD')
+
+          if not deploy_all:
+              if not before or set(before) == {'0'}:
+                  deploy_all = True
+              else:
+                  try:
+                      changed = subprocess.check_output(
+                          ['git', 'diff', '--name-only', before, current],
+                          text=True,
+                      ).splitlines()
+                  except subprocess.CalledProcessError:
+                      deploy_all = True
+                      changed = []
+
+                  if '.github/workflows/deploy-cloudflare-pages.yml' in changed:
+                      deploy_all = True
+
+                  for filename in changed:
+                      parts = Path(filename).parts
+                      if parts:
+                          changed_roots.add(parts[0])
+
           projects = []
-
-          ignored = {
-              ".git",
-              ".github",
-              "node_modules",
-          }
-
           for folder in sorted(root.iterdir(), key=lambda p: p.name.lower()):
-              if not folder.is_dir():
+              if not folder.is_dir() or folder.name in ignored or folder.name.startswith('.'):
                   continue
 
-              if folder.name in ignored or folder.name.startswith("."):
-                  continue
-
-              package_json = folder / "package.json"
-              index_html = folder / "index.html"
-
+              package_json = folder / 'package.json'
+              index_html = folder / 'index.html'
               if not package_json.exists() and not index_html.exists():
                   continue
+              if not deploy_all and folder.name not in changed_roots:
+                  continue
 
-              project_name = re.sub(
-                  r"^site\d+-",
-                  "",
-                  folder.name.lower()
-              )
-
-              project_name = re.sub(
-                  r"[^a-z0-9-]+",
-                  "-",
-                  project_name
-              ).strip("-")
-
-              if package_json.exists():
-                  project_type = "node"
-              else:
-                  project_type = "static"
-
+              project_name = re.sub(r'^site\d+-', '', folder.name.lower())
+              project_name = re.sub(r'[^a-z0-9-]+', '-', project_name).strip('-')
+              wrangler = folder / 'wrangler.toml'
+              if wrangler.exists():
+                  match = re.search(r'^name\s*=\s*["\']([^"\']+)["\']', wrangler.read_text(encoding='utf-8'), re.MULTILINE)
+                  if match:
+                      project_name = match.group(1)
               projects.append({
-                  "folder": folder.name,
-                  "project": project_name,
-                  "type": project_type,
+                  'folder': folder.name,
+                  'project': project_name,
+                  'type': 'node' if package_json.exists() else 'static',
               })
 
-          matrix = {"include": projects}
+          matrix = {'include': projects}
+          with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as output:
+              output.write('matrix=' + json.dumps(matrix, separators=(',', ':')) + '\n')
+              output.write(f'count={len(projects)}\n')
 
-          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
-              output.write(
-                  "matrix=" +
-                  json.dumps(matrix, separators=(",", ":")) +
-                  "\n"
-              )
-              output.write(f"count={len(projects)}\n")
-
-          print(f"Discovered {len(projects)} deployable projects:")
-
+          mode = 'all sites' if deploy_all else 'changed sites only'
+          print(f'Deployment mode: {mode}')
+          print(f'Discovered {len(projects)} deployable projects:')
           for project in projects:
-              print(
-                  f"  {project['folder']} -> "
-                  f"{project['project']} "
-                  f"({project['type']})"
-              )
+              print(f"  {project['folder']} -> {project['project']} ({project['type']})")
           PY
+
+  setup-d1:
+    name: Prepare D1 databases
+    needs: discover-sites
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Create databases and write bindings
+        run: node automation/setup-cloudflare-d1.mjs
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+      - name: Pack generated Wrangler configurations
+        run: |
+          python3 <<'PY'
+          import json
+          import tarfile
+          from pathlib import Path
+          root = Path('.')
+          sites = json.loads((root / 'automation/d1/sites.json').read_text())
+          paths = [root / key / 'wrangler.toml' for key in sites]
+          paths.append(root / 'automation/d1-publisher/wrangler.toml')
+          with tarfile.open('d1-configs.tgz', 'w:gz') as archive:
+              for item in paths:
+                  archive.add(item, arcname=item.as_posix())
+          PY
+
+      - name: Upload generated bindings
+        uses: actions/upload-artifact@v4
+        with:
+          name: d1-configs
+          path: d1-configs.tgz
+          retention-days: 1
 
   deploy:
     name: Deploy ${{ matrix.project }}
     needs:
       - discover-sites
-
+      - setup-d1
     if: needs.discover-sites.outputs.count != '0'
-
     runs-on: ubuntu-latest
 
     strategy:
@@ -126,11 +174,20 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
+      - name: Download D1 bindings
+        uses: actions/download-artifact@v4
+        with:
+          name: d1-configs
+          path: .d1-configs
+
+      - name: Apply D1 bindings
+        run: tar -xzf .d1-configs/d1-configs.tgz -C "$GITHUB_WORKSPACE"
+
       - name: Set up Node.js
         if: matrix.type == 'node'
         uses: actions/setup-node@v4
         with:
-          node-version: "22"
+          node-version: '22'
           cache: npm
           cache-dependency-path: ${{ matrix.folder }}/package-lock.json
 
@@ -140,26 +197,14 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-
           rm -rf node_modules
-
           if [ -f package-lock.json ]; then
-            echo "Trying npm ci..."
-
             if ! npm ci --no-audit --no-fund; then
-              echo "npm ci failed. Falling back to npm install."
               rm -rf node_modules
-
-              npm install \
-                --legacy-peer-deps \
-                --no-audit \
-                --no-fund
+              npm install --legacy-peer-deps --no-audit --no-fund
             fi
           else
-            npm install \
-              --legacy-peer-deps \
-              --no-audit \
-              --no-fund
+            npm install --legacy-peer-deps --no-audit --no-fund
           fi
 
       - name: Build site
@@ -168,21 +213,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-
-          HAS_BUILD_SCRIPT="$(
-            node -e '
-              const pkg = require("./package.json");
-              process.stdout.write(
-                pkg.scripts && pkg.scripts.build ? "yes" : "no"
-              );
-            '
-          )"
-
-          if [ "$HAS_BUILD_SCRIPT" != "yes" ]; then
-            echo "ERROR: package.json has no build script."
-            exit 1
-          fi
-
+          node -e 'const p=require("./package.json"); if(!p.scripts?.build) process.exit(1)'
           npm run build
 
       - name: Determine deployment directory
@@ -190,16 +221,11 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-
           SITE_PATH="$GITHUB_WORKSPACE/$SITE_FOLDER"
           OUTPUT_DIR=""
 
           if [ "$SITE_TYPE" = "static" ]; then
-            if [ ! -f "$SITE_PATH/index.html" ]; then
-              echo "ERROR: Static project has no index.html."
-              exit 1
-            fi
-
+            [ -f "$SITE_PATH/index.html" ] || { echo "Missing $SITE_PATH/index.html"; exit 1; }
             OUTPUT_DIR="$SITE_PATH"
           else
             for candidate in dist build out public; do
@@ -208,67 +234,100 @@ jobs:
                 break
               fi
             done
-
-            if [ -z "$OUTPUT_DIR" ]; then
-              echo "ERROR: No deployable build output found."
-              echo
-              echo "Directories created by the build:"
-              find "$SITE_PATH" \
-                -maxdepth 2 \
-                -type d \
-                | sort
-              exit 1
-            fi
+            [ -n "$OUTPUT_DIR" ] || { echo "No deployable build output found in $SITE_PATH"; exit 1; }
           fi
 
-          echo "Deployment directory: $OUTPUT_DIR"
           echo "directory=$OUTPUT_DIR" >> "$GITHUB_OUTPUT"
+          echo "Deployment directory: $OUTPUT_DIR"
 
       - name: Create project if necessary
+        working-directory: ${{ matrix.folder }}
         shell: bash
         run: |
           set -uo pipefail
-
-          echo "Checking Cloudflare Pages project: $PROJECT_NAME"
-
           set +e
-
-          CREATE_OUTPUT="$(
-            npx wrangler pages project create "$PROJECT_NAME" \
-              --production-branch=main \
-              2>&1
-          )"
-
+          CREATE_OUTPUT="$(npx --yes wrangler@latest pages project create "$PROJECT_NAME" --production-branch=main 2>&1)"
           CREATE_STATUS=$?
-
           set -e
-
           printf '%s\n' "$CREATE_OUTPUT"
-
           if [ "$CREATE_STATUS" -eq 0 ]; then
             echo "Created project: $PROJECT_NAME"
-          elif printf '%s' "$CREATE_OUTPUT" |
-            grep -Eqi \
-              'already exists|8000002'; then
+          elif printf '%s' "$CREATE_OUTPUT" | grep -Eqi 'already exists|8000002'; then
             echo "Project already exists. Continuing."
           else
-            echo "Cloudflare project creation failed."
             exit "$CREATE_STATUS"
           fi
 
       - name: Deploy to Cloudflare Pages
+        working-directory: ${{ matrix.folder }}
         shell: bash
         run: |
           set -euo pipefail
-
-          OUTPUT_DIR="${{ steps.output.outputs.directory }}"
-
-          echo "Deploying:"
-          echo "  Project: $PROJECT_NAME"
-          echo "  Folder:  $SITE_FOLDER"
-          echo "  Output:  $OUTPUT_DIR"
-
-          npx wrangler pages deploy "$OUTPUT_DIR" \
+          npx --yes wrangler@latest pages deploy "${{ steps.output.outputs.directory }}" \
             --project-name="$PROJECT_NAME" \
             --branch=main \
             --commit-dirty=true
+
+  deploy-publisher:
+    name: Deploy eight-hour D1 publisher
+    needs: setup-d1
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: automation/d1-publisher
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Download D1 bindings
+        uses: actions/download-artifact@v4
+        with:
+          name: d1-configs
+          path: .d1-configs
+
+      - name: Apply D1 bindings
+        working-directory: .
+        run: tar -xzf .d1-configs/d1-configs.tgz -C "$GITHUB_WORKSPACE"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install publisher tools
+        run: npm install --no-audit --no-fund
+
+      - name: Deploy scheduled publisher
+        run: npx wrangler deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+      - name: Add publisher secrets
+        shell: bash
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          ADMIN_TOKEN: ${{ secrets.D1_PUBLISHER_ADMIN_TOKEN }}
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+          COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
+          OPENFDA_API_KEY: ${{ secrets.OPENFDA_API_KEY }}
+          DOG_API_KEY: ${{ secrets.DOG_API_KEY }}
+          CAT_API_KEY: ${{ secrets.CAT_API_KEY }}
+          COLLEGE_SCORECARD_API_KEY: ${{ secrets.COLLEGE_SCORECARD_API_KEY }}
+          CENSUS_API_KEY: ${{ secrets.CENSUS_API_KEY }}
+          FDIC_API_KEY: ${{ secrets.FDIC_API_KEY }}
+          OPENLIBRARY_USER_AGENT: ${{ secrets.OPENLIBRARY_USER_AGENT }}
+        run: |
+          node - <<'NODE'
+          const fs = require('fs');
+          const names = ['ADMIN_TOKEN','SEC_USER_AGENT','COINGECKO_API_KEY','OPENFDA_API_KEY','DOG_API_KEY','CAT_API_KEY','COLLEGE_SCORECARD_API_KEY','CENSUS_API_KEY','FDIC_API_KEY','OPENLIBRARY_USER_AGENT'];
+          const values = Object.fromEntries(names.filter(name => process.env[name]).map(name => [name, process.env[name]]));
+          fs.writeFileSync('/tmp/d1-publisher-secrets.json', JSON.stringify(values));
+          console.log(`Prepared ${Object.keys(values).length} publisher secrets.`);
+          NODE
+          if [ "$(node -p "Object.keys(require('/tmp/d1-publisher-secrets.json')).length")" -gt 0 ]; then
+            npx wrangler secret bulk /tmp/d1-publisher-secrets.json
+          else
+            echo "No publisher secrets supplied. Public APIs will still run, except SEC filing imports."
+          fi

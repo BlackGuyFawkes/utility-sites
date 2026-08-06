@@ -1,0 +1,82 @@
+{
+  "anime-universe": {
+    "name": "AnimeUniverse",
+    "database": "anime-content",
+    "binding": "ANIME_CONTENT_DB"
+  },
+  "animeindex": {
+    "name": "AnimeIndex",
+    "database": "anime-content",
+    "binding": "ANIME_CONTENT_DB"
+  },
+  "book-atlas": {
+    "name": "Book Atlas",
+    "database": "reference-content",
+    "binding": "REFERENCE_CONTENT_DB"
+  },
+  "food-atlas": {
+    "name": "Food Atlas",
+    "database": "reference-content",
+    "binding": "REFERENCE_CONTENT_DB"
+  },
+  "pet-breed-atlas": {
+    "name": "PetBreedAtlas",
+    "database": "reference-content",
+    "binding": "REFERENCE_CONTENT_DB"
+  },
+  "cryptopulse": {
+    "name": "CryptoPulse",
+    "database": "live-snapshots",
+    "binding": "LIVE_SNAPSHOTS_DB"
+  },
+  "weatheratlas": {
+    "name": "WeatherAtlas",
+    "database": "live-snapshots",
+    "binding": "LIVE_SNAPSHOTS_DB"
+  },
+  "symptomwiki": {
+    "name": "SymptomWiki",
+    "database": "health-content",
+    "binding": "HEALTH_CONTENT_DB"
+  },
+  "bankscope": {
+    "name": "BankScope",
+    "database": "finance-content",
+    "binding": "FINANCE_CONTENT_DB"
+  },
+  "collegevalue-atlas": {
+    "name": "CollegeValue Atlas",
+    "database": "finance-content",
+    "binding": "FINANCE_CONTENT_DB"
+  },
+  "filingmetrics": {
+    "name": "FilingMetrics",
+    "database": "finance-content",
+    "binding": "FINANCE_CONTENT_DB"
+  },
+  "complaintsignal": {
+    "name": "ComplaintSignal",
+    "database": "consumer-content",
+    "binding": "CONSUMER_CONTENT_DB"
+  },
+  "recallradar": {
+    "name": "RecallRadar",
+    "database": "consumer-content",
+    "binding": "CONSUMER_CONTENT_DB"
+  },
+  "disasterhistory-atlas": {
+    "name": "DisasterHistory Atlas",
+    "database": "government-content",
+    "binding": "GOVERNMENT_CONTENT_DB"
+  },
+  "ecocompliance-atlas": {
+    "name": "EcoCompliance Atlas",
+    "database": "government-content",
+    "binding": "GOVERNMENT_CONTENT_DB"
+  },
+  "marketentry-atlas": {
+    "name": "MarketEntry Atlas",
+    "database": "market-content",
+    "binding": "MARKET_CONTENT_DB"
+  }
+}

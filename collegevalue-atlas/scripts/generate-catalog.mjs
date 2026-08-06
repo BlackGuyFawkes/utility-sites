@@ -1,6 +1,6 @@
 import fs from 'node:fs/promises';
-const key = process.env.COLLEGE_SCORECARD_API_KEY || process.env.SCORECARD_BUILD_API_KEY;
-if (!key) { console.error('Set COLLEGE_SCORECARD_API_KEY or SCORECARD_BUILD_API_KEY before running this script.'); process.exit(1); }
+const key = process.env.COLLEGE_SCORECARD_API_KEY || process.env.SCORECARD_BUILD_API_KEY || 'DEMO_KEY';
+if (key === 'DEMO_KEY') console.warn('Using Data.gov DEMO_KEY. Add COLLEGE_SCORECARD_API_KEY for higher limits.');
 const limit = Math.max(1, Math.min(100, Number(process.env.SCORECARD_PAGES || 10)));
 const fields = ['id','school.name','school.city','school.state','school.zip','school.school_url','school.ownership','latest.student.size','latest.admissions.admission_rate.overall','latest.cost.avg_net_price.overall','latest.cost.tuition.in_state','latest.cost.tuition.out_of_state','latest.completion.rate_suppressed.overall','latest.earnings.10_yrs_after_entry.median','latest.aid.median_debt.completers.overall'];
 const ownership={1:'Public',2:'Private nonprofit',3:'Private for-profit'};

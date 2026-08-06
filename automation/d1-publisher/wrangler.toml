@@ -1,0 +1,50 @@
+name = "utility-sites-d1-publisher"
+main = "src/index.js"
+compatibility_date = "2026-08-01"
+workers_dev = true
+
+[triggers]
+crons = ["7 */8 * * *", "17 */8 * * *", "27 */8 * * *", "37 */8 * * *"]
+
+[vars]
+ACS_YEAR = "2024"
+
+[[d1_databases]]
+binding = "ANIME_CONTENT_DB"
+database_name = "anime-content"
+database_id = "REPLACE_WITH_ANIME_CONTENT_DB_ID"
+
+[[d1_databases]]
+binding = "REFERENCE_CONTENT_DB"
+database_name = "reference-content"
+database_id = "REPLACE_WITH_REFERENCE_CONTENT_DB_ID"
+
+[[d1_databases]]
+binding = "LIVE_SNAPSHOTS_DB"
+database_name = "live-snapshots"
+database_id = "REPLACE_WITH_LIVE_SNAPSHOTS_DB_ID"
+
+[[d1_databases]]
+binding = "HEALTH_CONTENT_DB"
+database_name = "health-content"
+database_id = "REPLACE_WITH_HEALTH_CONTENT_DB_ID"
+
+[[d1_databases]]
+binding = "FINANCE_CONTENT_DB"
+database_name = "finance-content"
+database_id = "REPLACE_WITH_FINANCE_CONTENT_DB_ID"
+
+[[d1_databases]]
+binding = "CONSUMER_CONTENT_DB"
+database_name = "consumer-content"
+database_id = "REPLACE_WITH_CONSUMER_CONTENT_DB_ID"
+
+[[d1_databases]]
+binding = "GOVERNMENT_CONTENT_DB"
+database_name = "government-content"
+database_id = "REPLACE_WITH_GOVERNMENT_CONTENT_DB_ID"
+
+[[d1_databases]]
+binding = "MARKET_CONTENT_DB"
+database_name = "market-content"
+database_id = "REPLACE_WITH_MARKET_CONTENT_DB_ID"

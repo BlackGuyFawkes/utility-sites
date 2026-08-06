@@ -1,10 +1,12 @@
 import { Link } from 'react-router';
 import { COMMON_SYMPTOMS, POPULAR_DRUGS } from '@/lib/api';
 import { FileWarning, Pill, Stethoscope } from 'lucide-react';
+import LatestUpdates from '../components/LatestUpdates';
 
 export default function Home() {
   return (
     <div className="space-y-12">
+      <LatestUpdates />
       <section className="text-center space-y-4 py-6">
         <h1 className="text-4xl font-bold tracking-tight">
           What side effects has a drug <span className="text-teal-600">actually been reported</span> to cause?

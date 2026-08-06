@@ -1,10 +1,12 @@
 import { Link } from 'react-router';
 import { FEATURED_CITIES } from '@/lib/api';
 import { CalendarDays, CloudSun, History, Thermometer } from 'lucide-react';
+import LatestUpdates from '../components/LatestUpdates';
 
 export default function Home() {
   return (
     <div className="space-y-12">
+      <LatestUpdates />
       <section className="text-center space-y-4 py-10">
         <h1 className="text-4xl font-bold tracking-tight">
           Weather & climate for <span className="text-sky-500">every place on Earth</span>

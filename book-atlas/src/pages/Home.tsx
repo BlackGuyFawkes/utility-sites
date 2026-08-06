@@ -11,6 +11,7 @@ import { Input } from '@/components/ui/input'
 import { featuredAuthors, featuredSeries, featuredSubjects, faqs } from '@/data/content'
 import { searchBooks, slugify } from '@/lib/api'
 import type { BookDoc } from '@/lib/types'
+import LatestUpdates from '../components/LatestUpdates';
 
 export default function Home() {
   const [query, setQuery] = useState('')
@@ -32,6 +33,7 @@ export default function Home() {
 
   return (
     <div>
+      <LatestUpdates />
       <Seo title="BookAtlas | Book Discovery, Authors & Subjects" description="Explore books by author, subject, series, publisher, and edition. BookAtlas uses Open Library data to help readers discover their next book." canonical="/" structuredData={{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'BookAtlas', url: 'https://bookatlas.example.com', potentialAction: { '@type': 'SearchAction', target: 'https://bookatlas.example.com/search?q={search_term_string}', 'query-input': 'required name=search_term_string' } }} />
       <section className="relative overflow-hidden border-b bg-[radial-gradient(circle_at_top_left,#fbbf24,transparent_35%),linear-gradient(135deg,#0f172a,#1e293b)] text-white">
         <div className="absolute right-8 top-8 hidden rotate-6 rounded-3xl border border-white/20 bg-white/10 p-8 backdrop-blur lg:block"><BookMarked className="size-40 text-amber-300" /></div>

@@ -1,6 +1,8 @@
 name = "ecocompliance-atlas"
-compatibility_date = "2026-07-01"
+compatibility_date = "2026-08-01"
 pages_build_output_dir = "dist"
 
-[vars]
-ECHO_API_BASE = "https://echodata.epa.gov/echo/echo_rest_services"
+[[d1_databases]]
+binding = "DB"
+database_name = "government-content"
+database_id = "REPLACE_WITH_GOVERNMENT_CONTENT_DB_ID"

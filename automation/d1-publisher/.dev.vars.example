@@ -1,0 +1,15 @@
+# Required for manually running /run
+ADMIN_TOKEN=replace-with-a-long-random-value
+
+# Strongly recommended by SEC EDGAR
+SEC_USER_AGENT=FilingMetrics your-email@example.com
+
+# Optional API keys. Public endpoints are used when possible.
+COINGECKO_API_KEY=
+OPENFDA_API_KEY=
+DOG_API_KEY=
+CAT_API_KEY=
+COLLEGE_SCORECARD_API_KEY=
+CENSUS_API_KEY=
+FDIC_API_KEY=
+OPENLIBRARY_USER_AGENT=BookAtlas your-email@example.com

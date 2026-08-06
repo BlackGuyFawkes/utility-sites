@@ -3,6 +3,7 @@ import { Link } from 'react-router';
 import { fetchMarkets, formatMoney, formatBig, FIATS, FIAT_SYMBOLS, type CoinMarket, type Fiat } from '@/lib/api';
 import Sparkline from '@/components/Sparkline';
 import { TrendingUp, Calculator } from 'lucide-react';
+import LatestUpdates from '../components/LatestUpdates';
 
 function Change({ v }: { v?: number }) {
   if (v === undefined || v === null) return <span className="text-muted-foreground">—</span>;
@@ -26,6 +27,7 @@ export default function Home() {
 
   return (
     <div className="space-y-6">
+      <LatestUpdates />
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="text-3xl font-bold flex items-center gap-2"><TrendingUp className="h-7 w-7 text-amber-500" /> Top cryptocurrencies</h1>

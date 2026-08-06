@@ -10,6 +10,7 @@ import { AlertIcon, CalendarIcon, MapPinIcon, ShieldIcon, WaterIcon } from '../c
 import { api } from '../lib/api';
 import { counties, countyPath, hazards, hazardPath, states, statePath, years, yearPath } from '../lib/catalog';
 import { SITE } from '../config/site';
+import LatestUpdates from '../components/LatestUpdates';
 
 const faq = [
   { q: 'Does a FEMA declaration mean every property in the listed county was damaged?', a: 'No. A designated area is included in a federal declaration, but damage and eligibility vary by property, applicant, program and event. Use official local and FEMA guidance for a specific situation.' },
@@ -25,7 +26,7 @@ export default function HomePage() {
     { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: SITE.url, potentialAction: { '@type': 'SearchAction', target: `${SITE.url}/search?q={search_term_string}`, 'query-input': 'required name=search_term_string' } },
     { '@context': 'https://schema.org', '@type': 'Organization', name: SITE.name, url: SITE.url }
   ];
-  return <>
+  return <><LatestUpdates />
     <Seo title="FEMA Disaster History by State, County, Hazard and Year" description="Search FEMA disaster declarations and explore historical designated areas, assistance summaries and selected flood-claim context by place and event." path="/" schema={schema}/>
     <section className="hero"><div className="container hero-grid"><div><p className="eyebrow">Federal disaster records, made easier to explore</p><h1>See how disaster declarations shaped a <span>place over time.</span></h1><p className="hero-copy">Search FEMA declarations by disaster number, title, state or county. Review affected areas, authorized programs, incident dates and public assistance context without turning history into a risk score.</p><SearchBox/><p className="search-hint">Try “Hurricane Ian,” “4791,” “Florida” or “Los Angeles County.”</p></div><div className="hero-panel"><p className="eyebrow">Each profile can include</p><div className="signal-grid"><div><AlertIcon/><span>Declaration type and incident category</span></div><div><CalendarIcon/><span>Incident and declaration timeline</span></div><div><MapPinIcon/><span>Counties and designated areas</span></div><div><WaterIcon/><span>Selected assistance and flood-record context</span></div></div><div className="trust-strip"><strong>History, not a forecast</strong><span>We do not publish property-risk scores, emergency alerts or insurance recommendations.</span></div></div></div></section>
 

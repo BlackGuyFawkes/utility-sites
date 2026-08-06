@@ -1,0 +1,8 @@
+name = "food-atlas"
+compatibility_date = "2026-08-01"
+pages_build_output_dir = "dist"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "reference-content"
+database_id = "REPLACE_WITH_REFERENCE_CONTENT_DB_ID"

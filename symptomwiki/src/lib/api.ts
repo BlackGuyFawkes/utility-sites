@@ -1,6 +1,10 @@
 // OpenFDA API client — US government public data. API key raises limits to 120k req/day.
 const FDA = 'https://api.fda.gov';
-const KEY = 'cl1fzwyci8DVhMlJH8u0qIF6Of82MWIgzNDF07xZ';
+const KEY = '';
+
+function apiKeyParam() {
+  return KEY ? `api_key=${encodeURIComponent(KEY)}&` : '';
+}
 
 async function getJSON(url: string) {
   const res = await fetch(url);
@@ -50,7 +54,7 @@ export function slugify(s: string): string {
 export async function searchDrugLabels(query: string, limit = 20): Promise<DrugSummary[]> {
   const q = encodeURIComponent(query);
   const data = await getJSON(
-    `${FDA}/drug/label.json?api_key=${KEY}&search=(openfda.brand_name:"${q}"+openfda.generic_name:"${q}")&limit=${limit}`
+    `${FDA}/drug/label.json?${apiKeyParam()}search=(openfda.brand_name:"${q}"+openfda.generic_name:"${q}")&limit=${limit}`
   );
   if (!data?.results) return [];
   return data.results.map((r: DrugLabel) => ({
@@ -66,9 +70,9 @@ export async function searchDrugLabels(query: string, limit = 20): Promise<DrugS
 export async function getDrugLabel(brand: string): Promise<DrugLabel | null> {
   const name = brand.replace(/-/g, ' ');
   const q = encodeURIComponent(`"${name}"`);
-  let data = await getJSON(`${FDA}/drug/label.json?api_key=${KEY}&search=openfda.brand_name:${q}&limit=1`);
+  let data = await getJSON(`${FDA}/drug/label.json?${apiKeyParam()}search=openfda.brand_name:${q}&limit=1`);
   if (!data?.results?.length) {
-    data = await getJSON(`${FDA}/drug/label.json?api_key=${KEY}&search=openfda.generic_name:${q}&limit=1`);
+    data = await getJSON(`${FDA}/drug/label.json?${apiKeyParam()}search=openfda.generic_name:${q}&limit=1`);
   }
   return data?.results?.[0] ?? null;
 }
@@ -77,7 +81,7 @@ export async function getDrugLabel(brand: string): Promise<DrugLabel | null> {
 export async function getDrugSideEffects(brand: string, limit = 25): Promise<{ total: number; effects: CountResult[] }> {
   const name = encodeURIComponent(brand.replace(/-/g, ' ').toUpperCase());
   const data = await getJSON(
-    `${FDA}/drug/event.json?api_key=${KEY}&search=patient.drug.medicinalproduct:"${name}"&count=patient.reaction.reactionmeddrapt.exact`
+    `${FDA}/drug/event.json?${apiKeyParam()}search=patient.drug.medicinalproduct:"${name}"&count=patient.reaction.reactionmeddrapt.exact`
   );
   const effects: CountResult[] = (data?.results ?? []).slice(0, limit);
   const total = effects.reduce((s, e) => s + e.count, 0);
@@ -88,7 +92,7 @@ export async function getDrugSideEffects(brand: string, limit = 25): Promise<{ t
 export async function getDrugsForSymptom(symptom: string, limit = 25): Promise<{ total: number; drugs: CountResult[] }> {
   const s = encodeURIComponent(symptom.replace(/-/g, ' ').toUpperCase());
   const data = await getJSON(
-    `${FDA}/drug/event.json?api_key=${KEY}&search=patient.reaction.reactionmeddrapt:"${s}"&count=patient.drug.medicinalproduct.exact`
+    `${FDA}/drug/event.json?${apiKeyParam()}search=patient.reaction.reactionmeddrapt:"${s}"&count=patient.drug.medicinalproduct.exact`
   );
   const drugs: CountResult[] = (data?.results ?? []).slice(0, limit);
   const total = drugs.reduce((s, d) => s + d.count, 0);
@@ -99,7 +103,7 @@ export async function getDrugsForSymptom(symptom: string, limit = 25): Promise<{
 export async function getDrugReportsByYear(brand: string): Promise<CountResult[]> {
   const name = encodeURIComponent(brand.replace(/-/g, ' ').toUpperCase());
   const data = await getJSON(
-    `${FDA}/drug/event.json?api_key=${KEY}&search=patient.drug.medicinalproduct:"${name}"&count=receivedate`
+    `${FDA}/drug/event.json?${apiKeyParam()}search=patient.drug.medicinalproduct:"${name}"&count=receivedate`
   );
   const byYear = new Map<string, number>();
   for (const r of (data?.results ?? []) as { term: string; count: number }[]) {
@@ -120,14 +124,14 @@ export interface Recall {
 }
 
 export async function getRecentRecalls(limit = 30): Promise<Recall[]> {
-  const data = await getJSON(`${FDA}/drug/enforcement.json?api_key=${KEY}&limit=${limit}&sort=recall_initiation_date:desc`);
+  const data = await getJSON(`${FDA}/drug/enforcement.json?${apiKeyParam()}limit=${limit}&sort=recall_initiation_date:desc`);
   return data?.results ?? [];
 }
 
 export async function searchRecalls(query: string, limit = 30): Promise<Recall[]> {
   const q = encodeURIComponent(query.replace(/-/g, ' '));
   const data = await getJSON(
-    `${FDA}/drug/enforcement.json?api_key=${KEY}&search=product_description:"${q}"&limit=${limit}&sort=recall_initiation_date:desc`
+    `${FDA}/drug/enforcement.json?${apiKeyParam()}search=product_description:"${q}"&limit=${limit}&sort=recall_initiation_date:desc`
   );
   return data?.results ?? [];
 }
