@@ -6,8 +6,8 @@ const SITES = [
 ];
 
 const CRON_GROUPS = {
-  '7 */8 * * *': ['anime-universe','book-atlas','food-atlas','pet-breed-atlas'],
-  '17 */8 * * *': ['animeindex','cryptopulse','symptomwiki','weatheratlas'],
+  '7 */8 * * *': ['book-atlas','food-atlas','pet-breed-atlas'],
+  '17 */8 * * *': ['cryptopulse','symptomwiki','weatheratlas'],
   '27 */8 * * *': ['bankscope','collegevalue-atlas','filingmetrics','marketentry-atlas'],
   '37 */8 * * *': ['complaintsignal','disasterhistory-atlas','ecocompliance-atlas','recallradar'],
 };
