@@ -61,16 +61,13 @@ export default function AnimePage() {
 
       {chars.length > 0 && (
         <section>
-          <h2 className="text-xl font-semibold mb-4">Characters & voice actors</h2>
+          <h2 className="text-xl font-semibold mb-4">Characters</h2>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3">
             {chars.map((c) => (
               <Link key={c.character.mal_id} to={`/character/${c.character.mal_id}/${slugify(c.character.name)}`} className="rounded-xl border bg-card p-3 text-center hover:shadow-md hover:border-rose-500/50 transition">
                 <img src={c.character.images.jpg.image_url} alt={c.character.name} className="h-24 w-24 rounded-full object-cover mx-auto" loading="lazy" />
                 <p className="font-medium text-sm mt-2 truncate">{c.character.name}</p>
                 <p className="text-xs text-muted-foreground">{c.role}</p>
-                {c.voice_actors.find((v) => v.language === 'Japanese') && (
-                  <p className="text-xs text-muted-foreground mt-1">CV: {c.voice_actors.find((v) => v.language === 'Japanese')!.person.name}</p>
-                )}
               </Link>
             ))}
           </div>

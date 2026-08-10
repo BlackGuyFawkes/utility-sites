@@ -37,7 +37,7 @@ export default function BrowsePage({ mode }: { mode: Mode }) {
     mode === 'top' ? 'Most popular anime of all time'
     : mode === 'seasonal' ? 'Airing this season'
     : mode === 'manga' ? 'Top manga'
-    : mode === 'characters' ? 'Most loved characters'
+    : mode === 'characters' ? 'Anime characters'
     : mode === 'genre' ? `Best ${genreName ?? ''} anime`
     : `Results for “${term}”`;
 

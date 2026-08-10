@@ -76,7 +76,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       </header>
       <main className="flex-1 mx-auto w-full max-w-6xl px-4 py-8">{children}</main>
       <footer className="border-t py-6 text-center text-xs text-muted-foreground space-y-1">
-        <p>Data from <a href="https://jikan.moe" target="_blank" rel="noreferrer" className="underline">Jikan</a> / MyAnimeList. All titles belong to their respective creators and studios.</p>
+        <p>Data from <a href="https://kitsu.io" target="_blank" rel="noreferrer" className="underline">Kitsu</a>. All titles belong to their respective creators and studios.</p>
         <p>Metadata and covers shown for informational purposes only.</p>
       </footer>
     </div>
