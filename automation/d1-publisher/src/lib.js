@@ -34,23 +34,67 @@ export function makeItem({ sourceId, title, summaryText, contentHtml, imageUrl, 
   };
 }
 
+function retryAfterMs(response, fallbackMs) {
+  const raw = response.headers.get('retry-after');
+  if (!raw) return fallbackMs;
+  const seconds = Number(raw);
+  if (Number.isFinite(seconds)) return Math.max(0, Math.min(seconds * 1000, 30000));
+  const at = Date.parse(raw);
+  if (Number.isFinite(at)) return Math.max(0, Math.min(at - Date.now(), 30000));
+  return fallbackMs;
+}
+
 export async function fetchJson(url, options = {}) {
   const retries = options.retries ?? 2;
+  const timeoutMs = options.timeoutMs ?? 20000;
+  const retryDelayMs = options.retryDelayMs ?? 900;
+  const retryStatuses = new Set(options.retryStatuses || [408, 425, 429, 500, 502, 503, 504]);
+  const headers = {
+    Accept: 'application/json',
+    'User-Agent': 'UtilitySites-D1-Publisher/1.1',
+    ...(options.headers || {}),
+  };
+  const requestInit = { ...options, headers };
+  delete requestInit.retries;
+  delete requestInit.timeoutMs;
+  delete requestInit.retryDelayMs;
+  delete requestInit.retryStatuses;
+
   let last;
   for (let attempt = 0; attempt <= retries; attempt += 1) {
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), options.timeoutMs || 20000);
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
     try {
-      const response = await fetch(url, { ...options, headers: { Accept: 'application/json', 'User-Agent': 'UtilitySites-D1-Publisher/1.0', ...(options.headers || {}) }, signal: controller.signal });
+      const response = await fetch(url, { ...requestInit, signal: controller.signal });
+      const text = await response.text();
       clearTimeout(timer);
-      if (response.ok) return response.json();
-      const body = (await response.text()).slice(0, 220);
-      const error = new Error(`HTTP ${response.status}: ${body}`); error.status = response.status;
-      if ((response.status === 429 || response.status >= 500) && attempt < retries) { await sleep(800 * (attempt + 1)); continue; }
+
+      if (response.ok) {
+        try {
+          return JSON.parse(text);
+        } catch {
+          const contentType = response.headers.get('content-type') || 'unknown';
+          throw new Error(`Invalid JSON from ${new URL(url).hostname} (${contentType}): ${text.slice(0, 180)}`);
+        }
+      }
+
+      const error = new Error(`HTTP ${response.status}: ${text.slice(0, 220)}`);
+      error.status = response.status;
+      error.retryable = retryStatuses.has(response.status);
+      if (error.retryable && attempt < retries) {
+        const delay = retryAfterMs(response, retryDelayMs * (attempt + 1));
+        await sleep(delay);
+        continue;
+      }
       throw error;
     } catch (error) {
-      clearTimeout(timer); last = error;
-      if (attempt < retries) { await sleep(800 * (attempt + 1)); continue; }
+      clearTimeout(timer);
+      last = error;
+      if (error?.retryable === false) throw error;
+      if (attempt < retries) {
+        await sleep(Math.min(retryDelayMs * (attempt + 1), 10000));
+        continue;
+      }
     }
   }
   throw last;

@@ -1,7 +1,21 @@
 import { bucket8h, clean, esc, fetchJson, getState, isoDate, listHtml, makeItem, money, num, number, paragraphs, setState, sleep, summary, tableHtml } from './lib.js';
 
 const JIKAN = 'https://api.jikan.moe/v4';
-async function jikanPage(path, page) { const data = await fetchJson(`${JIKAN}${path}${path.includes('?') ? '&' : '?'}page=${page}&limit=25`); await sleep(350); return data.data || []; }
+async function jikanPage(path, page) {
+  const url = `${JIKAN}${path}${path.includes('?') ? '&' : '?'}page=${page}&limit=25`;
+  const data = await fetchJson(url, { retries: 4, timeoutMs: 45000, retryDelayMs: 1600 });
+  await sleep(700);
+  return Array.isArray(data?.data) ? data.data : [];
+}
+async function safeJikanPage(path, page, label) {
+  try {
+    return await jikanPage(path, page);
+  } catch (error) {
+    console.warn(`Jikan ${label} page ${page} failed: ${error?.message || error}`);
+    await sleep(1200);
+    return [];
+  }
+}
 function animeItem(item, kind = 'anime') {
   const title = item.title_english || item.title || item.name;
   const id = `${kind}:${item.mal_id}`;
@@ -11,13 +25,106 @@ function animeItem(item, kind = 'anime') {
     : [['Score', item.score ?? 'Not rated'], ['Status', item.status || 'Unknown'], ['Episodes/chapters', item.episodes ?? item.chapters ?? 'Unknown'], ['Rank', item.rank ? `#${item.rank}` : 'Not ranked']];
   return makeItem({ sourceId:id, title, summaryText:item.synopsis || item.about || `${title} profile from Jikan.`, imageUrl:image, category:kind === 'character' ? 'Character profile' : kind === 'manga' ? 'Manga profile' : 'Anime profile', sourceName:'Jikan API', sourceUrl:'https://jikan.moe/', itemUrl:item.url, publishedAt:item.aired?.from || item.published?.from, raw:item, contentHtml:`${paragraphs([summary(item.synopsis || item.about || '', 1800)])}${tableHtml(['Detail','Value'],facts)}${listHtml((item.genres || []).map((x)=>x.name))}` });
 }
-async function animeUniverse({db,siteKey}) { const page=Number(await getState(db,siteKey,'page',1)); const anime=await jikanPage('/top/anime?sfw=true',page); const chars=await jikanPage('/top/characters?',page); await setState(db,siteKey,'page',page>=20?1:page+1); return [...anime.map((x)=>animeItem(x,'anime')),...chars.map((x)=>animeItem(x,'character'))].filter(Boolean); }
-async function animeIndex({db,siteKey}) { const page=Number(await getState(db,siteKey,'page',1)); const anime=await jikanPage('/top/anime?sfw=true',page); const manga=await jikanPage('/top/manga?',page); const chars=await jikanPage('/top/characters?',page); await setState(db,siteKey,'page',page>=20?1:page+1); return [...anime.map((x)=>animeItem(x,'anime')),...manga.map((x)=>animeItem(x,'manga')),...chars.map((x)=>animeItem(x,'character'))].filter(Boolean); }
+async function animeUniverse({db,siteKey}) {
+  const page = Number(await getState(db,siteKey,'page',1));
+  const anime = await safeJikanPage('/top/anime?sfw=true',page,'anime');
+  const chars = await safeJikanPage('/top/characters?',page,'characters');
+  const items = [...anime.map((x)=>animeItem(x,'anime')),...chars.map((x)=>animeItem(x,'character'))].filter(Boolean);
+  if (!items.length) throw new Error(`Jikan returned no usable records for page ${page}.`);
+  await setState(db,siteKey,'page',page>=40?1:page+1);
+  return items;
+}
+async function animeIndex({db,siteKey}) {
+  const page = Number(await getState(db,siteKey,'page',1));
+  const anime = await safeJikanPage('/top/anime?sfw=true',page,'anime');
+  const manga = await safeJikanPage('/top/manga?',page,'manga');
+  const chars = await safeJikanPage('/top/characters?',page,'characters');
+  const items = [...anime.map((x)=>animeItem(x,'anime')),...manga.map((x)=>animeItem(x,'manga')),...chars.map((x)=>animeItem(x,'character'))].filter(Boolean);
+  if (!items.length) throw new Error(`Jikan returned no usable records for page ${page}.`);
+  await setState(db,siteKey,'page',page>=40?1:page+1);
+  return items;
+}
 
 const SUBJECTS=['fiction','science','history','business','technology','health','biography','fantasy','mystery','romance','psychology','economics'];
 async function bookAtlas({db,env,siteKey}) { const state=await getState(db,siteKey,'cursor',{subject:0,offset:0}); const subject=SUBJECTS[state.subject%SUBJECTS.length]; const url=`https://openlibrary.org/subjects/${encodeURIComponent(subject)}.json?limit=50&offset=${Number(state.offset||0)}`; const data=await fetchJson(url,{headers:{'User-Agent':env.OPENLIBRARY_USER_AGENT||'BookAtlas D1 publisher'}}); const works=data.works||[]; const next=works.length<50?{subject:(state.subject+1)%SUBJECTS.length,offset:0}:{subject:state.subject,offset:Number(state.offset||0)+50}; await setState(db,siteKey,'cursor',next); return works.map((item)=>{const workId=String(item.key||'').replace('/works/','');const authors=(item.authors||[]).map((x)=>x.name);return makeItem({sourceId:`work:${workId}`,title:item.title,summaryText:`${item.title} by ${authors.join(', ')||'an unlisted author'}. First published ${item.first_publish_year||'in an unknown year'}.`,imageUrl:item.cover_id?`https://covers.openlibrary.org/b/id/${item.cover_id}-L.jpg`:null,category:`Books: ${subject}`,sourceName:'Open Library',sourceUrl:'https://openlibrary.org/developers/api',itemUrl:`https://openlibrary.org/works/${workId}`,publishedAt:item.first_publish_year?`${item.first_publish_year}-01-01`:null,raw:item,contentHtml:`<h2>Authors</h2>${listHtml(authors)}<h2>Subjects</h2>${listHtml((item.subject||[]).slice(0,30))}`});}).filter(Boolean); }
 
-async function cryptoPulse({db,env,now,siteKey}) { const page=Number(await getState(db,siteKey,'page',1)); const headers=env.COINGECKO_API_KEY?{'x-cg-demo-api-key':env.COINGECKO_API_KEY}:{}; const data=await fetchJson(`https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=100&page=${page}&sparkline=false&price_change_percentage=1h,24h,7d`,{headers}); await setState(db,siteKey,'page',page>=10?1:page+1); const bucket=bucket8h(new Date(now)); return (Array.isArray(data)?data:[]).map((coin)=>makeItem({sourceId:`${coin.id}:${bucket}`,slugHint:`${coin.name}-market-snapshot-${bucket}`,title:`${coin.name} market snapshot — ${bucket.slice(0,16).replace('T',' ')} UTC`,summaryText:`${coin.name} was ${money(coin.current_price)} with a market capitalization of ${money(coin.market_cap)} when this snapshot was collected.`,imageUrl:coin.image,category:'Crypto market snapshot',sourceName:'CoinGecko',sourceUrl:'https://www.coingecko.com/',itemUrl:`https://www.coingecko.com/en/coins/${coin.id}`,publishedAt:bucket,raw:coin,contentHtml:tableHtml(['Metric','Value'],[['Symbol',String(coin.symbol||'').toUpperCase()],['Price',money(coin.current_price)],['Market cap',money(coin.market_cap)],['24-hour volume',money(coin.total_volume)],['24-hour change',num(coin.price_change_percentage_24h)===null?'Not reported':`${Number(coin.price_change_percentage_24h).toFixed(2)}%`],['Market rank',coin.market_cap_rank||'Not reported']])})).filter(Boolean); }
+async function cryptoPulse({db,env,now,siteKey}) {
+  const bucket = bucket8h(new Date(now));
+  const page = Number(await getState(db,siteKey,'page',1));
+  let rows = [];
+  let sourceName = 'CoinPaprika';
+  let sourceUrl = 'https://coinpaprika.com/';
+
+  if (env.COINGECKO_API_KEY) {
+    try {
+      const data = await fetchJson(`https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=100&page=${page}&sparkline=false&price_change_percentage=1h,24h,7d`, {
+        headers: {'x-cg-demo-api-key': env.COINGECKO_API_KEY}, retries: 3, timeoutMs: 30000, retryDelayMs: 1800,
+      });
+      rows = (Array.isArray(data) ? data : []).map((coin)=>({
+        id: coin.id,
+        name: coin.name,
+        symbol: coin.symbol,
+        rank: coin.market_cap_rank,
+        image: coin.image,
+        price: coin.current_price,
+        marketCap: coin.market_cap,
+        volume24h: coin.total_volume,
+        change24h: coin.price_change_percentage_24h,
+        raw: coin,
+        itemUrl: `https://www.coingecko.com/en/coins/${coin.id}`,
+      }));
+      sourceName = 'CoinGecko';
+      sourceUrl = 'https://www.coingecko.com/';
+    } catch (error) {
+      console.warn(`CoinGecko failed; using CoinPaprika fallback: ${error?.message || error}`);
+    }
+  }
+
+  if (!rows.length) {
+    sourceName = 'CoinPaprika';
+    sourceUrl = 'https://coinpaprika.com/';
+    const data = await fetchJson('https://api.coinpaprika.com/v1/tickers?quotes=USD', { retries: 4, timeoutMs: 45000, retryDelayMs: 1500 });
+    const all = Array.isArray(data) ? data : [];
+    const offset = ((page - 1) * 100) % Math.max(all.length, 1);
+    rows = all.slice(offset, offset + 100).map((coin)=>({
+      id: coin.id,
+      name: coin.name,
+      symbol: coin.symbol,
+      rank: coin.rank,
+      image: null,
+      price: coin.quotes?.USD?.price,
+      marketCap: coin.quotes?.USD?.market_cap,
+      volume24h: coin.quotes?.USD?.volume_24h,
+      change24h: coin.quotes?.USD?.percent_change_24h,
+      raw: coin,
+      itemUrl: coin.id ? `https://coinpaprika.com/coin/${coin.id}/` : null,
+    }));
+  }
+
+  if (!rows.length) throw new Error('Crypto market APIs returned no records.');
+  await setState(db,siteKey,'page',page>=20?1:page+1);
+  return rows.map((coin)=>makeItem({
+    sourceId:`${coin.id}:${bucket}`,
+    slugHint:`${coin.name}-market-snapshot-${bucket}`,
+    title:`${coin.name} market snapshot — ${bucket.slice(0,16).replace('T',' ')} UTC`,
+    summaryText:`${coin.name} was ${money(coin.price)} with a market capitalization of ${money(coin.marketCap)} when this snapshot was collected.`,
+    imageUrl:coin.image,
+    category:'Crypto market snapshot',
+    sourceName,
+    sourceUrl,
+    itemUrl:coin.itemUrl,
+    publishedAt:bucket,
+    raw:coin.raw,
+    contentHtml:tableHtml(['Metric','Value'],[
+      ['Symbol',String(coin.symbol||'').toUpperCase()],
+      ['Price',money(coin.price)],
+      ['Market cap',money(coin.marketCap)],
+      ['24-hour volume',money(coin.volume24h)],
+      ['24-hour change',num(coin.change24h)===null?'Not reported':`${Number(coin.change24h).toFixed(2)}%`],
+      ['Market rank',coin.rank||'Not reported'],
+    ]),
+  })).filter(Boolean);
+}
 
 const LETTERS='abcdefghijklmnopqrstuvwxyz'.split('');
 async function foodAtlas({db,siteKey}) { const index=Number(await getState(db,siteKey,'letter',0)); const letter=LETTERS[index%LETTERS.length]; const data=await fetchJson(`https://www.themealdb.com/api/json/v1/1/search.php?f=${letter}`); await setState(db,siteKey,'letter',(index+1)%LETTERS.length); return (data.meals||[]).map((meal)=>{const ingredients=[];for(let i=1;i<=20;i++){const ingredient=clean(meal[`strIngredient${i}`],120);const measure=clean(meal[`strMeasure${i}`],80);if(ingredient)ingredients.push(measure?`${measure} ${ingredient}`:ingredient);}return makeItem({sourceId:`meal:${meal.idMeal}`,title:meal.strMeal,summaryText:`${meal.strArea||'International'} ${meal.strCategory||'recipe'} with ${ingredients.length} listed ingredients.`,imageUrl:meal.strMealThumb,category:'Recipe',sourceName:'TheMealDB',sourceUrl:'https://www.themealdb.com/',itemUrl:meal.strSource||meal.strYoutube,raw:meal,contentHtml:`<h2>Ingredients</h2>${listHtml(ingredients)}<h2>Instructions</h2>${paragraphs([summary(meal.strInstructions||'',3500)])}`});}).filter(Boolean); }
@@ -35,17 +142,176 @@ async function bankScope({db,env,siteKey}) { const offset=Number(await getState(
 
 async function collegeValue({db,env,siteKey}) { const page=Number(await getState(db,siteKey,'page',0));const key=env.COLLEGE_SCORECARD_API_KEY||'DEMO_KEY';const fields=['id','school.name','school.city','school.state','school.zip','school.school_url','school.ownership','latest.student.size','latest.admissions.admission_rate.overall','latest.cost.avg_net_price.overall','latest.cost.tuition.in_state','latest.cost.tuition.out_of_state','latest.completion.rate_suppressed.overall','latest.earnings.10_yrs_after_entry.median','latest.aid.median_debt.completers.overall'];const url=new URL('https://api.data.gov/ed/collegescorecard/v1/schools.json');url.searchParams.set('api_key',key);url.searchParams.set('_fields',fields.join(','));url.searchParams.set('_page',String(page));url.searchParams.set('_per_page','100');url.searchParams.set('_sort','latest.student.size:desc');url.searchParams.set('school.operating','1');const data=await fetchJson(url);const rows=data.results||[];await setState(db,siteKey,'page',rows.length<100?0:page+1);const get=(r,k)=>Object.prototype.hasOwnProperty.call(r,k)?r[k]:k.split('.').reduce((v,p)=>v&&v[p],r);return rows.map((r)=>{const name=get(r,'school.name');return makeItem({sourceId:`college:${get(r,'id')}`,title:`${name} cost and outcome profile`,summaryText:`Public college cost, completion, debt, and earnings data for ${name}.`,category:'College profile',sourceName:'College Scorecard',sourceUrl:'https://collegescorecard.ed.gov/data/',itemUrl:get(r,'school.school_url')?`https://${String(get(r,'school.school_url')).replace(/^https?:\/\//,'')}`:null,raw:r,contentHtml:tableHtml(['Metric','Value'],[['Location',`${get(r,'school.city')||''}, ${get(r,'school.state')||''}`],['Student size',number(get(r,'latest.student.size'))],['Average net price',money(get(r,'latest.cost.avg_net_price.overall'))],['In-state tuition',money(get(r,'latest.cost.tuition.in_state'))],['Graduation rate',num(get(r,'latest.completion.rate_suppressed.overall'))===null?'Not reported':`${(Number(get(r,'latest.completion.rate_suppressed.overall'))*100).toFixed(1)}%`],['Median earnings',money(get(r,'latest.earnings.10_yrs_after_entry.median'))],['Median debt',money(get(r,'latest.aid.median_debt.completers.overall'))]])});}).filter(Boolean); }
 
-async function complaintSignal({db,siteKey}) { const frm=Number(await getState(db,siteKey,'frm',0));const url=new URL('https://www.consumerfinance.gov/data-research/consumer-complaints/search/api/v1/');url.searchParams.set('size','100');url.searchParams.set('frm',String(frm));url.searchParams.set('sort','created_date_desc');url.searchParams.set('no_highlight','true');const data=await fetchJson(url);const hits=data.hits?.hits||[];await setState(db,siteKey,'frm',hits.length<100?0:frm+100);return hits.map((hit)=>{const c=hit._source||hit;const title=`${c.product||'Financial product'} complaint involving ${c.company||'an unnamed company'}`;return makeItem({sourceId:`complaint:${c.complaint_id}`,title,summaryText:c.issue||c.complaint_what_happened||'Public CFPB complaint record.',category:'Consumer complaint',sourceName:'CFPB Consumer Complaint Database',sourceUrl:'https://www.consumerfinance.gov/data-research/consumer-complaints/',publishedAt:c.date_received,raw:c,contentHtml:`${tableHtml(['Detail','Value'],[['Company',c.company||'Not reported'],['Product',c.product||'Not reported'],['Issue',c.issue||'Not reported'],['State',c.state||'Not reported'],['Submitted via',c.submitted_via||'Not reported'],['Company response',c.company_response||'Not reported'],['Timely response',c.timely||'Not reported']])}${c.complaint_what_happened?`<h2>Consumer narrative</h2><p>${esc(summary(c.complaint_what_happened,5000))}</p>`:''}<p>Complaint records are consumer-submitted reports and are not findings of wrongdoing.</p>`});}).filter(Boolean); }
+async function complaintSignal({db,siteKey}) {
+  const frm = Number(await getState(db,siteKey,'frm',0));
+  const url = new URL('https://www.consumerfinance.gov/data-research/consumer-complaints/search/api/v1/');
+  url.searchParams.set('format','json');
+  url.searchParams.set('size','50');
+  url.searchParams.set('frm',String(frm));
+  url.searchParams.set('sort','created_date_desc');
+  url.searchParams.set('no_highlight','true');
+  try {
+    const data = await fetchJson(url, { retries: 2, timeoutMs: 30000, retryDelayMs: 1500 });
+    const hits = data.hits?.hits || [];
+    await setState(db,siteKey,'frm',hits.length<50?0:frm+50);
+    return hits.map((hit)=>complaintItem(hit._source||hit)).filter(Boolean);
+  } catch (error) {
+    if (error?.status === 403 || /Access Denied|HTTP 403/i.test(String(error?.message||error))) {
+      console.warn('CFPB blocked the Cloudflare Worker request. The scheduled GitHub fallback will ingest ComplaintSignal instead.');
+      return [];
+    }
+    throw error;
+  }
+}
+function complaintItem(c) {
+  const title = `${c.product||'Financial product'} complaint involving ${c.company||'an unnamed company'}`;
+  return makeItem({
+    sourceId:`complaint:${c.complaint_id}`,
+    title,
+    summaryText:c.issue||c.complaint_what_happened||'Public CFPB complaint record.',
+    category:'Consumer complaint',
+    sourceName:'CFPB Consumer Complaint Database',
+    sourceUrl:'https://www.consumerfinance.gov/data-research/consumer-complaints/',
+    publishedAt:c.date_received,
+    raw:c,
+    contentHtml:`${tableHtml(['Detail','Value'],[
+      ['Company',c.company||'Not reported'],['Product',c.product||'Not reported'],['Issue',c.issue||'Not reported'],['State',c.state||'Not reported'],['Submitted via',c.submitted_via||'Not reported'],['Company response',c.company_response||'Not reported'],['Timely response',c.timely||'Not reported']
+    ])}${c.complaint_what_happened?`<h2>Consumer narrative</h2><p>${esc(summary(c.complaint_what_happened,5000))}</p>`:''}<p>Complaint records are consumer-submitted reports and are not findings of wrongdoing.</p>`,
+  });
+}
 
 async function disasterHistory({db,siteKey}) { const skip=Number(await getState(db,siteKey,'skip',0));const url=new URL('https://www.fema.gov/api/open/v2/DisasterDeclarationsSummaries');url.searchParams.set('$select','disasterNumber,state,declarationTitle,declarationDate,incidentBeginDate,incidentEndDate,incidentType,declarationType,designatedArea');url.searchParams.set('$orderby','disasterNumber desc');url.searchParams.set('$top','500');url.searchParams.set('$skip',String(skip));url.searchParams.set('$format','json');const data=await fetchJson(url);const rows=data.DisasterDeclarationsSummaries||[];await setState(db,siteKey,'skip',rows.length<500?0:skip+500);return rows.map((r)=>makeItem({sourceId:`declaration:${r.disasterNumber}:${r.designatedArea||''}`,slugHint:`${r.declarationTitle}-${r.state}-${r.disasterNumber}-${r.designatedArea||''}`,title:`${r.declarationTitle||'FEMA disaster declaration'} — ${r.designatedArea||r.state}`,summaryText:`FEMA ${r.incidentType||'disaster'} declaration record for ${r.designatedArea||r.state}.`,category:'FEMA declaration',sourceName:'OpenFEMA',sourceUrl:'https://www.fema.gov/about/openfema/data-sets',publishedAt:r.declarationDate,raw:r,contentHtml:tableHtml(['Detail','Value'],[['Disaster number',r.disasterNumber],['State',r.state||'Not reported'],['Designated area',r.designatedArea||'Not reported'],['Incident type',r.incidentType||'Not reported'],['Declaration type',r.declarationType||'Not reported'],['Incident began',r.incidentBeginDate||'Not reported'],['Incident ended',r.incidentEndDate||'Not reported']])})).filter(Boolean); }
 
 const STATES=['AL','AK','AZ','AR','CA','CO','CT','DE','FL','GA','HI','ID','IL','IN','IA','KS','KY','LA','ME','MD','MA','MI','MN','MS','MO','MT','NE','NV','NH','NJ','NM','NY','NC','ND','OH','OK','OR','PA','RI','SC','SD','TN','TX','UT','VT','VA','WA','WV','WI','WY','DC'];
-async function ecoCompliance({db,env,siteKey}) { const index=Number(await getState(db,siteKey,'state_index',0));const state=STATES[index%STATES.length];const base=(env.ECHO_API_BASE||'https://echodata.epa.gov/echo/echo_rest_services').replace(/\.$/,'');const url=new URL(`${base}.get_facilities`);Object.entries({output:'JSON',queryset:'70000',responseset:'500',tablelist:'Y',qcolumns:'1,2,3,4,5,6,7,30,31,33,38,40,44,46',p_st:state}).forEach(([k,v])=>url.searchParams.set(k,v));const body=await fetchJson(url);let results=body.Results||body;let rows=results.Facilities||[];if(!Array.isArray(rows))rows=rows?[rows]:[];await setState(db,siteKey,'state_index',(index+1)%STATES.length);return rows.map((r)=>makeItem({sourceId:`facility:${r.RegistryID}`,title:`${r.FacName||'EPA-regulated facility'} compliance profile`,summaryText:`EPA ECHO facility record for ${r.FacName||'a regulated facility'} in ${r.FacCity||''}, ${r.FacState||state}.`,category:'Environmental facility',sourceName:'EPA ECHO',sourceUrl:'https://echo.epa.gov/',itemUrl:r.RegistryID?`https://echo.epa.gov/detailed-facility-report?fid=${encodeURIComponent(r.RegistryID)}`:null,publishedAt:r.FacDateLastInspection||r.FacDateLastFormalAction,raw:r,contentHtml:tableHtml(['Detail','Value'],[['Registry ID',r.RegistryID||'Not reported'],['Location',`${r.FacCity||''}, ${r.FacState||state}`],['Current compliance status',r.FacCurrComplianceStatus||'Unknown'],['Inspections',r.FacInspectionCount||'Not reported'],['Formal actions',r.FacFormalActionCount||'Not reported'],['Total penalties',r.FacTotalPenalties||'Not reported']])})).filter(Boolean); }
+const FRS_PROGRAMS=['RCRAINFO','NPDES','ICIS','SEMS','TRIS'];
+async function ecoCompliance({db,env,siteKey}) {
+  const index = Number(await getState(db,siteKey,'state_index',0));
+  const programIndex = Number(await getState(db,siteKey,'program_index',0));
+  const state = STATES[index%STATES.length];
+  const program = FRS_PROGRAMS[programIndex%FRS_PROGRAMS.length];
+  let rows = [];
+  let sourceName = 'EPA ECHO';
+
+  try {
+    const base=(env.ECHO_API_BASE||'https://echodata.epa.gov/echo/echo_rest_services').replace(/\.$/,'');
+    const url=new URL(`${base}.get_facilities`);
+    Object.entries({output:'JSON',queryset:'70000',responseset:'500',tablelist:'Y',qcolumns:'1,2,3,4,5,6,7,30,31,33,38,40,44,46',p_st:state}).forEach(([k,v])=>url.searchParams.set(k,v));
+    const body=await fetchJson(url,{retries:4,timeoutMs:45000,retryDelayMs:1800});
+    const results=body.Results||body;
+    rows=results.Facilities||[];
+    if(!Array.isArray(rows)) rows=rows?[rows]:[];
+  } catch (error) {
+    console.warn(`EPA ECHO failed for ${state}; using EPA FRS fallback: ${error?.message || error}`);
+  }
+
+  if (!rows.length) {
+    const frsUrl = new URL('https://ofmpub.epa.gov/frs_public2/frs_rest_services.get_facilities');
+    frsUrl.searchParams.set('state_abbr',state);
+    frsUrl.searchParams.set('pgm_sys_acrnm',program);
+    frsUrl.searchParams.set('program_output','yes');
+    frsUrl.searchParams.set('output','JSON');
+    const frs = await fetchJson(frsUrl,{retries:4,timeoutMs:45000,retryDelayMs:1800});
+    const container = frs?.Facilities || frs?.Results?.Facilities || frs?.Facility || frs;
+    const candidates = container?.Facility || container?.Facilities || container;
+    rows = Array.isArray(candidates) ? candidates : candidates ? [candidates] : [];
+    sourceName = 'EPA Facility Registry Service';
+  }
+
+  if (!rows.length) throw new Error(`EPA services returned no facilities for ${state}.`);
+  await setState(db,siteKey,'program_index',(programIndex+1)%FRS_PROGRAMS.length);
+  if ((programIndex+1)%FRS_PROGRAMS.length===0) await setState(db,siteKey,'state_index',(index+1)%STATES.length);
+
+  return rows.slice(0,500).map((r)=>{
+    const registryId=r.RegistryID||r.RegistryId||r.registry_id;
+    const facName=r.FacName||r.FacilityName||r.facility_name||'EPA-regulated facility';
+    const city=r.FacCity||r.CityName||r.city_name||'';
+    const facState=r.FacState||r.StateAbbr||r.state_abbr||state;
+    const programs = r.ProgramFacilities?.ProgramFacility || r.ProgramFacilities || [];
+    const programList = (Array.isArray(programs)?programs:[programs]).filter(Boolean).map((p)=>`${p.ProgramSystemAcronym||p.pgm_sys_acrnm||''}${p.ProgramSystemId||p.pgm_sys_id?` — ${p.ProgramSystemId||p.pgm_sys_id}`:''}`).filter(Boolean);
+    const echoSpecific = sourceName === 'EPA ECHO';
+    return makeItem({
+      sourceId:`facility:${registryId||`${state}:${program}:${facName}:${city}`}`,
+      title:`${facName} environmental facility profile`,
+      summaryText:`EPA facility record for ${facName} in ${city||'an unreported city'}, ${facState}.`,
+      category:echoSpecific?'Environmental compliance facility':'Environmental facility',
+      sourceName,
+      sourceUrl:echoSpecific?'https://echo.epa.gov/':'https://www.epa.gov/frs/frs-api',
+      itemUrl:registryId?`https://echo.epa.gov/detailed-facility-report?fid=${encodeURIComponent(registryId)}`:null,
+      publishedAt:r.FacDateLastInspection||r.FacDateLastFormalAction,
+      raw:r,
+      contentHtml:`${tableHtml(['Detail','Value'],[
+        ['Registry ID',registryId||'Not reported'],
+        ['Location',`${city}, ${facState}`],
+        ['Current compliance status',r.FacCurrComplianceStatus||'Not reported'],
+        ['Inspections',r.FacInspectionCount||'Not reported'],
+        ['Formal actions',r.FacFormalActionCount||'Not reported'],
+        ['Total penalties',r.FacTotalPenalties||'Not reported']
+      ])}${programList.length?`<h2>EPA program records</h2>${listHtml(programList)}`:''}`,
+    });
+  }).filter(Boolean);
+}
 
 async function filingMetrics({db,env,siteKey}) { if(!env.SEC_USER_AGENT)throw new Error('SEC_USER_AGENT secret is required.');const offset=Number(await getState(db,siteKey,'offset',0));const data=await fetchJson('https://www.sec.gov/files/company_tickers_exchange.json',{headers:{'User-Agent':env.SEC_USER_AGENT,'Accept-Encoding':'gzip, deflate'}});const fields=Object.fromEntries((data.fields||[]).map((f,i)=>[f,i]));const rows=(data.data||[]).slice(offset,offset+250);await setState(db,siteKey,'offset',rows.length<250?0:offset+250);return rows.map((r)=>{const cik=String(r[fields.cik]||'').padStart(10,'0'),ticker=r[fields.ticker]||'',name=r[fields.name]||'',exchange=r[fields.exchange]||'';return makeItem({sourceId:`company:${cik}:${ticker}`,title:`${name} SEC filer profile`,summaryText:`SEC company identifier and exchange information for ${name} (${ticker}).`,category:'SEC company profile',sourceName:'SEC EDGAR',sourceUrl:'https://www.sec.gov/edgar/search-and-access',itemUrl:`https://www.sec.gov/edgar/browse/?CIK=${cik}`,raw:{cik,ticker,name,exchange},contentHtml:tableHtml(['Detail','Value'],[['Company',name],['Ticker',ticker||'Not reported'],['Exchange',exchange||'Not reported'],['CIK',cik]])});}).filter(Boolean); }
 
 const CENSUS_STATES=[['01','AL','Alabama'],['02','AK','Alaska'],['04','AZ','Arizona'],['05','AR','Arkansas'],['06','CA','California'],['08','CO','Colorado'],['09','CT','Connecticut'],['10','DE','Delaware'],['11','DC','District of Columbia'],['12','FL','Florida'],['13','GA','Georgia'],['15','HI','Hawaii'],['16','ID','Idaho'],['17','IL','Illinois'],['18','IN','Indiana'],['19','IA','Iowa'],['20','KS','Kansas'],['21','KY','Kentucky'],['22','LA','Louisiana'],['23','ME','Maine'],['24','MD','Maryland'],['25','MA','Massachusetts'],['26','MI','Michigan'],['27','MN','Minnesota'],['28','MS','Mississippi'],['29','MO','Missouri'],['30','MT','Montana'],['31','NE','Nebraska'],['32','NV','Nevada'],['33','NH','New Hampshire'],['34','NJ','New Jersey'],['35','NM','New Mexico'],['36','NY','New York'],['37','NC','North Carolina'],['38','ND','North Dakota'],['39','OH','Ohio'],['40','OK','Oklahoma'],['41','OR','Oregon'],['42','PA','Pennsylvania'],['44','RI','Rhode Island'],['45','SC','South Carolina'],['46','SD','South Dakota'],['47','TN','Tennessee'],['48','TX','Texas'],['49','UT','Utah'],['50','VT','Vermont'],['51','VA','Virginia'],['53','WA','Washington'],['54','WV','West Virginia'],['55','WI','Wisconsin'],['56','WY','Wyoming']];
-async function marketEntry({db,env,siteKey}) { const index=Number(await getState(db,siteKey,'state_index',0));const [fips,abbr,stateName]=CENSUS_STATES[index%CENSUS_STATES.length];const year=env.ACS_YEAR||'2024';const items=[];for(const type of ['county','place']){const url=new URL(`https://api.census.gov/data/${year}/acs/acs5/profile`);url.searchParams.set('get','NAME,DP05_0001E,DP03_0062E,DP02_0068PE,DP04_0046E');url.searchParams.set('for',`${type}:*`);url.searchParams.set('in',`state:${fips}`);if(env.CENSUS_API_KEY)url.searchParams.set('key',env.CENSUS_API_KEY);const table=await fetchJson(url);const headers=table[0]||[];for(const row of (table||[]).slice(1)){const r=Object.fromEntries(headers.map((h,i)=>[h,row[i]]));const code=r[type],name=String(r.NAME||'').split(',')[0].replace(/ city$/i,'').replace(/ town$/i,'').replace(/ village$/i,'');items.push(makeItem({sourceId:`${year}:${type}:${fips}:${code}`,title:`${name}, ${abbr} market profile (${year})`,summaryText:`Census demographic profile for ${name}, ${stateName}.`,category:`${type==='county'?'County':'City'} market profile`,sourceName:'U.S. Census Bureau ACS',sourceUrl:'https://www.census.gov/programs-surveys/acs/data.html',publishedAt:`${year}-12-31`,raw:r,contentHtml:tableHtml(['Metric','Value'],[['Geography',r.NAME],['Population',number(r.DP05_0001E)],['Median household income',money(r.DP03_0062E)],['Bachelor degree or higher',num(r.DP02_0068PE)===null?'Not reported':`${r.DP02_0068PE}%`],['Median home value',money(r.DP04_0046E)]])}));}await sleep(80);}await setState(db,siteKey,'state_index',(index+1)%CENSUS_STATES.length);return items.filter(Boolean); }
+async function marketEntry({db,env,siteKey}) {
+  const stateIndex = Number(await getState(db,siteKey,'state_index',0));
+  const geoIndex = Number(await getState(db,siteKey,'geo_index',0));
+  const [fips,abbr,stateName] = CENSUS_STATES[stateIndex%CENSUS_STATES.length];
+  const requestedYear = Number(env.ACS_YEAR||'2024');
+  const type = geoIndex % 2 === 0 ? 'county' : 'place';
+  let table = null;
+  let usedYear = requestedYear;
+  let lastError = null;
+
+  for (const year of [requestedYear, requestedYear-1]) {
+    const url=new URL(`https://api.census.gov/data/${year}/acs/acs5/profile`);
+    url.searchParams.set('get','NAME,DP05_0001E,DP03_0062E,DP02_0068PE,DP04_0089E');
+    url.searchParams.set('for',`${type}:*`);
+    url.searchParams.set('in',`state:${fips}`);
+    if(env.CENSUS_API_KEY) url.searchParams.set('key',env.CENSUS_API_KEY);
+    try {
+      const data = await fetchJson(url,{retries:4,timeoutMs:45000,retryDelayMs:1600});
+      if (Array.isArray(data) && data.length > 1) {
+        table = data;
+        usedYear = year;
+        break;
+      }
+      lastError = new Error(`Census returned no ${type} rows for ${stateName}.`);
+    } catch (error) {
+      lastError = error;
+      console.warn(`Census ${year} ${type} request failed for ${stateName}: ${error?.message || error}`);
+      await sleep(1200);
+    }
+  }
+
+  if (!table) throw lastError || new Error('Census API returned no data.');
+  const headers=table[0]||[];
+  const items=[];
+  for(const row of table.slice(1)){
+    const r=Object.fromEntries(headers.map((h,i)=>[h,row[i]]));
+    const code=r[type];
+    const name=String(r.NAME||'').split(',')[0].replace(/ city$/i,'').replace(/ town$/i,'').replace(/ village$/i,'');
+    items.push(makeItem({
+      sourceId:`${usedYear}:${type}:${fips}:${code}`,
+      title:`${name}, ${abbr} market profile (${usedYear})`,
+      summaryText:`Census demographic profile for ${name}, ${stateName}.`,
+      category:`${type==='county'?'County':'City'} market profile`,
+      sourceName:'U.S. Census Bureau ACS',
+      sourceUrl:'https://www.census.gov/programs-surveys/acs/data/data-via-api.html',
+      publishedAt:`${usedYear}-12-31`,
+      raw:r,
+      contentHtml:tableHtml(['Metric','Value'],[
+        ['Geography',r.NAME],['Population',number(r.DP05_0001E)],['Median household income',money(r.DP03_0062E)],['Bachelor degree or higher',num(r.DP02_0068PE)===null?'Not reported':`${r.DP02_0068PE}%`],['Median home value',money(r.DP04_0089E)]
+      ])
+    }));
+  }
+
+  const nextGeo=(geoIndex+1)%2;
+  await setState(db,siteKey,'geo_index',nextGeo);
+  if(nextGeo===0) await setState(db,siteKey,'state_index',(stateIndex+1)%CENSUS_STATES.length);
+  return items.filter(Boolean);
+}
 
 const EXCLUDED=['firearm','handgun','rifle','shotgun','ammunition','crossbow','switchblade','machete','sword','knife','cannabis','marijuana','vape','cigarette','liquor','beer','wine','adult novelty','sex toy'];
 const names=(list)=>Array.isArray(list)?list.map((x)=>clean(x?.Name||x,200)).filter(Boolean):[];
