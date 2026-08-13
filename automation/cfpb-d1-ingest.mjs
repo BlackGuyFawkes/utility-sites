@@ -115,19 +115,43 @@ async function fetchPage({dateMin, dateMax, offset=0, size=100, sort='created_da
   throw last;
 }
 
+const CFPB_MAX_SAFE_FRM = 9900;
+
 async function fetchPages({dateMin,dateMax,startOffset=0,maxRows=500,sort='created_date_desc'}) {
   const all=[];
   let offset=startOffset;
   let total=null;
+  let hitOffsetLimit=false;
+
   while (all.length<maxRows) {
+    // The live CFPB endpoint currently rejects frm values above 10,000.
+    // Stop at 9,900 because each page contains up to 100 rows.
+    if (offset > CFPB_MAX_SAFE_FRM) {
+      hitOffsetLimit=true;
+      break;
+    }
+
     const {rows,total:pageTotal}=await fetchPage({dateMin,dateMax,offset,size:100,sort});
     total=pageTotal;
     all.push(...rows);
     offset+=rows.length;
+
     if (rows.length<100 || offset>=pageTotal) break;
+
+    if (offset > CFPB_MAX_SAFE_FRM) {
+      hitOffsetLimit=true;
+      break;
+    }
+
     await sleep(350);
   }
-  return {rows:all.slice(0,maxRows),nextOffset:offset,total:Number(total||0)};
+
+  return {
+    rows:all.slice(0,maxRows),
+    nextOffset:offset,
+    total:Number(total||0),
+    hitOffsetLimit
+  };
 }
 
 async function upsert(databaseId, items, now) {
@@ -188,7 +212,16 @@ try {
   const written=await upsert(databaseId,items,now);
 
   const consumed=backfillOffset+historical.rows.length;
-  if (historical.rows.length<2000 || consumed>=historical.total) {
+
+  // Move to the previous day when the current date is exhausted OR when
+  // CFPB's live frm pagination ceiling is reached. This prevents scheduled
+  // imports from failing forever once the saved offset grows too large.
+  if (
+    historical.hitOffsetLimit ||
+    backfillOffset > CFPB_MAX_SAFE_FRM ||
+    historical.rows.length<2000 ||
+    consumed>=historical.total
+  ) {
     const nextDate=ymd(addDays(new Date(`${backfillDate}T00:00:00Z`),-1));
     await setState(databaseId,'github_backfill_date',nextDate,now);
     await setState(databaseId,'github_backfill_offset',0,now);
@@ -204,7 +237,13 @@ try {
     seen:items.length,
     written,
     recent:{dateMin:recentMin,dateMax:recentMax,count:recent.rows.length,total:recent.total},
-    backfill:{date:backfillDate,offset:backfillOffset,count:historical.rows.length,total:historical.total}
+    backfill:{
+      date:backfillDate,
+      offset:backfillOffset,
+      count:historical.rows.length,
+      total:historical.total,
+      hitOffsetLimit:Boolean(historical.hitOffsetLimit)
+    }
   }));
 } catch (error) {
   const now=new Date().toISOString();
